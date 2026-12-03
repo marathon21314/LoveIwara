@@ -1,17 +1,18 @@
-import 'package:dio/dio.dart' show CancelToken;
+import 'package:dio/dio.dart' show CancelToken, DioException;
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/api_result.model.dart';
 import 'package:i_iwara/app/models/api_request_access.model.dart';
 import 'package:i_iwara/app/models/page_data.model.dart';
 import 'package:i_iwara/app/models/user.model.dart';
+import 'package:i_iwara/app/models/iwara_site.dart';
 import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/models/video_source.model.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:i_iwara/utils/x_version_calculator_utils.dart';
 import 'package:i_iwara/utils/common_utils.dart';
 
 import '../../common/constants.dart';
 import 'api_service.dart';
+import 'x_version_salt_service.dart';
 
 class VideoService extends GetxService {
   final ApiService _apiService = Get.find<ApiService>();
@@ -164,11 +165,14 @@ class VideoService extends GetxService {
   Future<ApiResult<PageData<Video>>> fetchFavoriteVideos({
     int page = 0,
     int limit = 20,
+    CancelToken? cancelToken,
+    bool rethrowErrors = false,
   }) async {
     try {
       final response = await _apiService.get(
         ApiConstants.favoriteVideos(),
         queryParameters: {'page': page, 'limit': limit},
+        cancelToken: cancelToken,
       );
 
       final List<Video> results = (response.data['results'] as List)
@@ -189,6 +193,9 @@ class VideoService extends GetxService {
 
       return ApiResult.success(data: pageData);
     } catch (e) {
+      if (rethrowErrors || (e is DioException && CancelToken.isCancel(e))) {
+        rethrow;
+      }
       LogUtils.e('获取最爱视频列表失败', tag: 'VideoService', error: e);
       final errorMessage = CommonUtils.parseExceptionMessage(e);
       return ApiResult.fail(errorMessage, exception: e);
@@ -249,7 +256,11 @@ class VideoService extends GetxService {
     }
   }
 
-  Future<ApiResult<Video>> fetchVideoInfoResult(String? videoId) async {
+  /// [site] 非空时这一次请求钉在那个站上（不改全局站点模式），给跨站资源的就地重试用。
+  Future<ApiResult<Video>> fetchVideoInfoResult(
+    String? videoId, {
+    IwaraSite? site,
+  }) async {
     if (videoId == null || videoId.trim().isEmpty) {
       return ApiResult.fail('videoId is empty');
     }
@@ -258,6 +269,7 @@ class VideoService extends GetxService {
       final response = await _apiService.get(
         ApiConstants.video(videoId.trim()),
         requestAccess: ApiRequestAccess.optionalAuthShortWait,
+        site: site,
       );
       return ApiResult.success(data: Video.fromJson(response.data));
     } catch (e) {
@@ -266,27 +278,64 @@ class VideoService extends GetxService {
     }
   }
 
-  /// 获取视频源
-  Future<List<VideoSource>> getVideoSourcesBy(String? fileUrl) async {
-    if (fileUrl == null) {
-      return [];
+  /// 获取视频源，失败时带回原因。
+  ///
+  /// 与 [getVideoSourcesBy] 的分工：那个把任何失败都压成空列表，调用方无从分辨
+  /// 「视频被删了」和「网断了」；下载重试要据此决定是显示真实死因还是继续重试，
+  /// 所以需要这一份保留异常的版本。
+  ///
+  /// [keepFirstOnRetryFailure] / [checkSiteTimeout] 见
+  /// [XVersionSaltService.requestVideoSources]：默认是下载刷新要的「保留异常、
+  /// 不限时」；播放路径（如 Quest 沉浸态换片）要传播放器那一套。
+  Future<ApiResult<List<VideoSource>>> fetchVideoSourcesResult(
+    String? fileUrl, {
+    IwaraSite? site,
+    bool keepFirstOnRetryFailure = false,
+    Duration? checkSiteTimeout,
+  }) async {
+    if (fileUrl == null || fileUrl.trim().isEmpty) {
+      return ApiResult.fail('fileUrl is empty');
     }
     try {
-      final response = await _apiService.get(
+      // 默认不开 keepFirstOnRetryFailure：重签失败要作为异常带回去，否则下载
+      // 刷新会把「网断了」当成「这档清晰度没了」。
+      final response = await XVersionSaltService.instance.requestVideoSources(
         fileUrl,
-        headers: {
-          'X-Version': XVersionCalculatorUtil.calculateXVersion(fileUrl),
-        },
-        // 视频源清单：公开资源，避免登录刷新窗口阻塞播放(#6)。
-        requestAccess: ApiRequestAccess.optionalAuthShortWait,
+        (headers) => _apiService.get(
+          fileUrl,
+          headers: headers,
+          // 视频源清单：公开资源，避免登录刷新窗口阻塞播放(#6)。
+          requestAccess: ApiRequestAccess.optionalAuthShortWait,
+          site: site,
+        ),
+        keepFirstOnRetryFailure: keepFirstOnRetryFailure,
+        checkSiteTimeout: checkSiteTimeout,
       );
-      return (response.data as List)
-          .map((item) => VideoSource.fromJson(item))
-          .toList();
+      return ApiResult.success(
+        data: (response.data as List)
+            .map((item) => VideoSource.fromJson(item))
+            .toList(),
+      );
     } catch (e) {
       LogUtils.e('获取视频源失败', tag: 'VideoService', error: e);
-      return [];
+      return ApiResult.fail(CommonUtils.parseExceptionMessage(e), exception: e);
     }
+  }
+
+  /// 获取视频源
+  Future<List<VideoSource>> getVideoSourcesBy(
+    String? fileUrl, {
+    IwaraSite? site,
+    bool keepFirstOnRetryFailure = false,
+    Duration? checkSiteTimeout,
+  }) async {
+    final result = await fetchVideoSourcesResult(
+      fileUrl,
+      site: site,
+      keepFirstOnRetryFailure: keepFirstOnRetryFailure,
+      checkSiteTimeout: checkSiteTimeout,
+    );
+    return result.isSuccess ? (result.data ?? []) : [];
   }
 
   Future<String?> getVideoDownloadUrlByIdAndQuality(

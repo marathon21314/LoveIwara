@@ -1,23 +1,27 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:dartantic_ai/dartantic_ai.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:i_iwara/app/models/ai_provider.model.dart';
+import 'package:i_iwara/app/models/ai_task.model.dart';
 import 'package:i_iwara/app/models/api_result.model.dart';
+import 'package:i_iwara/app/services/ai_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/deeplx_language_mapper.dart';
-import 'package:i_iwara/common/constants.dart';
-import 'package:i_iwara/i18n/strings.g.dart';
+import 'package:i_iwara/app/utils/ai_error_describe.dart';
+import 'package:i_iwara/app/utils/translation_prompt.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/logger_utils.dart';
 
 /// 翻译服务。
 ///
-/// - AI 翻译经由 [dartantic_ai] 统一接入 OpenAI（含一切 OpenAI 兼容端点）、
-///   Anthropic 原生、Google 原生三家，由 SDK 处理各家协议、流式与推理(thinking)。
-/// - Google 翻译与 DeepLX 仍走本服务自带的 dio。
+/// 这里只剩**翻译的策略**：三家怎么选、提示词怎么拼、目标语言怎么算、
+/// Google 怎么分段、DeepLX 的协议长什么样。
+///
+/// ⭐ 「怎么调 AI」已经不在这儿了——供应商档案、Agent 构造、流式生命周期、
+/// 失败降级、记账全部归 [AiService]。AI 不再是翻译的实现细节，翻译只是 AI
+/// 的**一个用途**（[AiTask.translate]），与搜索、小尾巴并列。
 ///
 /// 代理：应用在启动时设置了 `HttpOverrides.global`，进程级覆盖所有 `HttpClient`，
 /// dartantic 底层的 package:http 默认客户端会自动走用户配置的代理。
@@ -29,18 +33,7 @@ class TranslationService extends GetxService {
     dio.options.persistentConnection = false;
   }
 
-  // 存储当前正在进行的流式翻译
-  final Map<String, StreamController<String>> _activeStreamTranslations = {};
-
-  // 用于管理超时的定时器
-  final Map<String, Timer> _translationTimeouts = {};
-
-  // 每个流式翻译对应的 dartantic 订阅，用于在流被关闭/超时时立即中断
-  final Map<String, StreamSubscription<ChatResult<String>>> _aiSubscriptions =
-      {};
-
-  // 推理过程(reasoning)回调，按翻译 ID 暂存
-  final Map<String, void Function(String reasoning)> _reasoningCallbacks = {};
+  AiService get _ai => Get.find<AiService>();
 
   // 流式翻译的最大超时时间（秒）
   static const int _streamTranslationTimeoutSeconds = 120;
@@ -61,84 +54,25 @@ class TranslationService extends GetxService {
     return targetLanguage ?? _configService.currentTranslationLanguage;
   }
 
-  // AI 适配层（dartantic_ai）---------------------------
+  // 错误描述 ---------------------------
+  //
+  // 具体实现搬到了 `lib/app/utils/ai_error_describe.dart`：AI 那半边也要用同一套
+  // 措辞，两边各写一份的话，同一个 401 在两处会长得不一样。
 
-  /// 把 `[TL]` 占位替换为目标语言，得到最终系统提示词。
+  /// 统一的失败文案：`失败原因前缀: 具体细节`
+  String _failMessage(String prefix, Object error) =>
+      failMessageWith(prefix, error);
+
+  // AI 翻译 ---------------------------
+  //
+  // 这里只剩「翻译这件事怎么说给模型听」。怎么连、怎么流、怎么降级归 AiService。
+
+  /// 当前目标语言对应的系统提示词。
   ///
-  /// 用标准语言名称（英文名 + 本地自称）替换，而非 `zh-CN` 这种简写，
-  /// 避免模型拿不准要翻译成什么语言。
-  String _buildPrompt(String? targetLanguage) {
-    final code = _getCurrentLanguage(targetLanguage);
-    final langName = CommonConstants.translationLanguageName(code);
-    return (_getConfig<String>(ConfigKey.AI_TRANSLATION_PROMPT) ?? '')
-        .replaceAll(CommonConstants.defaultLanguagePlaceholder, langName);
-  }
-
-  /// 依据 providerId + 凭据构造 dartantic Provider。
-  /// - openai：覆盖 OpenAI 及一切 OpenAI 兼容端点（DeepSeek、中转、本地等），支持自定义 baseUrl
-  /// - anthropic：原生 `/v1/messages`（本版本 SDK 不支持自定义 baseUrl）
-  /// - google：原生 Gemini，支持自定义 baseUrl
-  Provider _buildProvider(String providerId, String apiKey, String baseUrl) {
-    final trimmed = baseUrl.trim();
-    final uri = trimmed.isEmpty ? null : Uri.parse(trimmed);
-    switch (providerId) {
-      case 'anthropic':
-        return AnthropicProvider(apiKey: apiKey);
-      case 'google':
-        return GoogleProvider(apiKey: apiKey, baseUrl: uri);
-      default:
-        return OpenAIProvider(apiKey: apiKey, baseUrl: uri);
-    }
-  }
-
-  /// 构造用于翻译的 Agent。
-  Agent _buildAgentFrom({
-    required String providerId,
-    required String apiKey,
-    required String baseUrl,
-    required String model,
-    required bool reasoning,
-    required bool sendTemperature,
-    required int maxTokens,
-    required double temperature,
-  }) {
-    final provider = _buildProvider(providerId, apiKey, baseUrl);
-
-    // 仅 anthropic / google 支持 dartantic 的 thinking；openai(兼容) 端点开启会抛错
-    final supportsThinking = providerId == 'anthropic' || providerId == 'google';
-    final enableThinking = reasoning && supportsThinking;
-
-    // 推理模型通常不接受自定义 temperature
-    final double? temp = (sendTemperature && !reasoning) ? temperature : null;
-
-    // 各家有各自的 options（maxTokens 字段名不同）；OpenAI 会自动映射到 max_completion_tokens
-    final ChatModelOptions options = switch (providerId) {
-      'anthropic' => AnthropicChatOptions(maxTokens: maxTokens),
-      'google' => GoogleChatModelOptions(maxOutputTokens: maxTokens),
-      _ => OpenAIChatOptions(maxTokens: maxTokens),
-    };
-
-    return Agent.forProvider(
-      provider,
-      chatModelName: model.trim().isEmpty ? null : model.trim(),
-      temperature: temp,
-      enableThinking: enableThinking,
-      chatModelOptions: options,
-    );
-  }
-
-  /// 基于当前配置构造 Agent
-  Agent _buildAgent() => _buildAgentFrom(
-    providerId: _getConfig<String>(ConfigKey.AI_TRANSLATION_PROVIDER) ?? 'openai',
-    apiKey: _getConfig<String>(ConfigKey.AI_TRANSLATION_API_KEY) ?? '',
-    baseUrl: _getConfig<String>(ConfigKey.AI_TRANSLATION_BASE_URL) ?? '',
-    model: _getConfig<String>(ConfigKey.AI_TRANSLATION_MODEL) ?? '',
-    reasoning: _getConfig<bool>(ConfigKey.AI_TRANSLATION_REASONING_MODEL) ?? false,
-    sendTemperature:
-        _getConfig<bool>(ConfigKey.AI_TRANSLATION_SEND_TEMPERATURE) ?? true,
-    maxTokens: _getConfig<int>(ConfigKey.AI_TRANSLATION_MAX_TOKENS) ?? 4096,
-    temperature: _getConfig<double>(ConfigKey.AI_TRANSLATION_TEMPERATURE) ?? 0.3,
-  );
+  /// ⛔ 内置、不可配置，理由见 [TranslationPrompt]——这段话改坏了没有任何征兆，
+  /// 直接表现为「AI 没按我要的语言翻译」。
+  String _buildPrompt(String? targetLanguage) =>
+      TranslationPrompt.build(_getCurrentLanguage(targetLanguage));
 
   // 翻译核心方法 ---------------------------
 
@@ -206,7 +140,10 @@ class TranslationService extends GetxService {
         tag: 'TranslationService',
         error: e,
       );
-      return ApiResult.fail(t.errors.failedToOperate);
+      return ApiResult.fail(
+        _failMessage(slang.t.translation.translationFailed, e),
+        exception: e,
+      );
     }
   }
 
@@ -336,27 +273,51 @@ class TranslationService extends GetxService {
     return '';
   }
 
-  /// 使用AI服务进行翻译（非流式，经 dartantic_ai）
+  /// 一次 AI 翻译请求。流式与非流式共用，**错误措辞因此只有一份**。
+  AiRequest _translateRequest(
+    String text,
+    String? targetLanguage, {
+    Duration? timeout,
+    String? timeoutMessage,
+  }) => AiRequest(
+    task: AiTask.translate,
+    input: text,
+    system: _buildPrompt(targetLanguage),
+    timeout: timeout,
+    timeoutMessage: timeoutMessage,
+    // AiService 只回技术原因（它不知道自己在替谁干活），本域的措辞在这里贴。
+    decorateError: (reason) =>
+        '${slang.t.translation.aiTranslationFailed}: $reason${_aiConfigHint()}',
+    streamErrorLabel: slang.t.translation.streamingTranslationFailed,
+  );
+
+  /// 使用AI服务进行翻译（非流式，经 [AiService]）
   Future<ApiResult<String>> _translateWithAI(
     String text, {
     String? targetLanguage,
-  }) async {
-    try {
-      LogUtils.i('开始 AI 翻译，文本长度: ${text.length}', 'TranslationService');
-      final agent = _buildAgent();
-      final result = await agent.send(
-        text,
-        history: [ChatMessage.system(_buildPrompt(targetLanguage))],
-      );
-      return ApiResult.success(message: '', data: result.output);
-    } catch (e) {
-      LogUtils.e(
-        slang.t.translation.aiTranslationFailed,
-        tag: 'TranslationService',
-        error: e,
-      );
-      return ApiResult.fail(t.errors.translationFailedPleaseTryAgainLater);
+  }) {
+    LogUtils.i('开始 AI 翻译，文本长度: ${text.length}', 'TranslationService');
+    return _ai.complete(_translateRequest(text, targetLanguage));
+  }
+
+  /// AI 翻译失败时附一句配置自查提示。
+  ///
+  /// 不做前置拦截：空模型名是「用服务端默认模型」的合法配置，
+  /// 本地端点也可能不需要密钥，拦下来反而会挡掉本来能用的配置。
+  String _aiConfigHint() {
+    final missing = <String>[];
+    if ((_getConfig<String>(ConfigKey.AI_TRANSLATION_API_KEY) ?? '')
+        .trim()
+        .isEmpty) {
+      missing.add(slang.t.translation.apiKey);
     }
+    if ((_getConfig<String>(ConfigKey.AI_TRANSLATION_MODEL) ?? '')
+        .trim()
+        .isEmpty) {
+      missing.add(slang.t.translation.modelName);
+    }
+    if (missing.isEmpty) return '';
+    return '\n(${slang.t.translation.notConfigured}: ${missing.join(' / ')})';
   }
 
   /// 使用DeepLX服务进行翻译
@@ -376,7 +337,10 @@ class TranslationService extends GetxService {
       final dlSession = _getConfig<String>(ConfigKey.DEEPLX_DL_SESSION) ?? '';
 
       if (baseUrl.isEmpty) {
-        return ApiResult.fail(t.errors.translationFailedPleaseTryAgainLater);
+        return ApiResult.fail(
+          '${slang.t.translation.deeplxTranslationFailed}: '
+          '${slang.t.translation.pleaseFillInDeepLXServerAddress}',
+        );
       }
 
       // 构建请求URL
@@ -432,7 +396,12 @@ class TranslationService extends GetxService {
       );
 
       if (response.statusCode != 200) {
-        return ApiResult.fail(t.errors.translationFailedPleaseTryAgainLater);
+        return ApiResult.fail(
+          '${slang.t.translation.deeplxTranslationFailed}: '
+                  'HTTP ${response.statusCode} ${stringifyResponseBody(response.data)}'
+              .trim(),
+          code: response.statusCode ?? 500,
+        );
       }
 
       return _parseDeepLXResponse(response.data);
@@ -442,84 +411,48 @@ class TranslationService extends GetxService {
         tag: 'TranslationService',
         error: e,
       );
-      return ApiResult.fail(t.errors.translationFailedPleaseTryAgainLater);
+      return ApiResult.fail(
+        _failMessage(slang.t.translation.deeplxTranslationFailed, e),
+        exception: e,
+      );
     }
   }
 
   /// 解析DeepLX响应数据
   ApiResult<String> _parseDeepLXResponse(dynamic data) {
+    final prefix = slang.t.translation.deeplxTranslationFailed;
+
     if (data is! Map<String, dynamic>) {
-      return ApiResult.fail(t.errors.translationFailedPleaseTryAgainLater);
+      return ApiResult.fail(
+        '$prefix: ${slang.t.translation.invalidAPIResponseFormat} '
+        '(${stringifyResponseBody(data)})',
+      );
     }
 
     // 检查响应状态
     final code = data['code'] as int?;
     if (code != null && code != 200) {
-      return ApiResult.fail(t.errors.translationFailedPleaseTryAgainLater);
+      final serverMessage = data['message'] ?? data['msg'];
+      return ApiResult.fail(
+        '$prefix: code $code'
+        '${serverMessage == null ? '' : ' - $serverMessage'}',
+        code: code,
+      );
     }
 
     // 获取翻译结果
     final translatedText = data['data'] as String?;
     if (translatedText == null || translatedText.isEmpty) {
-      return ApiResult.fail(t.errors.translationFailedPleaseTryAgainLater);
+      return ApiResult.fail(
+        '$prefix: ${slang.t.translation.translationServiceReturnedError} '
+        '(${stringifyResponseBody(data)})',
+      );
     }
 
     return ApiResult.success(message: '', data: translatedText);
   }
 
   // 测试方法 ---------------------------
-
-  /// 测试AI翻译连接（经 dartantic_ai，按当前 provider 配置 + 传入凭据）
-  Future<ApiResult<AITestResult>> testAITranslation(
-    String baseUrl,
-    String model,
-    String apiKey, {
-    String? targetLanguage,
-  }) async {
-    try {
-      final agent = _buildAgentFrom(
-        providerId:
-            _getConfig<String>(ConfigKey.AI_TRANSLATION_PROVIDER) ?? 'openai',
-        apiKey: apiKey,
-        baseUrl: baseUrl,
-        model: model,
-        reasoning:
-            _getConfig<bool>(ConfigKey.AI_TRANSLATION_REASONING_MODEL) ?? false,
-        sendTemperature:
-            _getConfig<bool>(ConfigKey.AI_TRANSLATION_SEND_TEMPERATURE) ?? true,
-        maxTokens: _getConfig<int>(ConfigKey.AI_TRANSLATION_MAX_TOKENS) ?? 4096,
-        temperature:
-            _getConfig<double>(ConfigKey.AI_TRANSLATION_TEMPERATURE) ?? 0.3,
-      );
-
-      final result = await agent.send(
-        "Hello",
-        history: [ChatMessage.system(_buildPrompt(targetLanguage))],
-      );
-
-      return ApiResult.success(
-        data: AITestResult(
-          translatedText: result.output,
-          connectionValid: true,
-          custMessage: slang.t.translation.testSuccess,
-        ),
-      );
-    } catch (e) {
-      LogUtils.e(
-        slang.t.translation.aiTranslationTestFailed,
-        tag: 'TranslationService',
-        error: e,
-      );
-      return ApiResult.success(
-        data: AITestResult(
-          custMessage: slang.t.translation.connectionFailedForMessage(
-            message: e.toString(),
-          ),
-          connectionValid: false,
-        ),
-      );
-    }
-  }
 
   /// 测试DeepLX翻译连接
   Future<ApiResult<AITestResult>> testDeepLXTranslation(
@@ -599,7 +532,9 @@ class TranslationService extends GetxService {
         return ApiResult.success(
           code: response.statusCode ?? 500,
           data: AITestResult(
-            custMessage: 'HTTP ${response.statusCode}',
+            custMessage:
+                'HTTP ${response.statusCode} ${stringifyResponseBody(response.data)}'
+                    .trim(),
             connectionValid: false,
           ),
         );
@@ -646,51 +581,24 @@ class TranslationService extends GetxService {
       return ApiResult.success(
         data: AITestResult(
           custMessage:
-              '${slang.t.translation.connectionFailed}: ${e.toString()}',
+              '${slang.t.translation.connectionFailed}: ${describeRequestError(e)}',
           connectionValid: false,
         ),
       );
     }
   }
 
-  /// 拉取服务端可用模型列表（经 dartantic provider，对三家均有效）。
-  /// 让用户从列表中选择模型，而不是手动猜测模型名。
-  Future<ApiResult<List<String>>> fetchAvailableModels(
-    String baseUrl,
-    String apiKey,
-  ) async {
-    try {
-      final provider = _buildProvider(
-        _getConfig<String>(ConfigKey.AI_TRANSLATION_PROVIDER) ?? 'openai',
-        apiKey,
-        baseUrl,
-      );
-
-      final models = <String>[];
-      await for (final m in provider.listModels()) {
-        if (m.kinds.contains(ModelKind.chat)) {
-          models.add(m.name);
-        }
-      }
-      models.sort();
-
-      if (models.isEmpty) {
-        return ApiResult.fail(t.translation.invalidAPIResponse);
-      }
-      return ApiResult.success(data: models, message: '');
-    } catch (e) {
-      LogUtils.e('fetch models failed', tag: 'TranslationService', error: e);
-      return ApiResult.fail(e.toString());
-    }
-  }
-
   // 流式翻译相关方法 ---------------------------
 
-  /// 使用流式传输进行翻译，返回一个流
+  /// 使用流式传输进行翻译，返回一个流。
   ///
-  /// [onReasoning] 推理模型的思考过程增量回调（累计文本）；仅 Anthropic/Google
-  /// 原生推理时会触发（OpenAI 兼容端点的推理不经此回调）。
-  /// [cancelToken] 兼容旧调用方而保留；AI 流式通过取消内部订阅来中断。
+  /// 返回 null ＝「这次不走流式」，调用方据此退回一次要完的那条路。三种情况：
+  /// 用的不是 AI、用户关了流式、以及没有可用的 AI 档案。
+  ///
+  /// [onReasoning] 推理模型的思考过程增量回调（累计文本）；仅原生支持 thinking
+  /// 的那几家会触发（见 [AiProviderKind.supportsThinking]）。
+  /// [cancelToken] 兼容旧调用方而保留；AI 流式通过取消订阅来中断（取消返回的
+  /// 这条 Stream 即可，[AiService] 会连底层订阅一起掐掉）。
   Stream<String>? translateStream(
     String text, {
     String? targetLanguage,
@@ -713,178 +621,14 @@ class TranslationService extends GetxService {
       return null; // 如果用户禁用了流式翻译，直接返回null
     }
 
-    // 为每个翻译请求创建一个唯一ID
-    final translationId = DateTime.now().millisecondsSinceEpoch.toString();
-    LogUtils.i('创建流式翻译，ID: $translationId', 'TranslationService');
-
-    final streamController = StreamController<String>();
-    _activeStreamTranslations[translationId] = streamController;
-    if (onReasoning != null) {
-      _reasoningCallbacks[translationId] = onReasoning;
-    }
-
-    // 设置超时计时器
-    _setupTranslationTimeout(translationId);
-
-    // 启动流式翻译
-    _translateWithAIStream(text, translationId, targetLanguage: targetLanguage);
-
-    // 当流被取消时，清理资源（含取消底层订阅）
-    streamController.onCancel = () {
-      LogUtils.i('流式翻译被取消，ID: $translationId', 'TranslationService');
-      _cleanupTranslationResources(translationId);
-    };
-
-    return streamController.stream;
-  }
-
-  /// 设置翻译超时计时器
-  void _setupTranslationTimeout(String translationId) {
-    _translationTimeouts[translationId]?.cancel();
-    _translationTimeouts[translationId] = Timer(
-      Duration(seconds: _streamTranslationTimeoutSeconds),
-      () {
-        LogUtils.w(
-          slang.t.translation.streamingTranslationTimeout,
-          'TranslationService',
-        );
-        _cleanupTranslationResources(translationId, isTimeout: true);
-      },
+    return _ai.stream(
+      _translateRequest(
+        text,
+        targetLanguage,
+        timeout: const Duration(seconds: _streamTranslationTimeoutSeconds),
+        timeoutMessage: slang.t.translation.translationRequestTimeout,
+      ),
+      onReasoning: onReasoning,
     );
-  }
-
-  /// 清理翻译相关资源
-  void _cleanupTranslationResources(
-    String translationId, {
-    bool isTimeout = false,
-  }) {
-    // 取消超时计时器
-    _translationTimeouts[translationId]?.cancel();
-    _translationTimeouts.remove(translationId);
-
-    // 中断底层订阅（关闭对话框 / 超时即断流）
-    _aiSubscriptions.remove(translationId)?.cancel();
-    _reasoningCallbacks.remove(translationId);
-
-    // 关闭并移除流控制器
-    final streamController = _activeStreamTranslations[translationId];
-    if (streamController != null && !streamController.isClosed) {
-      if (isTimeout) {
-        streamController.addError(
-          slang.t.translation.translationRequestTimeout,
-        );
-      }
-      streamController.close();
-    }
-    _activeStreamTranslations.remove(translationId);
-  }
-
-  /// 使用流式传输进行AI翻译（经 dartantic_ai）
-  Future<void> _translateWithAIStream(
-    String text,
-    String translationId, {
-    String? targetLanguage,
-  }) async {
-    final streamController = _activeStreamTranslations[translationId];
-    if (streamController == null) return;
-
-    final reasoningCallback = _reasoningCallbacks[translationId];
-    final answer = StringBuffer();
-    final reasoning = StringBuffer();
-
-    try {
-      final agent = _buildAgent();
-
-      final sub = agent
-          .sendStream(
-            text,
-            history: [ChatMessage.system(_buildPrompt(targetLanguage))],
-          )
-          .listen(
-            (chunk) {
-              if (streamController.isClosed) return;
-              if (chunk.output.isNotEmpty) {
-                answer.write(chunk.output);
-                streamController.add(answer.toString());
-              }
-              final th = chunk.thinking;
-              if (th != null && th.isNotEmpty) {
-                reasoning.write(th);
-                reasoningCallback?.call(reasoning.toString());
-              }
-            },
-            onError: (Object e, StackTrace st) {
-              LogUtils.e(
-                slang.t.translation.streamingTranslationFailed,
-                error: e,
-              );
-              _fallbackToNonStream(text, translationId, targetLanguage);
-            },
-            onDone: () {
-              // 正常结束：关闭流并清理（cleanup 不会重复关闭）
-              _cleanupTranslationResources(translationId);
-            },
-            cancelOnError: true,
-          );
-      _aiSubscriptions[translationId] = sub;
-    } catch (e) {
-      // 构造 Agent 阶段就失败（如缺少凭据）：直接降级
-      LogUtils.e(slang.t.translation.streamingTranslationFailed, error: e);
-      await _fallbackToNonStream(text, translationId, targetLanguage);
-    }
-  }
-
-  /// 流式失败时降级为普通翻译
-  Future<void> _fallbackToNonStream(
-    String text,
-    String translationId,
-    String? targetLanguage,
-  ) async {
-    final streamController = _activeStreamTranslations[translationId];
-    if (streamController == null || streamController.isClosed) {
-      _cleanupTranslationResources(translationId);
-      return;
-    }
-    try {
-      final result = await _translateWithAI(text, targetLanguage: targetLanguage);
-      if (!streamController.isClosed) {
-        if (result.isSuccess && result.data != null) {
-          streamController.add(result.data!);
-        } else {
-          streamController.addError(result.message);
-        }
-      }
-    } catch (e) {
-      LogUtils.e(slang.t.translation.fallbackTranslationFailed, error: e);
-      if (!streamController.isClosed) {
-        streamController.addError(e);
-      }
-    } finally {
-      _cleanupTranslationResources(translationId);
-    }
-  }
-
-  @override
-  void onClose() {
-    // 服务销毁时清理所有活动的翻译资源
-    for (final timer in _translationTimeouts.values) {
-      timer.cancel();
-    }
-    _translationTimeouts.clear();
-
-    for (final sub in _aiSubscriptions.values) {
-      sub.cancel();
-    }
-    _aiSubscriptions.clear();
-    _reasoningCallbacks.clear();
-
-    for (final controller in _activeStreamTranslations.values) {
-      if (!controller.isClosed) {
-        controller.close();
-      }
-    }
-    _activeStreamTranslations.clear();
-
-    super.onClose();
   }
 }

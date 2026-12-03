@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_touch.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/iwara_site.dart';
 import 'package:i_iwara/app/services/app_service.dart';
@@ -8,16 +9,17 @@ import 'package:i_iwara/app/services/deep_link_service.dart';
 import 'package:i_iwara/app/services/translation_service.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/horizontial_image_list.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/photo_view_wrapper_overlay.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
+import 'package:i_iwara/app/ui/widgets/poll/poll_embed_card.dart';
 import 'package:i_iwara/app/ui/widgets/translation_language_selector.dart';
 import 'package:i_iwara/app/ui/widgets/translation_powered_by_widget.dart';
 import 'package:i_iwara/app/utils/url_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
+import 'package:i_iwara/utils/device_form_factor_utils.dart';
 import 'package:i_iwara/utils/image_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:markdown_widget/markdown_widget.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:async';
@@ -25,6 +27,7 @@ import 'package:i_iwara/app/utils/markdown_formatter.dart';
 import 'package:i_iwara/common/enums/emoji_size_enum.dart';
 import 'package:i_iwara/app/ui/widgets/emoji_preview_dialog.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 
 class CustomMarkdownBody extends StatefulWidget {
   final String data;
@@ -41,6 +44,43 @@ class CustomMarkdownBody extends StatefulWidget {
   final String Function(String url)? urlPreprocessor; // 页面级 markdown url 预处理
   // 点击文本中的时间节点（如 1:01）时的跳转回调；为 null 时不解析时间节点
   final void Function(Duration position)? onTimestampSeek;
+  // 点击正文纯文本 / 段落空白处的回调（如评论区「点按任意处回复」）。
+  // SelectionArea 自带 tap 识别器且在手势竞技场里赢过外层 InkWell（更深者
+  // 胜），外面包点击层接不到；必须由这里在 SelectionArea 内侧接住再透传。
+  // 链接 / 图片 / 时间节点等 span 级手势比这层更深，依旧优先。
+  final VoidCallback? onTap;
+  // 长按正文的回调（如评论区长按弹操作菜单）。同样挂在 SelectionArea 内侧，
+  // 会取代其长按选中文本的默认行为——调用方应在菜单里提供「选择复制」入口。
+  // 参数是长按落点的全局坐标：菜单要贴着手指弹（见 showCommentActionsMenu），
+  // 拿不到落点就只能贴着整段正文弹，长评论下会离手指很远。
+  final void Function(Offset globalPosition)? onLongPress;
+  // 内容处理状态变化回调：本文与格式化结果有差异时为 true。post-frame 触发，
+  // 调用方可安全 setState。
+  //
+  // 「显示原始文本」的开关不再由本组件自己画在正文下方——它一律由外层放进
+  // 已有的动作栏 / 标题行，用 only-icon 的 `MarkdownOriginalTextToggle`
+  // 呈现：本回调告诉外层「有没有可切换的差异」（决定那枚钮出不出现），
+  // [initialShowUnprocessedText] 回来受控当前状态。
+  final ValueChanged<bool>? onProcessedContentChanged;
+
+  /// 正文能不能按住拖选（外层那只 `SelectionArea` 要不要装）。
+  ///
+  /// null（默认）= 跟设备走，见 [DeviceFormFactorUtils.supportsDragTextSelection]：
+  /// 头显上不装 —— 那只选中识别器与 TabBarView / PageView 同 slop 且更深，装上就把
+  /// 横向翻页手势整只吃掉（那份分析写在上面那个 getter 上）。
+  ///
+  /// 只有「本身就是为了选文字」的地方才显式传 true（如「选择复制」一类弹窗）；
+  /// 它们不在任何翻页容器里，没有可抢的手势。
+  final bool? selectable;
+
+  /// 正文段落的基准字体。给了就整体降级渲染（字号、颜色、行高），分隔线也跟着
+  /// 变细变淡。
+  ///
+  /// ⭐ 小尾巴脚注用它：小尾巴本身就是 markdown（它会原样发到 iwara，网页端也
+  /// 照 markdown 渲染），用户写的 `---`、加粗、链接都该生效——拿纯 `Text` 画会
+  /// 把那条分隔线原样显示成三个横杠（2026-09-21 用户截图）。但它又必须比正文
+  /// 轻，所以是**降级渲染**，不是照正文渲染。
+  final TextStyle? baseTextStyle;
 
   const CustomMarkdownBody({
     super.key,
@@ -57,6 +97,11 @@ class CustomMarkdownBody extends StatefulWidget {
     this.showHorizontalRules = true,
     this.urlPreprocessor,
     this.onTimestampSeek,
+    this.onTap,
+    this.onLongPress,
+    this.onProcessedContentChanged,
+    this.selectable,
+    this.baseTextStyle,
   });
 
   @override
@@ -90,6 +135,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
   String? _translatedText;
   String? _rawTranslatedText; // 存储未格式化的翻译文本
   bool _isTranslationComplete = false; // 标记翻译是否完成
+  bool _isTranslationFailed = false; // 失败时 _translatedText 里装的是具体报错
   TranslationService? _translationService;
   StreamSubscription<String>? _translationStreamSubscription;
 
@@ -130,6 +176,16 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       _resolvedTranslationService;
     }
 
+    // 外部受控的「显示原始文本」开关（如全站公告卡片自己的动作行）
+    if (oldWidget.initialShowUnprocessedText !=
+            widget.initialShowUnprocessedText &&
+        widget.initialShowUnprocessedText != null &&
+        widget.initialShowUnprocessedText != _showOriginal) {
+      setState(() {
+        _showOriginal = widget.initialShowUnprocessedText!;
+      });
+    }
+
     if (oldWidget.data != widget.data ||
         oldWidget.originalData != widget.originalData) {
       _translationProcessToken++;
@@ -142,6 +198,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
           _rawTranslatedText = null;
           _isTranslating = false;
           _isTranslationComplete = false;
+          _isTranslationFailed = false;
           _hasProcessedContent = false;
         });
       }
@@ -168,6 +225,16 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     final token = ++_markdownProcessToken;
     String processed = data;
     bool hasChanges = false;
+
+    // 投票链接 → 投票卡片占位。必须最先做：后面的链接格式化会把裸 URL 包成
+    // `[url](url)` 并加图标前缀。
+    try {
+      final newProcessed = _markdownFormatter.formatPollEmbeds(processed);
+      if (newProcessed != processed) hasChanges = true;
+      processed = newProcessed;
+    } catch (e) {
+      LogUtils.e('格式化投票链接时发生错误', error: e, tag: 'CustomMarkdownBody');
+    }
 
     try {
       final newProcessed = await _markdownFormatter.formatLinks(processed);
@@ -237,6 +304,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       setState(() {
         _isTranslating = true;
         _isTranslationComplete = false;
+        _isTranslationFailed = false;
         _rawTranslatedText = null;
         _translatedText = null;
       });
@@ -266,12 +334,8 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         },
         onError: (error) {
           if (_isCurrentTranslationTask(token)) {
-            setState(() {
-              _rawTranslatedText = t.common.translateFailedPleaseTryAgainLater;
-              _translatedText = _rawTranslatedText;
-              _isTranslating = false;
-              _isTranslationComplete = true;
-            });
+            LogUtils.e('流式翻译出错', error: error, tag: 'CustomMarkdownBody');
+            _applyTranslationFailure(_describeTranslationError(error));
           }
         },
         onDone: () {
@@ -304,20 +368,36 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       // 翻译完成后，进行格式化处理
       _processTranslatedText(token);
     } else {
-      setState(() {
-        _rawTranslatedText = t.common.translateFailedPleaseTryAgainLater;
-        _translatedText = _rawTranslatedText;
-        _isTranslating = false;
-        _isTranslationComplete = true;
-      });
+      LogUtils.e('翻译失败: ${result.message}', tag: 'CustomMarkdownBody');
+      _applyTranslationFailure(result.message);
     }
+  }
+
+  /// 统一的失败落地：把具体报错当成「译文」显示，并打上失败标记
+  void _applyTranslationFailure(String message) {
+    final text = message.trim().isEmpty
+        ? t.common.translateFailedPleaseTryAgainLater
+        : message.trim();
+    setState(() {
+      _rawTranslatedText = text;
+      _translatedText = text;
+      _isTranslationFailed = true;
+      _isTranslating = false;
+      _isTranslationComplete = true;
+    });
+  }
+
+  /// 流里的错误既可能是服务已经拼好的文案，也可能是裸异常
+  String _describeTranslationError(Object? error) {
+    if (error == null) return t.common.translateFailedPleaseTryAgainLater;
+    if (error is String) return error;
+    return error.toString();
   }
 
   // 处理翻译文本的格式化
   Future<void> _processTranslatedText(int token) async {
     if (!_isCurrentTranslationTask(token)) return;
-    if (_rawTranslatedText == null ||
-        _rawTranslatedText == t.common.translateFailedPleaseTryAgainLater) {
+    if (_rawTranslatedText == null || _isTranslationFailed) {
       setState(() {
         _isTranslating = false;
       });
@@ -431,6 +511,11 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
           ),
         );
         return true;
+      case IwaraUrlType.poll:
+        // 投票不分站，不用 navigateInSiteMode 切站。
+        if (urlInfo.id == null) return false;
+        NaviService.navigateToPollDetailPage(urlInfo.id!);
+        return true;
       case IwaraUrlType.rule:
       case IwaraUrlType.unknown:
         return false;
@@ -446,8 +531,8 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
 
     final shouldContinue = await showAppDialog<bool>(
       Builder(
-        builder: (dialogContext) => AlertDialog(
-          title: Text(t.common.externalLinkWarning),
+        builder: (dialogContext) => GlassAlertDialog(
+          title: t.common.externalLinkWarning,
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -489,24 +574,15 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
             ),
           ),
           actions: [
-            TextButton(
+            GlassDialogAction(
+              label: t.common.cancelExternalLink,
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              style: TextButton.styleFrom(
-                foregroundColor: Theme.of(dialogContext).colorScheme.primary,
-              ),
-              child: Text(
-                t.common.cancelExternalLink,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
             ),
-            FilledButton.icon(
+            // 打开外链是这张弹窗里「有风险」的那一侧，走 destructive 语义色
+            GlassDialogAction(
+              label: t.common.continueToExternalLink,
+              destructive: true,
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              style: FilledButton.styleFrom(
-                backgroundColor: Theme.of(dialogContext).colorScheme.error,
-                foregroundColor: Theme.of(dialogContext).colorScheme.onError,
-              ),
-              icon: const Icon(Icons.open_in_new, size: 18),
-              label: Text(t.common.continueToExternalLink),
             ),
           ],
         ),
@@ -521,12 +597,10 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
 
   void _showLinkOpenFailedToast(String href) {
     LogUtils.e('无法打开链接: $href', tag: 'CustomMarkdownBody');
-    showToastWidget(
-      MDToastWidget(
-        message: t.errors.errorWhileOpeningLink(link: href),
-        type: MDToastType.error,
-      ),
-      position: ToastPosition.top,
+    showAppToast(
+      t.errors.errorWhileOpeningLink(link: href),
+      type: AppToastType.error,
+      position: AppToastPosition.top,
     );
   }
 
@@ -551,22 +625,19 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         builder: (dialogContext) {
           final colorScheme = Theme.of(dialogContext).colorScheme;
 
-          Widget buildSiteButton(IwaraSite site) {
+          GlassDialogAction buildSiteButton(IwaraSite site) {
             final label = site == IwaraSite.ai
                 ? t.siteMode.aiSite
                 : t.siteMode.mainSite;
 
-            return FilledButton.icon(
+            return GlassDialogAction(
+              label: t.siteMode.openInSite(site: label),
               onPressed: () => Navigator.of(dialogContext).pop(site),
-              icon: Icon(
-                site == IwaraSite.ai ? Icons.auto_awesome : Icons.public,
-              ),
-              label: Text(t.siteMode.openInSite(site: label)),
             );
           }
 
-          return AlertDialog(
-            title: Text(t.siteMode.chooseLinkTargetTitle),
+          return GlassAlertDialog(
+            title: t.siteMode.chooseLinkTargetTitle,
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -598,18 +669,13 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
               ),
             ),
             actions: [
-              TextButton(
+              GlassDialogAction(
+                label: t.common.cancel,
+                emphasized: false,
                 onPressed: () => Navigator.of(dialogContext).pop(),
-                child: Text(t.common.cancel),
               ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  buildSiteButton(IwaraSite.main),
-                  buildSiteButton(IwaraSite.ai),
-                ],
-              ),
+              buildSiteButton(IwaraSite.main),
+              buildSiteButton(IwaraSite.ai),
             ],
           );
         },
@@ -745,12 +811,15 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     String? customText,
     bool? isTranslating,
     bool? isTranslationComplete,
+    bool? isTranslationFailed,
   }) {
     final translatedText = customText ?? _translatedText;
     if (translatedText == null) return const SizedBox.shrink();
     final effectiveIsTranslating = isTranslating ?? _isTranslating;
     final effectiveIsTranslationComplete =
         isTranslationComplete ?? _isTranslationComplete;
+    final effectiveIsTranslationFailed =
+        isTranslationFailed ?? _isTranslationFailed;
 
     return Container(
       decoration: BoxDecoration(
@@ -804,13 +873,28 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
             ],
           ),
           const SizedBox(height: 8),
-          if (translatedText == t.common.translateFailedPleaseTryAgainLater)
-            SelectableText(
-              translatedText,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.error,
-                fontSize: 14,
-              ),
+          if (effectiveIsTranslationFailed)
+            // 失败时把服务给出的具体原因原样显示出来（可选中复制，方便反馈）
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  size: 14,
+                  color: Theme.of(context).colorScheme.error,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: SelectableText(
+                    translatedText,
+                    onTap: widget.onTap,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ],
             )
           else if (!effectiveIsTranslationComplete && effectiveIsTranslating)
             // 翻译中显示纯文本，不使用Markdown渲染
@@ -829,6 +913,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
                 const SizedBox(height: 8),
                 SelectableText(
                   translatedText,
+                  onTap: widget.onTap,
                   style: TextStyle(
                     fontSize: 14,
                     color: Theme.of(context).colorScheme.onSurface,
@@ -844,6 +929,8 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
               skipMarkdownProcessing: true,
               clickInternalLinkByUrlLaunch: widget.clickInternalLinkByUrlLaunch,
               maxImageHeight: widget.maxImageHeight,
+              onTap: widget.onTap,
+              onLongPress: widget.onLongPress,
             ),
         ],
       ),
@@ -892,7 +979,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     BuildContext context,
     String normalizedUrl,
     EmojiSize? emojiSize,
-    Object? heroTag,
+    Object? identity,
   ) {
     if (emojiSize != null) {
       EmojiPreviewDialog.show(context: context, emojiUrl: normalizedUrl);
@@ -906,8 +993,9 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
 
     int initialIndex = 0;
     if (hasRecords) {
-      // Use Hero tag identity first (handles duplicated URLs correctly).
-      initialIndex = records.indexWhere((r) => identical(r.heroTag, heroTag));
+      // 先按身份令牌对（同一个 URL 在一篇里出现多次时，只有它分得清点的是哪一张）；
+      // 对不上再退回按 URL 找。
+      initialIndex = records.indexWhere((r) => identical(r.identity, identity));
       if (initialIndex < 0) {
         initialIndex = records.indexWhere((r) => r.url == normalizedUrl);
       }
@@ -927,17 +1015,11 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
               .toList(growable: false)
         : [_buildImageItem(normalizedUrl, id: 'markdown:0')];
 
-    final tappedId = 'markdown:$initialIndex';
     pushPhotoViewWrapperOverlay(
       context: context,
       imageItems: imageItems,
       initialIndex: initialIndex,
       menuItemsBuilder: (_, imageItem) => _buildImageMenuItems(imageItem),
-      // Only provide a hero tag for the initially tapped image to avoid
-      // duplicate-hero-tag crashes when the markdown contains repeated URLs.
-      heroTagBuilder: heroTag == null
-          ? null
-          : (item) => item.data.id == tappedId ? heroTag : null,
     );
   }
 
@@ -1050,6 +1132,23 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     double normalImagePlaceholderHeight,
     List<_MarkdownNormalImageRecord> normalImageRecords,
   ) {
+    // 投票卡片借的是图片语法（见 MarkdownFormatter.pollEmbedScheme），在这里
+    // 截走：它不进大图浏览器的图片列表，也不走 URL 预处理。
+    final trimmedUrl = url.trim();
+    if (trimmedUrl.startsWith(MarkdownFormatter.pollEmbedScheme)) {
+      final pollId = trimmedUrl.substring(
+        MarkdownFormatter.pollEmbedScheme.length,
+      );
+      if (pollId.isNotEmpty) {
+        // 图片 builder 的产物是 WidgetSpan：Flutter 会把整只子树按字号缩放
+        // （_AutoScaleInlineWidget），里面的 Text 又会再按 MediaQuery 放大一次，
+        // 系统字号调大时字就成了平方倍。这里关掉内层那一次。
+        return MediaQuery.withNoTextScaling(
+          child: PollEmbedCard(pollId: pollId),
+        );
+      }
+    }
+
     try {
       final preprocessedUrl =
           widget.urlPreprocessor?.call(url.trim()) ?? url.trim();
@@ -1068,25 +1167,26 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
               normalImagePlaceholderHeight,
             );
 
-      final Object? heroTag = emojiSize == null ? Object() : null;
-      final imageWithOptionalHero = heroTag == null
-          ? image
-          : Hero(tag: heroTag, child: image);
+      // 每张非表情图配一枚**身份令牌**。它曾经兼任 Hero 标签（图片飞进大图页），
+      // Hero 已于 2026-09-05 整只移除，令牌留着还有用：一篇正文里同一个 URL 可能
+      // 出现好几次，只有引用相等分得清用户点的是哪一张（见 [_handleMarkdownImageTap]）。
+      final Object? identity = emojiSize == null ? Object() : null;
 
       // Keep a list of rendered non-emoji images so we can open a paged viewer.
-      if (emojiSize == null && heroTag != null) {
+      if (identity != null) {
         normalImageRecords.add(
-          _MarkdownNormalImageRecord(url: normalizedUrl, heroTag: heroTag),
+          _MarkdownNormalImageRecord(url: normalizedUrl, identity: identity),
         );
       }
 
       return GestureDetector(
-        onTap: () =>
-            _handleMarkdownImageTap(context, normalizedUrl, emojiSize, heroTag),
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: imageWithOptionalHero,
+        onTap: () => _handleMarkdownImageTap(
+          context,
+          normalizedUrl,
+          emojiSize,
+          identity,
         ),
+        child: MouseRegion(cursor: SystemMouseCursors.click, child: image),
       );
     } catch (e) {
       LogUtils.e('图片加载失败', tag: 'CustomMarkdownBody', error: e);
@@ -1106,11 +1206,34 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         : MarkdownConfig.defaultConfig;
 
     final baseTable = baseConfig.table;
+    final base = widget.baseTextStyle;
 
     return baseConfig.copy(
       configs: [
+        if (base != null) ...[
+          PConfig(textStyle: base),
+          // ⛔ 标题也要压下来。降级渲染的地方（脚注）本来不该出现标题，但
+          // **setext 语法会凭空造出一个**：`一句话↵---` 里那句话就是 H2。
+          // 已经发出去的评论改不了，所以渲染端必须扛得住——不压的话那句话会
+          // 以 24px 粗体杵在 11px 的脚注里（2026-09-21 用户截图那条就是）。
+          H1Config(style: base.copyWith(fontWeight: FontWeight.w700)),
+          H2Config(style: base.copyWith(fontWeight: FontWeight.w700)),
+          H3Config(style: base.copyWith(fontWeight: FontWeight.w700)),
+          H4Config(style: base.copyWith(fontWeight: FontWeight.w600)),
+          H5Config(style: base.copyWith(fontWeight: FontWeight.w600)),
+          H6Config(style: base.copyWith(fontWeight: FontWeight.w600)),
+        ],
         widget.showHorizontalRules
-            ? baseConfig.hr
+            ? (base == null
+                  ? baseConfig.hr
+                  // 降级渲染时那条 `<hr>` 也要跟着轻下来：正文那条 2px 的深灰
+                  // 横杠摆在 11px 的脚注里，会比它分隔的字还抢眼。
+                  : HrConfig(
+                      height: 1,
+                      color: (base.color ?? baseConfig.hr.color).withValues(
+                        alpha: 0.45,
+                      ),
+                    ))
             : const HrConfig(height: 0, color: Colors.transparent),
         // 当表格列较多、宽度超出屏幕时，包裹一层横向滚动以便查看被遮挡的列
         TableConfig(
@@ -1153,42 +1276,61 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
   }
 
   Widget _buildMarkdownContent(MarkdownConfig config) {
-    return SelectionArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: _markdownGenerator.buildWidgets(
-          _showOriginal ? widget.data : _displayData,
-          config: config,
-        ),
+    Widget content = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: _markdownGenerator.buildWidgets(
+        _showOriginal ? widget.data : _displayData,
+        config: config,
       ),
     );
+    if (widget.onTap != null || widget.onLongPress != null) {
+      // 必须挂在 SelectionArea 内侧（见 onTap / onLongPress 字段注释）
+      // 长按走 GlassLongPressMenuArea：除了给出落点，它还会把这根按着的
+      // 手指交给弹出来的菜单（按住不抬手直接划到某一条上松手即选中）。
+      content = GlassLongPressMenuArea(
+        behavior: HitTestBehavior.translucent,
+        onTap: widget.onTap,
+        onMenu: widget.onLongPress,
+        child: content,
+      );
+    }
+    // 拖选不在场时（头显）就别装 SelectionArea：它内部那只横向拖动识别器会把
+    // TabBarView 的翻页手势吃掉（见 [CustomMarkdownBody.selectable]）。
+    final bool selectable =
+        widget.selectable ?? DeviceFormFactorUtils.supportsDragTextSelection;
+    if (!selectable) return content;
+    return SelectionArea(child: content);
   }
 
-  Widget _buildProcessedTextToggle() {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: TextButton.icon(
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+  /// 翻译结果区的出现 / 消失过渡：淡入淡出 + 高度自顶部展开收起。
+  /// [content] 为 null 表示隐藏；消失时旧内容会完整走一遍反向动画。
+  Widget _animatedTranslationReveal(Widget? content) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SizeTransition(
+          sizeFactor: animation,
+          alignment: Alignment.topCenter,
+          child: child,
         ),
-        icon: Icon(
-          _showOriginal ? Icons.format_paint : Icons.format_paint_outlined,
-          size: 14,
-        ),
-        iconAlignment: IconAlignment.end,
-        label: Text(
-          _showOriginal
-              ? t.common.showProcessedText
-              : t.common.showOriginalText,
-          style: const TextStyle(fontSize: 12),
-        ),
-        onPressed: () {
-          setState(() {
-            _showOriginal = !_showOriginal;
-          });
-        },
       ),
+      // 默认 layoutBuilder 会把新旧子项居中叠放，翻译块是顶部对齐的流式内容，
+      // 过渡期间需按左上角锚定，否则收起时会从中间往两头缩
+      layoutBuilder: (currentChild, previousChildren) => Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.topLeft,
+        children: [...previousChildren, ?currentChild],
+      ),
+      child: content == null
+          ? const SizedBox.shrink(key: ValueKey('translation-hidden'))
+          : KeyedSubtree(
+              key: const ValueKey('translation-visible'),
+              child: content,
+            ),
     );
   }
 
@@ -1196,32 +1338,36 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     if (widget.translationController != null) {
       return Obx(() {
         final controller = widget.translationController!;
-        if (!controller.hasTranslation) {
-          return const SizedBox.shrink();
-        }
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 8),
-            _buildTranslatedContent(
-              context,
-              customText: controller.translatedText.value,
-              isTranslating: controller.isTranslating.value,
-              isTranslationComplete: controller.isTranslationComplete.value,
-            ),
-          ],
-        );
+        final Widget? content = !controller.hasTranslation
+            ? null
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 8),
+                  _buildTranslatedContent(
+                    context,
+                    customText: controller.translatedText.value,
+                    isTranslating: controller.isTranslating.value,
+                    isTranslationComplete:
+                        controller.isTranslationComplete.value,
+                    isTranslationFailed: controller.isTranslationFailed.value,
+                  ),
+                ],
+              );
+        return _animatedTranslationReveal(content);
       });
     }
 
-    if (widget.showTranslationButton && _translatedText != null) {
-      return Column(
-        children: [const SizedBox(height: 8), _buildTranslatedContent(context)],
-      );
-    }
-
-    return const SizedBox.shrink();
+    final Widget? content =
+        widget.showTranslationButton && _translatedText != null
+        ? Column(
+            children: [
+              const SizedBox(height: 8),
+              _buildTranslatedContent(context),
+            ],
+          )
+        : null;
+    return _animatedTranslationReveal(content);
   }
 
   Widget _buildTranslationControls(BuildContext context) {
@@ -1240,8 +1386,23 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     );
   }
 
+  /// 上次通知给外部的处理状态；build 里比对，变化才 post-frame 通知。
+  bool? _lastNotifiedProcessed;
+
+  void _notifyProcessedContent() {
+    final cb = widget.onProcessedContentChanged;
+    if (cb == null) return;
+    final v = _hasProcessedContent;
+    if (_lastNotifiedProcessed == v) return;
+    _lastNotifiedProcessed = v;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) cb(v);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    _notifyProcessedContent();
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final maxImageHeight = widget.maxImageHeight;
     final normalImagePlaceholderHeight = maxImageHeight != null
@@ -1269,10 +1430,6 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         children: [
           if (widget.translationButtonAtTop) _buildTranslationControls(context),
           markdownContent,
-          if (_hasProcessedContent) ...[
-            const SizedBox(height: 8),
-            _buildProcessedTextToggle(),
-          ],
           if (!widget.translationButtonAtTop)
             _buildTranslationControls(context),
           _buildTranslationSection(context),
@@ -1284,9 +1441,11 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
 
 class _MarkdownNormalImageRecord {
   final String url;
-  final Object heroTag;
 
-  const _MarkdownNormalImageRecord({required this.url, required this.heroTag});
+  /// 这一张在本次渲染里的身份令牌，见 [_MarkdownRenderer] 里造它的地方。
+  final Object identity;
+
+  const _MarkdownNormalImageRecord({required this.url, required this.identity});
 }
 
 class _DelayedMarkdownImagePlaceholder extends StatefulWidget {

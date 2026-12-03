@@ -1,8 +1,7 @@
 // avatar_widget.dart
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/common/constants.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:i_iwara/app/models/user.model.dart';
 
 class AvatarWidget extends StatelessWidget {
@@ -12,6 +11,18 @@ class AvatarWidget extends StatelessWidget {
   final User? user;
   final double? size;
 
+  /// 在线绿点距头像外接方框右下角的内缩，默认 0（贴在圆周的 45° 上，
+  /// 也就是绝大多数列表里那个位置）。
+  ///
+  /// **只有把头像塞进一个会裁成圆形的容器时才需要给正值**——例如
+  /// header 上的玻璃身份圆钮：液态档的玻璃会按圆形裁掉 child，而 0 内缩时
+  /// 绿点整只落在圆外，会被裁没。算法见
+  /// [GlassTokens.circleBadgeInset]，调用点用它算出该传多少。
+  final double indicatorInset;
+
+  /// 在线绿点直径（含描边）。定位算内缩时要用同一个值。
+  static const double onlineIndicatorSize = 12;
+
   const AvatarWidget({
     super.key,
     this.avatarUrl,
@@ -19,6 +30,7 @@ class AvatarWidget extends StatelessWidget {
     this.onTap,
     this.user,
     this.size = 40,
+    this.indicatorInset = 0,
   });
 
   bool get _isOnline {
@@ -48,7 +60,9 @@ class AvatarWidget extends StatelessWidget {
     }
 
     return MouseRegion(
-      cursor: onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
+      cursor: onTap != null
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
@@ -82,35 +96,31 @@ class AvatarWidget extends StatelessWidget {
                 ),
               ),
               child: ClipOval(
-                child: CachedNetworkImage(
+                child: CachedListImage(
                   imageUrl: finalAvatarUrl,
                   httpHeaders: headers ?? {},
                   fit: BoxFit.cover,
                   memCacheWidth: (size! * 2).toInt(),
-                  fadeInDuration: const Duration(milliseconds: 50),
-                  placeholderFadeInDuration: const Duration(milliseconds: 0),
-                  fadeOutDuration: const Duration(milliseconds: 0),
-                  maxWidthDiskCache: 200,
-                  maxHeightDiskCache: 200,
-                  placeholder: (context, url) => _buildPlaceholder(),
-                  errorWidget: (context, url, error) => CachedNetworkImage(
+                  placeholder: _buildPlaceholder,
+                  errorWidget: (context, url, error) => CachedListImage(
                     imageUrl: CommonConstants.defaultAvatarUrl,
                     httpHeaders: headers ?? {},
                     fit: BoxFit.cover,
                     memCacheWidth: (size! * 2).toInt(),
-                    placeholder: (context, url) => _buildPlaceholder(),
-                    errorWidget: (context, url, error) => const Icon(Icons.error),
+                    placeholder: _buildPlaceholder,
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
                   ),
                 ),
               ),
             ),
             if (_isOnline)
               Positioned(
-                right: 0,
-                bottom: 0,
+                right: indicatorInset,
+                bottom: indicatorInset,
                 child: Container(
-                  width: 12,
-                  height: 12,
+                  width: onlineIndicatorSize,
+                  height: onlineIndicatorSize,
                   decoration: BoxDecoration(
                     color: Colors.green,
                     shape: BoxShape.circle,
@@ -126,14 +136,12 @@ class AvatarWidget extends StatelessWidget {
       ),
     );
   }
-  
-  Widget _buildPlaceholder() {
-    return Shimmer.fromColors(
-      baseColor: Colors.grey[300]!,
-      highlightColor: Colors.grey[100]!,
-      child: Container(
-        color: Colors.white,
-      ),
+
+  static Widget _buildPlaceholder(BuildContext context, String _) {
+    // Slow image requests must not leave a ticker and a shader mask running
+    // per avatar.
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
     );
   }
 }

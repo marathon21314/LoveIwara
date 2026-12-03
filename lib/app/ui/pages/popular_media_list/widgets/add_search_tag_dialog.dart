@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/tag_localization_service.dart';
 import 'package:i_iwara/app/services/user_preference_service.dart';
 import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_picker_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import '../../../../../common/enums/media_enums.dart';
 import '../../../../models/tag.model.dart';
@@ -51,114 +52,119 @@ class _AddSearchTagDialogState extends State<AddSearchTagDialog> {
   @override
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: 1200,
-          minWidth: 400,
-          maxHeight: 800,
-        ),
-        child: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: textEditingController,
-                      decoration: InputDecoration(
-                        hintText: t.search.searchTags,
-                      ),
-                      onSubmitted: (value) {
-                        tagController.getTags(refresh: true);
-                      },
-                    ),
-                  ),
-                  // 搜索按钮
-                  IconButton(
-                    icon: const Icon(Icons.search),
-                    onPressed: () {
-                      tagController.getTags(refresh: true);
-                    },
-                  ),
-                  // 关闭按钮
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () {
-                      AppService.tryPop();
-                    },
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            Obx(() {
-              if (tagController.isLoading.value && tagController.tags.isEmpty) {
-                return const Center(child: CircularProgressIndicator());
-              }
 
-              if (tagController.tags.isEmpty) {
-                return const MyEmptyWidget();
-              }
-
-              return Expanded(
-                child: ListView.builder(
-                  controller: scrollController,
-                  itemCount:
-                      tagController.tags.length +
-                      (tagController.hasMore.value ? 1 : 0),
-                  itemBuilder: (context, index) {
-                    if (index == tagController.tags.length) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-
-                    final tag = tagController.tags[index];
-                    return ListTile(
-                      title: Text(
-                        TagLocalizationService.displayNameWithId(tag.id),
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                      subtitle: _buildTagRatings(tag, context),
-                      trailing: Obx(
-                        () => IconButton(
-                          icon: Icon(
-                            userPreferenceService.isUserSearchTagObject(tag)
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color:
-                                userPreferenceService.isUserSearchTagObject(tag)
-                                ? Colors.red
-                                : null,
-                          ),
-                          onPressed: () {
-                            if (userPreferenceService.isUserSearchTagObject(
-                              tag,
-                            )) {
-                              userPreferenceService.removeVideoSearchTag(tag);
-                            } else {
-                              userPreferenceService.addVideoSearchTag(tag);
-                            }
-                          },
-                        ),
-                      ),
-                      onTap: () {
-                        if (userPreferenceService.isUserSearchTagObject(tag)) {
-                          userPreferenceService.removeVideoSearchTag(tag);
-                        } else {
-                          userPreferenceService.addVideoSearchTag(tag);
-                        }
-                      },
-                    );
+    return GlassPickerDialog(
+      title: t.favoriteTags.addIwaraTag,
+      constraints: const BoxConstraints(
+        maxWidth: 1200,
+        minWidth: 400,
+        maxHeight: 800,
+      ),
+      rows: [
+        // 搜索行：玻璃输入胶囊 + 搜索圆钮（远程检索，显式触发）
+        GlassPickerRow.field(
+          child: Row(
+            children: [
+              Expanded(
+                child: GlassPickerField(
+                  controller: textEditingController,
+                  hintText: t.search.searchTags,
+                  icon: Icons.search,
+                  onSubmitted: (value) {
+                    tagController.getTags(refresh: true);
                   },
                 ),
-              );
-            }),
-          ],
+              ),
+              const SizedBox(width: 10),
+              GlassIconButton(
+                standalone: true,
+                icon: const Icon(Icons.search),
+                tooltip: t.common.search,
+                onPressed: () {
+                  tagController.getTags(refresh: true);
+                },
+              ),
+            ],
+          ),
         ),
-      ),
+      ],
+      bodyBuilder: _buildBody,
     );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    double headerExtent,
+    double footerExtent,
+  ) {
+    return Obx(() {
+      if (tagController.isLoading.value && tagController.tags.isEmpty) {
+        return Padding(
+          padding: EdgeInsets.only(top: headerExtent),
+          child: const Center(child: CircularProgressIndicator()),
+        );
+      }
+
+      if (tagController.tags.isEmpty) {
+        return Padding(
+          padding: EdgeInsets.only(top: headerExtent),
+          child: const MyEmptyWidget(),
+        );
+      }
+
+      return ListView.builder(
+        controller: scrollController,
+        // headerExtent 由 GlassPickerDialog 实测下发（已含 8px 尾部留白）：
+        // 蒙层的尾巴还会往下压一小段，但走到 header 底缘时已经淡到峰值的两成
+        // 出头，首屏条目是从渐变里「溶」出来的，不是被一条硬边切开。
+        padding: EdgeInsets.only(top: headerExtent, bottom: 12),
+        itemCount:
+            tagController.tags.length + (tagController.hasMore.value ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index == tagController.tags.length) {
+            return const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final tag = tagController.tags[index];
+          return ListTile(
+            title: Text(
+              TagLocalizationService.displayNameWithId(tag.id),
+              style: const TextStyle(fontSize: 16),
+            ),
+            subtitle: _buildTagRatings(tag, context),
+            trailing: Obx(
+              () => IconButton(
+                icon: Icon(
+                  userPreferenceService.isUserSearchTagObject(tag)
+                      ? Icons.favorite
+                      : Icons.favorite_border,
+                  color: userPreferenceService.isUserSearchTagObject(tag)
+                      ? Colors.red
+                      : null,
+                ),
+                onPressed: () {
+                  if (userPreferenceService.isUserSearchTagObject(tag)) {
+                    userPreferenceService.removeVideoSearchTag(tag);
+                  } else {
+                    userPreferenceService.addVideoSearchTag(tag);
+                  }
+                },
+              ),
+            ),
+            onTap: () {
+              if (userPreferenceService.isUserSearchTagObject(tag)) {
+                userPreferenceService.removeVideoSearchTag(tag);
+              } else {
+                userPreferenceService.addVideoSearchTag(tag);
+              }
+            },
+          );
+        },
+      );
+    });
   }
 
   Widget _buildTagRatings(Tag tag, BuildContext context) {

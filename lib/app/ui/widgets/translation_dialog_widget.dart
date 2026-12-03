@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/translation_powered_by_widget.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
@@ -182,14 +183,10 @@ class _TranslationDialogState extends State<TranslationDialog> {
                                     ClipboardData(text: translatedText),
                                   );
                                   VibrateUtils.vibrate();
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(t.download.copySuccess),
-                                        duration: const Duration(seconds: 2),
-                                      ),
-                                    );
-                                  }
+                                  showAppToast(
+                                    t.download.copySuccess,
+                                    type: AppToastType.success,
+                                  );
                                 },
                               ),
                             );
@@ -219,7 +216,8 @@ class _TranslationDialogState extends State<TranslationDialog> {
         return const SizedBox.shrink();
       }
 
-      final isThinking = _translationController.isStreamTranslating &&
+      final isThinking =
+          _translationController.isStreamTranslating &&
           (_translationController.translatedText.value?.isEmpty ?? true);
 
       return Padding(
@@ -390,9 +388,19 @@ class _TranslationDialogState extends State<TranslationDialog> {
 
                                 if (isTranslating && translatedText == null) {
                                   return _buildShimmerLoading(theme);
-                                } else {
-                                  return SelectableText(translatedText ?? '');
                                 }
+                                // 失败时 translatedText 里装的是具体报错，标红显示
+                                final failed = _translationController
+                                    .isTranslationFailed
+                                    .value;
+                                return SelectableText(
+                                  translatedText ?? '',
+                                  style: failed
+                                      ? TextStyle(
+                                          color: theme.colorScheme.error,
+                                        )
+                                      : null,
+                                );
                               }),
                       ),
                     ],

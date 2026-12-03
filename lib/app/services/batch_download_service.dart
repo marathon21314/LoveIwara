@@ -489,8 +489,8 @@ class BatchDownloadService extends GetxService {
       throw DuplicateTaskException();
     }
 
-    // 4. 获取保存路径
-    final savePath = await _downloadPathService.getGalleryDownloadPath(
+    // 4. 获取保存路径（批量从不弹框：桌面「每次询问」模式也全量按模板落盘）
+    final savePath = await _downloadPathService.getGalleryDownloadPathForBatch(
       gallery: galleryInfo,
     );
 
@@ -504,9 +504,11 @@ class BatchDownloadService extends GetxService {
       imageList[file.id] = file.getOriginalImageUrl();
     }
 
+    // 预览图存**静图海报**地址：图库里混着的视频，大图档给的就是这张静图，而
+    // `getLargeImageUrl()` 对视频会回落到原文件（13MB webm），拿去当封面画不出来。
     final previewUrls = galleryInfo.files
         .take(3)
-        .map((f) => f.getLargeImageUrl())
+        .map((f) => f.getPosterUrl())
         .toList();
 
     // 6. 创建下载任务
