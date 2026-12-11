@@ -1,0 +1,53 @@
+{
+  "tag": "0.9.0",
+  "name": "0.9.0",
+  "date": "2026-12-10",
+  "url": "https://github.com/FoxSensei001/LoveIwara/releases/tag/0.9.0",
+  "assets": [
+    {
+      "name": "i_iwara-0.9.0-arm64-v8a.apk",
+      "size": 51622068,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-arm64-v8a.apk"
+    },
+    {
+      "name": "i_iwara-0.9.0-armeabi-v7a.apk",
+      "size": 34527597,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-armeabi-v7a.apk"
+    },
+    {
+      "name": "i_iwara-0.9.0-ios.ipa",
+      "size": 47998828,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-ios.ipa"
+    },
+    {
+      "name": "i_iwara-0.9.0-macos.dmg",
+      "size": 98234821,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-macos.dmg"
+    },
+    {
+      "name": "i_iwara-0.9.0-quest-arm64-v8a.apk",
+      "size": 128696051,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-quest-arm64-v8a.apk"
+    },
+    {
+      "name": "i_iwara-0.9.0-universal.apk",
+      "size": 103386202,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-universal.apk"
+    },
+    {
+      "name": "i_iwara-0.9.0-windows-setup.exe",
+      "size": 50431739,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-windows-setup.exe"
+    },
+    {
+      "name": "i_iwara-0.9.0-x86_64.apk",
+      "size": 35093587,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-x86_64.apk"
+    },
+    {
+      "name": "i_iwara-linux-0.9.0.tar.gz.zip",
+      "size": 47858527,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-linux-0.9.0.tar.gz.zip"
+    }
+  ]
+}
