@@ -104,6 +104,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsPagedSearchEn pagedSearch = TranslationsPagedSearchEn.internal(_root);
 	late final TranslationsPollEn poll = TranslationsPollEn.internal(_root);
 	late final TranslationsFrameInterpEn frameInterp = TranslationsFrameInterpEn.internal(_root);
+	late final TranslationsTagsPromoEn tagsPromo = TranslationsTagsPromoEn.internal(_root);
+	late final TranslationsUserRoleEn userRole = TranslationsUserRoleEn.internal(_root);
+	late final TranslationsDonateEn donate = TranslationsDonateEn.internal(_root);
+	late final TranslationsTagPickerEn tagPicker = TranslationsTagPickerEn.internal(_root);
 }
 
 // Path: personalProfile
@@ -755,6 +759,18 @@ class TranslationsCommonEn {
 
 	/// en: 'Original Text'
 	String get originalText => 'Original Text';
+
+	/// en: 'Translated'
+	String get translatedTag => 'Translated';
+
+	/// en: 'Translation'
+	String get translationText => 'Translation';
+
+	/// en: 'Already in the target language'
+	String get alreadyInTargetLanguage => 'Already in the target language';
+
+	/// en: 'Translating'
+	String get translatingShort => 'Translating';
 
 	/// en: 'Show Original Text'
 	String get showOriginalText => 'Show Original Text';
@@ -2097,8 +2113,8 @@ class TranslationsSettingsEn {
 	/// en: 'Theater Mode'
 	String get theaterMode => 'Theater Mode';
 
-	/// en: 'After opening, the player background will be set to the blurred version of the video cover'
-	String get theaterModeDesc => 'After opening, the player background will be set to the blurred version of the video cover';
+	/// en: 'The black bars around the video glow with soft light from the current frame, following the video'
+	String get theaterModeDesc => 'The black bars around the video glow with soft light from the current frame, following the video';
 
 	/// en: 'App Links'
 	String get appLinks => 'App Links';
@@ -2127,29 +2143,11 @@ class TranslationsSettingsEn {
 	/// en: 'Smooth'
 	String get glassQualityStandard => 'Smooth';
 
-	/// en: 'Lightweight glass with highlights and consistent frame pacing'
-	String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
-
 	/// en: 'Full refraction'
 	String get glassQualityPremium => 'Full refraction';
 
-	/// en: 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass'
-	String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-
-	/// en: 'Currently active'
-	String get glassQualityCurrent => 'Currently active';
-
-	/// en: 'Navigation glass parameters apply live to headers, buttons and the bottom bar'
-	String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
-
 	/// en: 'Preview'
 	String get glassPreview => 'Preview';
-
-	/// en: 'Only takes effect with the full refraction quality'
-	String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-
-	/// en: 'With the smooth quality, only takes effect when background blur is above 0'
-	String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 
 	/// en: 'Opacity'
 	String get glassOpacity => 'Opacity';
@@ -2157,11 +2155,11 @@ class TranslationsSettingsEn {
 	/// en: 'Background blur (sigma)'
 	String get glassBlur => 'Background blur (sigma)';
 
-	/// en: '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness'
-	String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
+	/// en: 'Navigation'
+	String get glassTargetNav => 'Navigation';
 
-	/// en: 'Advanced navigation parameters'
-	String get glassAdvancedParameters => 'Advanced navigation parameters';
+	/// en: 'Menu'
+	String get glassTargetMenu => 'Menu';
 
 	/// en: 'Lens thickness'
 	String get glassThickness => 'Lens thickness';
@@ -3710,9 +3708,6 @@ class TranslationsMarkdownEn {
 	/// en: 'Support auto convert link below:'
 	String get supportAutoConvertLinkBelow => 'Support auto convert link below:';
 
-	/// en: '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link'
-	String get convertLinkExample => '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link';
-
 	/// en: 'Mention User'
 	String get mentionUser => 'Mention User';
 
@@ -5229,11 +5224,8 @@ class TranslationsDisplaySettingsEn {
 	/// en: 'Mark followed creators'
 	String get followingMarkTitle => 'Mark followed creators';
 
-	/// en: 'In media lists, followed creators' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)'
-	String get followingMarkDesc => 'In media lists, followed creators\' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)';
-
-	/// en: 'Following'
-	String get followingMarkTag => 'Following';
+	/// en: 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator's own page leaves the creator unmarked'
+	String get followingMarkDesc => 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator\'s own page leaves the creator unmarked';
 }
 
 // Path: layoutSettings
@@ -8086,6 +8078,12 @@ class TranslationsAiEn {
 	/// en: 'Catalog says ${tokens}'
 	String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
 
+	/// en: 'Context length'
+	String get contextWindowLabel => 'Context length';
+
+	/// en: 'Not in the catalog; check the model's docs'
+	String get contextWindowUnknown => 'Not in the catalog; check the model\'s docs';
+
 	/// en: 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit.'
 	String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 
@@ -8421,6 +8419,357 @@ class TranslationsFrameInterpEn {
 	late final TranslationsFrameInterpErrorEn error = TranslationsFrameInterpErrorEn.internal(_root);
 	late final TranslationsFrameInterpNotificationEn notification = TranslationsFrameInterpNotificationEn.internal(_root);
 	late final TranslationsFrameInterpComponentEn component = TranslationsFrameInterpComponentEn.internal(_root);
+	late final TranslationsFrameInterpRemoteEn remote = TranslationsFrameInterpRemoteEn.internal(_root);
+}
+
+// Path: tagsPromo
+class TranslationsTagsPromoEn {
+	TranslationsTagsPromoEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator'
+	String get line => 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator';
+
+	/// en: 'Easier tagging for creators'
+	String get title => 'Easier tagging for creators';
+
+	/// en: 'Iwara website enhancements for creators · desktop browser'
+	String get tagline => 'Iwara website enhancements for creators · desktop browser';
+
+	/// en: 'Recommend it to the creator — picking and tidying tags gets much easier.'
+	String get intro => 'Recommend it to the creator — picking and tidying tags gets much easier.';
+
+	/// en: 'Multilingual tag picker'
+	String get fTags => 'Multilingual tag picker';
+
+	/// en: 'Step-by-step publishing'
+	String get fPublish => 'Step-by-step publishing';
+
+	/// en: 'Drafts & templates'
+	String get fDrafts => 'Drafts & templates';
+
+	/// en: 'Works management wall'
+	String get fWall => 'Works management wall';
+
+	/// en: 'View the plugin'
+	String get open => 'View the plugin';
+}
+
+// Path: userRole
+class TranslationsUserRoleEn {
+	TranslationsUserRoleEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'User'
+	String get user => 'User';
+
+	/// en: 'Current'
+	String get current => 'Current';
+
+	/// en: 'Can comment, post and reply in the forum, and upload works'
+	String get limitedCan => 'Can comment, post and reply in the forum, and upload works';
+
+	/// en: 'What you post waits for moderator review: minutes to days'
+	String get limitedReview => 'What you post waits for moderator review: minutes to days';
+
+	/// en: 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn't how you get there'
+	String get limitedPromote => 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn\'t how you get there';
+
+	/// en: 'Previously banned accounts land here and aren't promoted automatically'
+	String get limitedBanned => 'Previously banned accounts land here and aren\'t promoted automatically';
+
+	/// en: 'Only the most basic site features'
+	String get restrictedBasic => 'Only the most basic site features';
+
+	/// en: 'No interaction with other users at all'
+	String get restrictedNoInteract => 'No interaction with other users at all';
+
+	/// en: 'For banned accounts or special cases'
+	String get restrictedWho => 'For banned accounts or special cases';
+
+	/// en: 'Admin'
+	String get admin => 'Admin';
+
+	/// en: 'Can use every feature of the site.'
+	String get adminDesc => 'Can use every feature of the site.';
+
+	/// en: 'Officer'
+	String get officer => 'Officer';
+
+	/// en: 'Manages site pages, rules and other admin functions, with the strongest moderation powers.'
+	String get officerDesc => 'Manages site pages, rules and other admin functions, with the strongest moderation powers.';
+
+	/// en: 'Moderator'
+	String get moderator => 'Moderator';
+
+	/// en: 'Handles basic moderation: banning users and editing or removing what they post.'
+	String get moderatorDesc => 'Handles basic moderation: banning users and editing or removing what they post.';
+
+	/// en: 'Community Assistant'
+	String get janitor => 'Community Assistant';
+
+	/// en: 'Can see pages others can't (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.'
+	String get janitorDesc => 'Can see pages others can\'t (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.';
+
+	/// en: 'Limited'
+	String get limited => 'Limited';
+
+	/// en: 'Restricted'
+	String get restricted => 'Restricted';
+}
+
+// Path: donate
+class TranslationsDonateEn {
+	TranslationsDonateEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tip'
+	String get button => 'Tip';
+
+	/// en: 'Support ${name}'
+	String title({required Object name}) => 'Support ${name}';
+
+	/// en: 'Tips on Iwara are paid in Wura, the site's own currency, and are sent on the website.'
+	String get lead => 'Tips on Iwara are paid in Wura, the site\'s own currency, and are sent on the website.';
+
+	/// en: 'Get Wura'
+	String get step1Title => 'Get Wura';
+
+	/// en: 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.'
+	String get step1 => 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.';
+
+	/// en: 'Redeem it'
+	String get step2Title => 'Redeem it';
+
+	/// en: 'Redeem the code on the website and the balance shows up in your wallet.'
+	String get step2 => 'Redeem the code on the website and the balance shows up in your wallet.';
+
+	/// en: 'Tip on their profile'
+	String get step3Title => 'Tip on their profile';
+
+	/// en: 'Open ${name}'s profile, tap Donate, and enter an amount and a message.'
+	String step3({required Object name}) => 'Open ${name}\'s profile, tap Donate, and enter an amount and a message.';
+
+	/// en: 'What is Wura?'
+	String get whatIsWura => 'What is Wura?';
+
+	/// en: 'Couldn't load the explanation. You can read it on the website.'
+	String get loadFailed => 'Couldn\'t load the explanation. You can read it on the website.';
+
+	/// en: 'Tip on the website'
+	String get openWeb => 'Tip on the website';
+
+	/// en: 'Why do only some creators have this button? Tips can only go to creators who joined Iwara's ${program}, so the button only appears on their videos, galleries and profiles.'
+	String whyOnlySome({required Object program}) => 'Why do only some creators have this button? Tips can only go to creators who joined Iwara\'s ${program}, so the button only appears on their videos, galleries and profiles.';
+
+	/// en: 'Creator Program'
+	String get programName => 'Creator Program';
+}
+
+// Path: tagPicker
+class TranslationsTagPickerEn {
+	TranslationsTagPickerEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tags'
+	String get title => 'Tags';
+
+	/// en: 'Search tags'
+	String get searchHint => 'Search tags';
+
+	/// en: 'Clear search'
+	String get clearSearch => 'Clear search';
+
+	/// en: 'Tr'
+	String get translatedShort => 'Tr';
+
+	/// en: 'ID'
+	String get originalShort => 'ID';
+
+	/// en: 'Show translated names'
+	String get showTranslated => 'Show translated names';
+
+	/// en: 'Show original names'
+	String get showOriginal => 'Show original names';
+
+	/// en: 'Browse all tags'
+	String get browseAll => 'Browse all tags';
+
+	/// en: 'Browse by group'
+	String get browseByGroup => 'Browse by group';
+
+	/// en: 'Back'
+	String get back => 'Back';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'For you'
+	String get recommended => 'For you';
+
+	/// en: 'All groups'
+	String get allGroups => 'All groups';
+
+	/// en: 'Search'
+	String get searchTitle => 'Search';
+
+	/// en: 'No matching tags'
+	String get noMatch => 'No matching tags';
+
+	/// en: 'Not in dictionary'
+	String get unknownTag => 'Not in dictionary';
+
+	/// en: 'Exclude'
+	String get exclude => 'Exclude';
+
+	/// en: 'Switch to include'
+	String get toInclude => 'Switch to include';
+
+	/// en: 'Switch to exclude'
+	String get toExclude => 'Switch to exclude';
+
+	/// en: 'Select'
+	String get select => 'Select';
+
+	/// en: 'Deselect'
+	String get deselect => 'Deselect';
+
+	/// en: 'Remove ${name}'
+	String removeTag({required Object name}) => 'Remove ${name}';
+
+	/// en: 'All'
+	String get modeAll => 'All';
+
+	/// en: 'Any'
+	String get modeAny => 'Any';
+
+	/// en: 'How multiple tags match'
+	String get modeLabel => 'How multiple tags match';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Apply'
+	String get apply => 'Apply';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: '${n} selected'
+	String selectedCount({required Object n}) => '${n} selected';
+
+	/// en: '${used} of ${limit} used'
+	String limitUsed({required Object used, required Object limit}) => '${used} of ${limit} used';
+
+	/// en: 'Up to ${limit}'
+	String limitReached({required Object limit}) => 'Up to ${limit}';
+
+	/// en: 'Already on the list'
+	String get alreadyListed => 'Already on the list';
+
+	/// en: 'same as ${name}'
+	String sameAs({required Object name}) => 'same as ${name}';
+
+	/// en: 'Other'
+	String get otherBlock => 'Other';
+
+	/// en: '${n} tags under ${name}'
+	String drillInto({required Object n, required Object name}) => '${n} tags under ${name}';
+
+	/// en: 'On this page'
+	String get toc => 'On this page';
+
+	/// en: 'Pick a category'
+	String get needCategory => 'Pick a category';
+
+	late final TranslationsTagPickerHomeEn home = TranslationsTagPickerHomeEn.internal(_root);
+	late final TranslationsTagPickerWorkEn work = TranslationsTagPickerWorkEn.internal(_root);
+	late final TranslationsTagPickerDisplayEn display = TranslationsTagPickerDisplayEn.internal(_root);
+	late final TranslationsTagPickerManageEn manage = TranslationsTagPickerManageEn.internal(_root);
+	Map<String, String> get groups => {
+		'work': 'Works',
+		'character': 'Characters',
+		'music': 'Music',
+		'genre': 'Genres',
+		'appearance': 'Appearance',
+		'outfit': 'Outfits',
+		'adult': 'Adult',
+		'creator': 'Creators',
+		'format': 'Format',
+		'category': 'Categories',
+		'other': 'Other',
+	};
+	Map<String, String> get subs => {
+		'work_game': 'Games',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTubers',
+		'work_vocal_synth': 'Virtual singers',
+		'work_film_tv': 'Film · TV',
+		'work_other': 'Other',
+		'character_game': 'Games',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTubers',
+		'character_vocal_synth': 'Virtual singers',
+		'character_film_tv': 'Film · TV',
+		'character_original': 'Original',
+		'character_other': 'Other',
+		'music_song': 'Songs',
+		'music_artist': 'Artists · Groups',
+		'appearance_hair_eyes': 'Hair · Eyes',
+		'appearance_body': 'Body',
+		'appearance_species': 'Species · Kemonomimi',
+		'appearance_other': 'Other',
+		'outfit_swimwear': 'Swimwear',
+		'outfit_underwear': 'Underwear',
+		'outfit_uniform': 'Uniforms',
+		'outfit_traditional': 'Traditional',
+		'outfit_costume': 'Costumes',
+		'outfit_accessory': 'Accessories',
+		'outfit_exposure': 'State of dress',
+		'outfit_other': 'Other',
+		'act_sex': 'Sex',
+		'act_oral': 'Oral',
+		'act_anal': 'Anal',
+		'act_masturbation': 'Masturbation',
+		'act_toy': 'Toys',
+		'act_group': 'Group',
+		'act_position': 'Positions',
+		'act_other': 'Other acts',
+		'fetish_relationship': 'Relationships',
+		'fetish_domination': 'Domination',
+		'fetish_body': 'Body',
+		'fetish_fluid': 'Fluids',
+		'fetish_monster': 'Monsters',
+		'fetish_other': 'Other fetishes',
+		'genre_dance': 'Dance',
+		'genre_story': 'Story',
+		'genre_music_video': 'MV · Covers',
+		'genre_animation': 'Art style · Animation',
+		'genre_parody': 'Parody',
+		'genre_setting': 'Settings · Holidays',
+		'genre_other': 'Other',
+		'format_quality': 'Quality',
+		'format_orientation': 'Aspect',
+		'format_camera': 'Camera · View',
+		'format_vr': 'VR',
+		'format_tool': 'Tools',
+		'format_other': 'Other',
+	};
 }
 
 // Path: common.pagination
@@ -12695,6 +13044,18 @@ class TranslationsFrameInterpErrorEn {
 
 	/// en: 'Stopped because the app went to the background; restarts when you come back'
 	String get backgrounded => 'Stopped because the app went to the background; restarts when you come back';
+
+	/// en: 'Can't reach the computer doing the interpolation'
+	String get remoteUnreachable => 'Can\'t reach the computer doing the interpolation';
+
+	/// en: 'The computer revoked the pairing. Pair again.'
+	String get remoteUnauthorized => 'The computer revoked the pairing. Pair again.';
+
+	/// en: 'The computer couldn't process this video'
+	String get remoteRejected => 'The computer couldn\'t process this video';
+
+	/// en: 'Cancelled on the computer'
+	String get remoteCancelled => 'Cancelled on the computer';
 }
 
 // Path: frameInterp.notification
@@ -12725,6 +13086,291 @@ class TranslationsFrameInterpComponentEn {
 
 	/// en: 'Frame interpolation is not available on this device'
 	String get unsupported => 'Frame interpolation is not available on this device';
+}
+
+// Path: frameInterp.remote
+class TranslationsFrameInterpRemoteEn {
+	TranslationsFrameInterpRemoteEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interpolate on a computer'
+	String get entry => 'Interpolate on a computer';
+
+	/// en: 'LAN frame interpolation'
+	String get title => 'LAN frame interpolation';
+
+	/// en: 'Use the computer'
+	String get preferRemote => 'Use the computer';
+
+	/// en: 'Unpair'
+	String get unpair => 'Unpair';
+
+	/// en: 'Unpair from "${name}"? Interpolation will run on this device.'
+	String unpairConfirm({required Object name}) => 'Unpair from "${name}"? Interpolation will run on this device.';
+
+	/// en: 'My computer'
+	String get myComputer => 'My computer';
+
+	/// en: 'Address'
+	String get address => 'Address';
+
+	/// en: 'Computers nearby'
+	String get nearby => 'Computers nearby';
+
+	/// en: 'Enter address'
+	String get manualAdd => 'Enter address';
+
+	/// en: 'e.g. 192.168.1.5:47821'
+	String get addressHint => 'e.g. 192.168.1.5:47821';
+
+	/// en: 'Invalid address'
+	String get addressInvalid => 'Invalid address';
+
+	/// en: 'No interpolation service found at this address'
+	String get probeFailed => 'No interpolation service found at this address';
+
+	/// en: 'Too many attempts. Wait a moment and use the new code shown on the computer.'
+	String get pairTooMany => 'Too many attempts. Wait a moment and use the new code shown on the computer.';
+
+	/// en: 'Can't reach this computer'
+	String get pairUnreachable => 'Can\'t reach this computer';
+
+	/// en: 'Pairing failed'
+	String get pairError => 'Pairing failed';
+
+	/// en: 'LAN frame interpolation service'
+	String get hostTitle => 'LAN frame interpolation service';
+
+	/// en: 'The service couldn't start: ${error}'
+	String hostStartFailed({required Object error}) => 'The service couldn\'t start: ${error}';
+
+	/// en: 'Pairing code'
+	String get pairingCode => 'Pairing code';
+
+	/// en: 'If phones can't find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.'
+	String get firewallHint => 'If phones can\'t find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.';
+
+	/// en: 'Paired phones'
+	String get pairedDevices => 'Paired phones';
+
+	/// en: 'Revoke'
+	String get revoke => 'Revoke';
+
+	/// en: '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.'
+	String revokeConfirm({required Object name}) => '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.';
+
+	/// en: 'This device'
+	String get thisDevice => 'This device';
+
+	/// en: 'Online'
+	String get online => 'Online';
+
+	/// en: 'Unreachable'
+	String get offline => 'Unreachable';
+
+	/// en: 'Can't find your computer?'
+	String get troubleshoot => 'Can\'t find your computer?';
+
+	/// en: 'Phone and computer on the same Wi-Fi'
+	String get checkSameWifi => 'Phone and computer on the same Wi-Fi';
+
+	/// en: 'VPN or proxy off on the phone'
+	String get checkVpn => 'VPN or proxy off on the phone';
+
+	/// en: 'Computer firewall allows this app'
+	String get checkFirewall => 'Computer firewall allows this app';
+
+	/// en: 'Router: no AP isolation, not a guest network'
+	String get checkRouter => 'Router: no AP isolation, not a guest network';
+
+	/// en: 'Paired ${time}'
+	String pairedAt({required Object time}) => 'Paired ${time}';
+
+	/// en: 'Copy address'
+	String get copyAddress => 'Copy address';
+
+	/// en: 'Let phones use this computer for interpolation?'
+	String get firstUseHostTitle => 'Let phones use this computer for interpolation?';
+
+	/// en: 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.'
+	String get firstUseHostBody => 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.';
+
+	/// en: 'Turn on'
+	String get firstUseHostAction => 'Turn on';
+
+	/// en: 'Not now'
+	String get firstUseNotNow => 'Not now';
+
+	/// en: 'Use a computer for interpolation?'
+	String get firstUseClientTitle => 'Use a computer for interpolation?';
+
+	/// en: 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.'
+	String get firstUseClientBody => 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.';
+
+	/// en: 'Use this phone'
+	String get firstUseClientLocal => 'Use this phone';
+
+	/// en: 'Connect a computer'
+	String get firstUseClientConnect => 'Connect a computer';
+
+	/// en: 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service'
+	String get checkDesktopService => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service';
+
+	/// en: 'What is this page?'
+	String get hostHelpTitle => 'What is this page?';
+
+	/// en: 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.'
+	String get hostHelpWhat => 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.';
+
+	/// en: 'Turn on "LAN frame interpolation service" here'
+	String get hostHelpStep1 => 'Turn on "LAN frame interpolation service" here';
+
+	/// en: 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here'
+	String get hostHelpStep2 => 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here';
+
+	/// en: 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it's done'
+	String get hostHelpStep3 => 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it\'s done';
+
+	/// en: 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.'
+	String get hostHelpKeepOpen => 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.';
+
+	/// en: 'From ${name}'
+	String fromDevice({required Object name}) => 'From ${name}';
+
+	/// en: 'Sending to computer · ${percent}%'
+	String uploading({required Object percent}) => 'Sending to computer · ${percent}%';
+
+	/// en: 'Queued on computer · ${count} ahead'
+	String queued({required Object count}) => 'Queued on computer · ${count} ahead';
+
+	/// en: 'Computer is getting ready…'
+	String get remotePreparing => 'Computer is getting ready…';
+
+	/// en: 'Processing on computer · ${percent}% · ${speed} fps'
+	String processing({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps';
+
+	/// en: 'Fetching result · ${percent}%'
+	String downloading({required Object percent}) => 'Fetching result · ${percent}%';
+}
+
+// Path: tagPicker.home
+class TranslationsTagPickerHomeEn {
+	TranslationsTagPickerHomeEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Favorites'
+	String get pool => 'Favorites';
+
+	/// en: 'Recent'
+	String get recent => 'Recent';
+
+	/// en: 'Used before'
+	String get used => 'Used before';
+
+	/// en: 'Sensitive'
+	String get sens => 'Sensitive';
+
+	/// en: 'Tags in this folder'
+	String get folderTop => 'Tags in this folder';
+
+	/// en: 'Popular'
+	String get hot => 'Popular';
+
+	/// en: 'My favorites'
+	String get mine => 'My favorites';
+}
+
+// Path: tagPicker.work
+class TranslationsTagPickerWorkEn {
+	TranslationsTagPickerWorkEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Characters'
+	String get characters => 'Characters';
+
+	/// en: 'Parts · Sequels'
+	String get sequels => 'Parts · Sequels';
+
+	/// en: 'Other'
+	String get others => 'Other';
+}
+
+// Path: tagPicker.display
+class TranslationsTagPickerDisplayEn {
+	TranslationsTagPickerDisplayEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tag actions'
+	String get actions => 'Tag actions';
+
+	/// en: 'Watch'
+	String get watch => 'Watch';
+
+	/// en: 'Favorite'
+	String get favorite => 'Favorite';
+
+	/// en: 'Block'
+	String get block => 'Block';
+
+	/// en: 'Copy'
+	String get copy => 'Copy';
+
+	/// en: 'Watch videos tagged ${name}'
+	String watchTag({required Object name}) => 'Watch videos tagged ${name}';
+
+	/// en: 'Add to favorites'
+	String get addFavorite => 'Add to favorites';
+
+	/// en: 'Remove from favorites'
+	String get removeFavorite => 'Remove from favorites';
+
+	/// en: 'Block this tag'
+	String get blockTag => 'Block this tag';
+
+	/// en: 'Copy original name'
+	String get copyId => 'Copy original name';
+
+	/// en: 'Copied ${id}'
+	String copied({required Object id}) => 'Copied ${id}';
+}
+
+// Path: tagPicker.manage
+class TranslationsTagPickerManageEn {
+	TranslationsTagPickerManageEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Block tags'
+	String get blockTitle => 'Block tags';
+
+	/// en: 'Add'
+	String get add => 'Add';
+
+	/// en: 'Replace tag'
+	String get replaceTitle => 'Replace tag';
+
+	/// en: 'Replace'
+	String get replace => 'Replace';
+
+	/// en: 'Details'
+	String get details => 'Details';
+
+	/// en: 'Unblock this tag'
+	String get unblockTag => 'Unblock this tag';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -13411,6 +14057,10 @@ extension on Translations {
 			'common.publishedAt' => 'Published At',
 			'common.externalVideo' => 'External Video',
 			'common.originalText' => 'Original Text',
+			'common.translatedTag' => 'Translated',
+			'common.translationText' => 'Translation',
+			'common.alreadyInTargetLanguage' => 'Already in the target language',
+			'common.translatingShort' => 'Translating',
 			'common.showOriginalText' => 'Show Original Text',
 			'common.showProcessedText' => 'Show Processed Text',
 			'common.preview' => 'Preview',
@@ -13716,12 +14366,12 @@ extension on Translations {
 			'settings.basicSettings' => 'Basic Settings',
 			'settings.personalizedSettings' => 'Personalized Settings',
 			'settings.otherSettings' => 'Other Settings',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Search Config',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'This configuration determines whether the previous configuration will be used when playing videos again.',
 			'settings.playControl' => 'Play Control',
 			'settings.playbackSpeedSettings' => 'Playback & Speed',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Playback Behavior',
 			'settings.enhancementSettings' => 'Theater & Enhancement',
 			'settings.fastForwardTime' => 'Fast Forward Time',
@@ -13874,7 +14524,7 @@ extension on Translations {
 			'settings.disableForumReplyQuote' => 'Disable Forum Reply Quote',
 			'settings.disableForumReplyQuoteDesc' => 'Disable carrying replied floor information when replying in forum',
 			'settings.theaterMode' => 'Theater Mode',
-			'settings.theaterModeDesc' => 'After opening, the player background will be set to the blurred version of the video cover',
+			'settings.theaterModeDesc' => 'The black bars around the video glow with soft light from the current frame, following the video',
 			'settings.appLinks' => 'App Links',
 			'settings.defaultBrowser' => 'Default Browse',
 			'settings.defaultBrowserDesc' => 'Please open the default link configuration item in the system settings and add the iwara.tv website link',
@@ -13884,18 +14534,12 @@ extension on Translations {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -14234,10 +14878,10 @@ extension on Translations {
 			'settings.keybinding.actionGalleryPlayPause' => 'Play / Pause',
 			'settings.keybinding.actionGallerySeekBackward' => 'Rewind',
 			'settings.keybinding.actionGallerySeekForward' => 'Fast Forward',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Toggle Mute',
 			'settings.keybinding.actionPlayPause' => 'Play / Pause',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Increase Speed',
 			'settings.keybinding.actionSpeedDown' => 'Decrease Speed',
 			'settings.keybinding.actionSeekForward' => 'Seek Forward',
@@ -14748,10 +15392,10 @@ extension on Translations {
 			'videoDetail.gestureGuide.quest.still' => 'Still illustration',
 			'videoDetail.gestureGuide.quest.done' => 'Got it, continue',
 			'videoDetail.gestureGuide.quest.leftController' => 'Left hand',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Right hand',
 			'videoDetail.gestureGuide.quest.trigger' => 'Index trigger',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'Grip button',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'Both grip buttons',
 			'videoDetail.gestureGuide.quest.stick' => 'Thumbstick',
@@ -14935,7 +15579,6 @@ extension on Translations {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara Special Markdown Syntax',
 			'markdown.internalLink' => 'Internal Link',
 			'markdown.supportAutoConvertLinkBelow' => 'Support auto convert link below:',
-			'markdown.convertLinkExample' => '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link',
 			'markdown.mentionUser' => 'Mention User',
 			'markdown.mentionUserDescription' => 'Input @ followed by username, will be automatically converted to user link',
 			'markdown.markdownBasicSyntax' => 'Markdown Basic Syntax',
@@ -15262,11 +15905,11 @@ extension on Translations {
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -15776,11 +16419,11 @@ extension on Translations {
 			'translation.fallbackTranslationFailed' => 'Fallback to normal translation also failed',
 			'translation.translationSettings' => 'Translation Settings',
 			'translation.enableGoogleTranslation' => 'Enable Google Translation',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Thinking...',
 			'translation.thoughtProcess' => 'Thought Process',
 			'translation.modelCompatibility' => 'Model Compatibility',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => 'Adapt request parameters for modern models such as reasoning models (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Reasoning Model',
 			'translation.reasoningModelDescription' => 'For o1/o3, DeepSeek-R1, QwQ, etc. Folds the prompt into the user message, omits temperature, and uses max_completion_tokens',
@@ -15860,8 +16503,7 @@ extension on Translations {
 			'displaySettings.customNavigationOrderDesc' => 'Adjust the display order of pages in the bottom navigation bar and sidebar',
 			'displaySettings.mediaCardSettings' => 'Media cards',
 			'displaySettings.followingMarkTitle' => 'Mark followed creators',
-			'displaySettings.followingMarkDesc' => 'In media lists, followed creators\' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)',
-			'displaySettings.followingMarkTag' => 'Following',
+			'displaySettings.followingMarkDesc' => 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator\'s own page leaves the creator unmarked',
 			'layoutSettings.title' => 'Layout Settings',
 			'layoutSettings.descriptionTitle' => 'Layout Configuration Description',
 			'layoutSettings.descriptionContent' => 'The configuration here will determine the number of columns displayed in video and gallery list pages. You can choose auto mode to let the system automatically adjust based on screen width, or choose manual mode to fix the column count.',
@@ -16290,12 +16932,12 @@ extension on Translations {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'You cannot use the app if you disagree',
 			'firstTimeSetup.common.settingsChangeableTip' => 'These settings can be changed anytime in Settings',
 			'firstTimeSetup.common.previousStep' => 'Previous step',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Next step',
 			'firstTimeSetup.common.finishSetup' => 'Finish setup',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Please agree to the user agreement and community rules first',
 			'proxyHelper.systemProxyDetected' => 'System proxy detected',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'Copied',
 			'proxyHelper.copy' => 'Copy',
 			'tagSelector.selectTags' => 'Select Tags',
@@ -16804,12 +17446,12 @@ extension on Translations {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -16987,6 +17629,8 @@ extension on Translations {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Context length',
+			'ai.contextWindowUnknown' => 'Not in the catalog; check the model\'s docs',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -17135,10 +17779,241 @@ extension on Translations {
 			'frameInterp.error.finalizeFailed' => 'Couldn\'t save the finished file',
 			'frameInterp.error.sourceMissing' => 'The video file no longer exists',
 			'frameInterp.error.backgrounded' => 'Stopped because the app went to the background; restarts when you come back',
+			'frameInterp.error.remoteUnreachable' => 'Can\'t reach the computer doing the interpolation',
+			'frameInterp.error.remoteUnauthorized' => 'The computer revoked the pairing. Pair again.',
+			'frameInterp.error.remoteRejected' => 'The computer couldn\'t process this video',
+			'frameInterp.error.remoteCancelled' => 'Cancelled on the computer',
 			'frameInterp.notification.title' => 'Interpolating frames',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Interpolating frames · ${count} queued',
 			'frameInterp.notification.waiting' => 'Waiting to start',
 			'frameInterp.component.unsupported' => 'Frame interpolation is not available on this device',
+			'frameInterp.remote.entry' => 'Interpolate on a computer',
+			'frameInterp.remote.title' => 'LAN frame interpolation',
+			'frameInterp.remote.preferRemote' => 'Use the computer',
+			'frameInterp.remote.unpair' => 'Unpair',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Unpair from "${name}"? Interpolation will run on this device.',
+			'frameInterp.remote.myComputer' => 'My computer',
+			'frameInterp.remote.address' => 'Address',
+			'frameInterp.remote.nearby' => 'Computers nearby',
+			'frameInterp.remote.manualAdd' => 'Enter address',
+			'frameInterp.remote.addressHint' => 'e.g. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Invalid address',
+			'frameInterp.remote.probeFailed' => 'No interpolation service found at this address',
+			'frameInterp.remote.pairTooMany' => 'Too many attempts. Wait a moment and use the new code shown on the computer.',
+			'frameInterp.remote.pairUnreachable' => 'Can\'t reach this computer',
+			'frameInterp.remote.pairError' => 'Pairing failed',
+			'frameInterp.remote.hostTitle' => 'LAN frame interpolation service',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'The service couldn\'t start: ${error}',
+			'frameInterp.remote.pairingCode' => 'Pairing code',
+			'frameInterp.remote.firewallHint' => 'If phones can\'t find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.',
+			'frameInterp.remote.pairedDevices' => 'Paired phones',
+			'frameInterp.remote.revoke' => 'Revoke',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.',
+			'frameInterp.remote.thisDevice' => 'This device',
+			'frameInterp.remote.online' => 'Online',
+			'frameInterp.remote.offline' => 'Unreachable',
+			'frameInterp.remote.troubleshoot' => 'Can\'t find your computer?',
+			'frameInterp.remote.checkSameWifi' => 'Phone and computer on the same Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'VPN or proxy off on the phone',
+			'frameInterp.remote.checkFirewall' => 'Computer firewall allows this app',
+			'frameInterp.remote.checkRouter' => 'Router: no AP isolation, not a guest network',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Paired ${time}',
+			'frameInterp.remote.copyAddress' => 'Copy address',
+			'frameInterp.remote.firstUseHostTitle' => 'Let phones use this computer for interpolation?',
+			'frameInterp.remote.firstUseHostBody' => 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.',
+			'frameInterp.remote.firstUseHostAction' => 'Turn on',
+			'frameInterp.remote.firstUseNotNow' => 'Not now',
+			'frameInterp.remote.firstUseClientTitle' => 'Use a computer for interpolation?',
+			'frameInterp.remote.firstUseClientBody' => 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.',
+			'frameInterp.remote.firstUseClientLocal' => 'Use this phone',
+			'frameInterp.remote.firstUseClientConnect' => 'Connect a computer',
+			'frameInterp.remote.checkDesktopService' => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service',
+			'frameInterp.remote.hostHelpTitle' => 'What is this page?',
+			'frameInterp.remote.hostHelpWhat' => 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.',
+			'frameInterp.remote.hostHelpStep1' => 'Turn on "LAN frame interpolation service" here',
+			'frameInterp.remote.hostHelpStep2' => 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here',
+			'frameInterp.remote.hostHelpStep3' => 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it\'s done',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'From ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Sending to computer · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Queued on computer · ${count} ahead',
+			'frameInterp.remote.remotePreparing' => 'Computer is getting ready…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Fetching result · ${percent}%',
+			'tagsPromo.line' => 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator',
+			'tagsPromo.title' => 'Easier tagging for creators',
+			'tagsPromo.tagline' => 'Iwara website enhancements for creators · desktop browser',
+			'tagsPromo.intro' => 'Recommend it to the creator — picking and tidying tags gets much easier.',
+			'tagsPromo.fTags' => 'Multilingual tag picker',
+			'tagsPromo.fPublish' => 'Step-by-step publishing',
+			'tagsPromo.fDrafts' => 'Drafts & templates',
+			'tagsPromo.fWall' => 'Works management wall',
+			'tagsPromo.open' => 'View the plugin',
+			'userRole.user' => 'User',
+			'userRole.current' => 'Current',
+			'userRole.limitedCan' => 'Can comment, post and reply in the forum, and upload works',
+			'userRole.limitedReview' => 'What you post waits for moderator review: minutes to days',
+			'userRole.limitedPromote' => 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn\'t how you get there',
+			'userRole.limitedBanned' => 'Previously banned accounts land here and aren\'t promoted automatically',
+			'userRole.restrictedBasic' => 'Only the most basic site features',
+			'userRole.restrictedNoInteract' => 'No interaction with other users at all',
+			'userRole.restrictedWho' => 'For banned accounts or special cases',
+			'userRole.admin' => 'Admin',
+			'userRole.adminDesc' => 'Can use every feature of the site.',
+			'userRole.officer' => 'Officer',
+			'userRole.officerDesc' => 'Manages site pages, rules and other admin functions, with the strongest moderation powers.',
+			'userRole.moderator' => 'Moderator',
+			'userRole.moderatorDesc' => 'Handles basic moderation: banning users and editing or removing what they post.',
+			'userRole.janitor' => 'Community Assistant',
+			'userRole.janitorDesc' => 'Can see pages others can\'t (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.',
+			'userRole.limited' => 'Limited',
+			'userRole.restricted' => 'Restricted',
+			'donate.button' => 'Tip',
+			'donate.title' => ({required Object name}) => 'Support ${name}',
+			'donate.lead' => 'Tips on Iwara are paid in Wura, the site\'s own currency, and are sent on the website.',
+			'donate.step1Title' => 'Get Wura',
+			'donate.step1' => 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.',
+			'donate.step2Title' => 'Redeem it',
+			'donate.step2' => 'Redeem the code on the website and the balance shows up in your wallet.',
+			'donate.step3Title' => 'Tip on their profile',
+			'donate.step3' => ({required Object name}) => 'Open ${name}\'s profile, tap Donate, and enter an amount and a message.',
+			'donate.whatIsWura' => 'What is Wura?',
+			'donate.loadFailed' => 'Couldn\'t load the explanation. You can read it on the website.',
+			'donate.openWeb' => 'Tip on the website',
+			'donate.whyOnlySome' => ({required Object program}) => 'Why do only some creators have this button? Tips can only go to creators who joined Iwara\'s ${program}, so the button only appears on their videos, galleries and profiles.',
+			'donate.programName' => 'Creator Program',
+			'tagPicker.title' => 'Tags',
+			'tagPicker.searchHint' => 'Search tags',
+			'tagPicker.clearSearch' => 'Clear search',
+			'tagPicker.translatedShort' => 'Tr',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Show translated names',
+			'tagPicker.showOriginal' => 'Show original names',
+			'tagPicker.browseAll' => 'Browse all tags',
+			'tagPicker.browseByGroup' => 'Browse by group',
+			'tagPicker.back' => 'Back',
+			'tagPicker.close' => 'Close',
+			'tagPicker.recommended' => 'For you',
+			'tagPicker.allGroups' => 'All groups',
+			'tagPicker.searchTitle' => 'Search',
+			'tagPicker.noMatch' => 'No matching tags',
+			'tagPicker.unknownTag' => 'Not in dictionary',
+			'tagPicker.exclude' => 'Exclude',
+			'tagPicker.toInclude' => 'Switch to include',
+			'tagPicker.toExclude' => 'Switch to exclude',
+			'tagPicker.select' => 'Select',
+			'tagPicker.deselect' => 'Deselect',
+			'tagPicker.removeTag' => ({required Object name}) => 'Remove ${name}',
+			'tagPicker.modeAll' => 'All',
+			'tagPicker.modeAny' => 'Any',
+			'tagPicker.modeLabel' => 'How multiple tags match',
+			'tagPicker.clear' => 'Clear',
+			'tagPicker.cancel' => 'Cancel',
+			'tagPicker.apply' => 'Apply',
+			'tagPicker.done' => 'Done',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} selected',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} of ${limit} used',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Up to ${limit}',
+			'tagPicker.alreadyListed' => 'Already on the list',
+			'tagPicker.sameAs' => ({required Object name}) => 'same as ${name}',
+			'tagPicker.otherBlock' => 'Other',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} tags under ${name}',
+			'tagPicker.toc' => 'On this page',
+			'tagPicker.needCategory' => 'Pick a category',
+			'tagPicker.home.pool' => 'Favorites',
+			'tagPicker.home.recent' => 'Recent',
+			'tagPicker.home.used' => 'Used before',
+			'tagPicker.home.sens' => 'Sensitive',
+			'tagPicker.home.folderTop' => 'Tags in this folder',
+			'tagPicker.home.hot' => 'Popular',
+			'tagPicker.home.mine' => 'My favorites',
+			'tagPicker.work.characters' => 'Characters',
+			'tagPicker.work.sequels' => 'Parts · Sequels',
+			'tagPicker.work.others' => 'Other',
+			'tagPicker.display.actions' => 'Tag actions',
+			'tagPicker.display.watch' => 'Watch',
+			'tagPicker.display.favorite' => 'Favorite',
+			'tagPicker.display.block' => 'Block',
+			'tagPicker.display.copy' => 'Copy',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Watch videos tagged ${name}',
+			'tagPicker.display.addFavorite' => 'Add to favorites',
+			'tagPicker.display.removeFavorite' => 'Remove from favorites',
+			'tagPicker.display.blockTag' => 'Block this tag',
+			'tagPicker.display.copyId' => 'Copy original name',
+			'tagPicker.display.copied' => ({required Object id}) => 'Copied ${id}',
+			'tagPicker.manage.blockTitle' => 'Block tags',
+			'tagPicker.manage.add' => 'Add',
+			'tagPicker.manage.replaceTitle' => 'Replace tag',
+			'tagPicker.manage.replace' => 'Replace',
+			'tagPicker.manage.details' => 'Details',
+			'tagPicker.manage.unblockTag' => 'Unblock this tag',
+			'tagPicker.groups.work' => 'Works',
+			'tagPicker.groups.character' => 'Characters',
+			'tagPicker.groups.music' => 'Music',
+			'tagPicker.groups.genre' => 'Genres',
+			'tagPicker.groups.appearance' => 'Appearance',
+			'tagPicker.groups.outfit' => 'Outfits',
+			'tagPicker.groups.adult' => 'Adult',
+			'tagPicker.groups.creator' => 'Creators',
+			'tagPicker.groups.format' => 'Format',
+			'tagPicker.groups.category' => 'Categories',
+			'tagPicker.groups.other' => 'Other',
+			'tagPicker.subs.work_game' => 'Games',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTubers',
+			'tagPicker.subs.work_vocal_synth' => 'Virtual singers',
+			'tagPicker.subs.work_film_tv' => 'Film · TV',
+			'tagPicker.subs.work_other' => 'Other',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Games',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTubers',
+			'tagPicker.subs.character_vocal_synth' => 'Virtual singers',
+			'tagPicker.subs.character_film_tv' => 'Film · TV',
+			'tagPicker.subs.character_original' => 'Original',
+			'tagPicker.subs.character_other' => 'Other',
+			'tagPicker.subs.music_song' => 'Songs',
+			'tagPicker.subs.music_artist' => 'Artists · Groups',
+			'tagPicker.subs.appearance_hair_eyes' => 'Hair · Eyes',
+			'tagPicker.subs.appearance_body' => 'Body',
+			'tagPicker.subs.appearance_species' => 'Species · Kemonomimi',
+			'tagPicker.subs.appearance_other' => 'Other',
+			'tagPicker.subs.outfit_swimwear' => 'Swimwear',
+			'tagPicker.subs.outfit_underwear' => 'Underwear',
+			'tagPicker.subs.outfit_uniform' => 'Uniforms',
+			'tagPicker.subs.outfit_traditional' => 'Traditional',
+			'tagPicker.subs.outfit_costume' => 'Costumes',
+			'tagPicker.subs.outfit_accessory' => 'Accessories',
+			'tagPicker.subs.outfit_exposure' => 'State of dress',
+			'tagPicker.subs.outfit_other' => 'Other',
+			'tagPicker.subs.act_sex' => 'Sex',
+			'tagPicker.subs.act_oral' => 'Oral',
+			'tagPicker.subs.act_anal' => 'Anal',
+			'tagPicker.subs.act_masturbation' => 'Masturbation',
+			'tagPicker.subs.act_toy' => 'Toys',
+			'tagPicker.subs.act_group' => 'Group',
+			'tagPicker.subs.act_position' => 'Positions',
+			'tagPicker.subs.act_other' => 'Other acts',
+			'tagPicker.subs.fetish_relationship' => 'Relationships',
+			'tagPicker.subs.fetish_domination' => 'Domination',
+			'tagPicker.subs.fetish_body' => 'Body',
+			'tagPicker.subs.fetish_fluid' => 'Fluids',
+			'tagPicker.subs.fetish_monster' => 'Monsters',
+			'tagPicker.subs.fetish_other' => 'Other fetishes',
+			'tagPicker.subs.genre_dance' => 'Dance',
+			'tagPicker.subs.genre_story' => 'Story',
+			'tagPicker.subs.genre_music_video' => 'MV · Covers',
+			'tagPicker.subs.genre_animation' => 'Art style · Animation',
+			'tagPicker.subs.genre_parody' => 'Parody',
+			'tagPicker.subs.genre_setting' => 'Settings · Holidays',
+			'tagPicker.subs.genre_other' => 'Other',
+			'tagPicker.subs.format_quality' => 'Quality',
+			'tagPicker.subs.format_orientation' => 'Aspect',
+			'tagPicker.subs.format_camera' => 'Camera · View',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Tools',
+			'tagPicker.subs.format_other' => 'Other',
 			_ => null,
 		};
 	}

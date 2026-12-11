@@ -1,9 +1,9 @@
+import 'package:flutter/services.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path/path.dart' as p;
-import 'package:super_clipboard/super_clipboard.dart';
 
 import 'package:i_iwara/app/models/download/download_task.model.dart'
     hide FileSystemException;
@@ -451,12 +451,13 @@ Future<bool> runDownloadAction(
       }
       return true;
     case DownloadAction.pause:
-      for (final t in tasks) {
-        if (t.status == DownloadStatus.pending ||
-            t.status == DownloadStatus.downloading) {
-          await service.pauseTask(t.id);
-        }
-      }
+      // 一批一起暂停时按住队列，否则排队的会被挨个启动再取消。
+      await service.pauseTasks([
+        for (final t in tasks)
+          if (t.status == DownloadStatus.pending ||
+              t.status == DownloadStatus.downloading)
+            t.id,
+      ]);
       return true;
     case DownloadAction.resume:
       for (final t in tasks) {
@@ -579,9 +580,7 @@ Future<void> revealDownloadInFolder(DownloadTask task) async {
 Future<void> copyDownloadLink(DownloadTask task) async {
   final t = slang.t.download;
   try {
-    final item = DataWriterItem();
-    item.add(Formats.plainText(task.url));
-    await SystemClipboard.instance?.write([item]);
+    await Clipboard.setData(ClipboardData(text: task.url));
     showAppToast(t.copyDownloadUrlSuccess, type: AppToastType.success);
   } catch (e) {
     showAppToast(t.errors.copyDownloadUrlFailed, type: AppToastType.error);

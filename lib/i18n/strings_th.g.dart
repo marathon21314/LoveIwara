@@ -103,6 +103,10 @@ class TranslationsTh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchTh pagedSearch = _TranslationsPagedSearchTh._(_root);
 	@override late final _TranslationsPollTh poll = _TranslationsPollTh._(_root);
 	@override late final _TranslationsFrameInterpTh frameInterp = _TranslationsFrameInterpTh._(_root);
+	@override late final _TranslationsTagsPromoTh tagsPromo = _TranslationsTagsPromoTh._(_root);
+	@override late final _TranslationsUserRoleTh userRole = _TranslationsUserRoleTh._(_root);
+	@override late final _TranslationsDonateTh donate = _TranslationsDonateTh._(_root);
+	@override late final _TranslationsTagPickerTh tagPicker = _TranslationsTagPickerTh._(_root);
 }
 
 // Path: personalProfile
@@ -348,6 +352,10 @@ class _TranslationsCommonTh extends TranslationsCommonEn {
 	@override String get publishedAt => 'เผยแพร่เมื่อ';
 	@override String get externalVideo => 'วิดีโอภายนอก';
 	@override String get originalText => 'ข้อความต้นฉบับ';
+	@override String get translatedTag => 'แปลแล้ว';
+	@override String get translationText => 'คำแปล';
+	@override String get alreadyInTargetLanguage => 'เป็นภาษาปลายทางอยู่แล้ว';
+	@override String get translatingShort => 'กำลังแปล';
 	@override String get showOriginalText => 'แสดงข้อความต้นฉบับ';
 	@override String get showProcessedText => 'แสดงข้อความที่ประมวลผลแล้ว';
 	@override String get preview => 'ตัวอย่าง';
@@ -856,7 +864,7 @@ class _TranslationsSettingsTh extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'ปิดใช้การอ้างอิงการตอบกลับฟอรัม';
 	@override String get disableForumReplyQuoteDesc => 'ปิดการแนบข้อมูลชั้นที่ตอบกลับเมื่อตอบกลับในฟอรัม';
 	@override String get theaterMode => 'โหมดโรงภาพยนตร์';
-	@override String get theaterModeDesc => 'หลังจากเปิดใช้งาน พื้นหลังของเครื่องเล่นจะถูกตั้งเป็นเวอร์ชันเบลอของภาพปกวิดีโอ';
+	@override String get theaterModeDesc => 'แถบดำรอบวิดีโอจะเรืองแสงนุ่มนวลจากภาพปัจจุบัน และเปลี่ยนตามวิดีโอ';
 	@override String get appLinks => 'ลิงก์แอป';
 	@override String get defaultBrowser => 'เรียกดูเริ่มต้น';
 	@override String get defaultBrowserDesc => 'โปรดเปิดรายการกำหนดค่าลิงก์เริ่มต้นในการตั้งค่าระบบและเพิ่มลิงก์เว็บไซต์ iwara.tv';
@@ -866,18 +874,12 @@ class _TranslationsSettingsTh extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownTh extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'ไวยากรณ์ Markdown พิเศษของ Iwara';
 	@override String get internalLink => 'ลิงก์ภายในเว็บไซต์';
 	@override String get supportAutoConvertLinkBelow => 'รองรับการแปลงลิงก์ต่อไปนี้โดยอัตโนมัติ:';
-	@override String get convertLinkExample => '🎬 ลิงก์วิดีโอ\n🖼️ ลิงก์รูปภาพ\n👤 ลิงก์ผู้ใช้\n📌 ลิงก์ฟอรัม\n🎵 ลิงก์เพลย์ลิสต์\n💬 ลิงก์กระทู้';
 	@override String get mentionUser => 'กล่าวถึงผู้ใช้';
 	@override String get mentionUserDescription => 'พิมพ์ @ ตามด้วยชื่อผู้ใช้ ระบบจะแปลงเป็นลิงก์ผู้ใช้โดยอัตโนมัติ';
 	@override String get markdownBasicSyntax => 'ไวยากรณ์พื้นฐานของ Markdown';
@@ -2036,8 +2037,7 @@ class _TranslationsDisplaySettingsTh extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง';
 	@override String get mediaCardSettings => 'การ์ดสื่อ';
 	@override String get followingMarkTitle => 'ทำเครื่องหมายผู้สร้างที่ติดตาม';
-	@override String get followingMarkDesc => 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)';
-	@override String get followingMarkTag => 'กำลังติดตาม';
+	@override String get followingMarkDesc => 'คนที่คุณติดตามจะมีเครื่องหมายถูกที่รูปโปรไฟล์ ส่วนติดตามพิเศษจะเป็นดาว หน้าการติดตามแสดงเฉพาะดาว และหน้าผู้สร้างจะไม่ทำเครื่องหมายที่ตัวผู้สร้างเอง';
 }
 
 // Path: layoutSettings
@@ -3167,6 +3167,8 @@ class _TranslationsAiTh extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'ความยาวบริบท';
+	@override String get contextWindowUnknown => 'ไม่มีในแคตตาล็อก ดูเอกสารของโมเดล';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpTh extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorTh error = _TranslationsFrameInterpErrorTh._(_root);
 	@override late final _TranslationsFrameInterpNotificationTh notification = _TranslationsFrameInterpNotificationTh._(_root);
 	@override late final _TranslationsFrameInterpComponentTh component = _TranslationsFrameInterpComponentTh._(_root);
+	@override late final _TranslationsFrameInterpRemoteTh remote = _TranslationsFrameInterpRemoteTh._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoTh extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'แท็กน้อยไป? จัดการแท็กยุ่งยาก? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์';
+	@override String get title => 'ให้ครีเอเตอร์ติดแท็กได้ง่ายขึ้น';
+	@override String get tagline => 'ส่วนเสริมเว็บ Iwara สำหรับครีเอเตอร์ · ใช้บนเบราว์เซอร์คอมพิวเตอร์';
+	@override String get intro => 'แนะนำให้ครีเอเตอร์ การเลือกและจัดระเบียบแท็กจะง่ายขึ้นมาก';
+	@override String get fTags => 'เลือกแท็กหลายภาษา';
+	@override String get fPublish => 'เผยแพร่ทีละขั้น';
+	@override String get fDrafts => 'ฉบับร่างและเทมเพลต';
+	@override String get fWall => 'ผนังจัดการผลงาน';
+	@override String get open => 'ดูปลั๊กอิน';
+}
+
+// Path: userRole
+class _TranslationsUserRoleTh extends TranslationsUserRoleEn {
+	_TranslationsUserRoleTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'ผู้ใช้ทั่วไป';
+	@override String get current => 'ตอนนี้';
+	@override String get limitedCan => 'แสดงความคิดเห็น โพสต์และตอบกระทู้ฟอรัม และอัปโหลดผลงานได้';
+	@override String get limitedReview => 'สิ่งที่โพสต์ต้องรอผู้ดูแลตรวจ: ไม่กี่นาทีถึงหลายวัน';
+	@override String get limitedPromote => 'การเลื่อนขั้นดูจากความคิดเห็นและการตอบกระทู้ฟอรัม: เมื่อผ่านการอนุมัติมากพอจะเป็นผู้ใช้ทั่วไปอัตโนมัติ ไม่ใช่จากการอัปโหลดวิดีโอหรือรูปภาพ';
+	@override String get limitedBanned => 'บัญชีที่เคยถูกแบนจะมาอยู่ที่นี่และไม่เลื่อนขั้นอัตโนมัติ';
+	@override String get restrictedBasic => 'ใช้ได้เฉพาะฟังก์ชันพื้นฐานที่สุด';
+	@override String get restrictedNoInteract => 'โต้ตอบกับผู้ใช้อื่นไม่ได้เลย';
+	@override String get restrictedWho => 'สำหรับบัญชีที่ถูกแบนหรือกรณีพิเศษ';
+	@override String get admin => 'ผู้ดูแลระบบ';
+	@override String get adminDesc => 'ใช้ได้ทุกฟีเจอร์ของเว็บไซต์';
+	@override String get officer => 'เจ้าหน้าที่';
+	@override String get officerDesc => 'ดูแลหน้าเว็บ กฎ และฟังก์ชันผู้ดูแลอื่นๆ พร้อมสิทธิ์จัดการสูงสุด';
+	@override String get moderator => 'ผู้ดูแล';
+	@override String get moderatorDesc => 'ดูแลชุมชนขั้นพื้นฐาน: แบนผู้ใช้ แก้ไขหรือลบสิ่งที่โพสต์';
+	@override String get janitor => 'ผู้ช่วยชุมชน';
+	@override String get janitorDesc => 'เข้าถึงหน้าที่คนทั่วไปมองไม่เห็น (เช่นวิดีโอส่วนตัวและแผงผู้ดูแล) และออกคำเตือนได้ ได้สิทธิ์ Premium ทั้งหมดด้วย';
+	@override String get limited => 'ผู้ใช้จำกัด';
+	@override String get restricted => 'ผู้ใช้ถูกจำกัดสิทธิ์';
+}
+
+// Path: donate
+class _TranslationsDonateTh extends TranslationsDonateEn {
+	_TranslationsDonateTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'ทิป';
+	@override String title({required Object name}) => 'สนับสนุน ${name}';
+	@override String get lead => 'การทิปบน Iwara ใช้ Wura ซึ่งเป็นสกุลเงินของเว็บไซต์ และทำผ่านเว็บไซต์';
+	@override String get step1Title => 'เตรียม Wura';
+	@override String get step1 => 'ซื้อบัตรกำนัล Wura จากร้าน Iwara โค้ดจะส่งไปทางอีเมล';
+	@override String get step2Title => 'แลกเข้ากระเป๋าเงิน';
+	@override String get step2 => 'แลกโค้ดบนเว็บไซต์ แล้วยอดเงินจะแสดงในกระเป๋าเงินของคุณ';
+	@override String get step3Title => 'ทิปที่หน้าโปรไฟล์';
+	@override String step3({required Object name}) => 'เปิดโปรไฟล์ของ ${name} แตะ "บริจาค" แล้วใส่จำนวนและข้อความ';
+	@override String get whatIsWura => 'Wura คืออะไร?';
+	@override String get loadFailed => 'โหลดคำอธิบายไม่สำเร็จ ดูได้ที่เว็บไซต์';
+	@override String get openWeb => 'ไปทิปบนเว็บไซต์';
+	@override String whyOnlySome({required Object program}) => 'ทำไมครีเอเตอร์บางคนถึงมีปุ่มนี้แต่บางคนไม่มี? ทิปส่งได้เฉพาะครีเอเตอร์ที่เข้าร่วม${program}ของ Iwara ปุ่มจึงแสดงเฉพาะที่วิดีโอ แกลเลอรี และโปรไฟล์ของพวกเขา';
+	@override String get programName => 'โปรแกรมครีเอเตอร์';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerTh extends TranslationsTagPickerEn {
+	_TranslationsTagPickerTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'แท็ก';
+	@override String get searchHint => 'ค้นหาแท็ก';
+	@override String get clearSearch => 'ล้างการค้นหา';
+	@override String get translatedShort => 'แปล';
+	@override String get originalShort => 'ต้นฉบับ';
+	@override String get showTranslated => 'แสดงชื่อแปล';
+	@override String get showOriginal => 'แสดงชื่อต้นฉบับ';
+	@override String get browseAll => 'ดูแท็กทั้งหมด';
+	@override String get browseByGroup => 'ดูตามกลุ่ม';
+	@override String get back => 'ย้อนกลับ';
+	@override String get close => 'ปิด';
+	@override String get recommended => 'แนะนำ';
+	@override String get allGroups => 'ทุกกลุ่ม';
+	@override String get searchTitle => 'ค้นหา';
+	@override String get noMatch => 'ไม่มีแท็กที่ตรงกัน';
+	@override String get unknownTag => 'ไม่มีในพจนานุกรม';
+	@override String get exclude => 'ยกเว้น';
+	@override String get toInclude => 'เปลี่ยนเป็นรวม';
+	@override String get toExclude => 'เปลี่ยนเป็นยกเว้น';
+	@override String get select => 'เลือก';
+	@override String get deselect => 'ยกเลิกการเลือก';
+	@override String removeTag({required Object name}) => 'เอา ${name} ออก';
+	@override String get modeAll => 'ทั้งหมด';
+	@override String get modeAny => 'อย่างใดอย่างหนึ่ง';
+	@override String get modeLabel => 'วิธีจับคู่หลายแท็ก';
+	@override String get clear => 'ล้าง';
+	@override String get cancel => 'ยกเลิก';
+	@override String get apply => 'ใช้';
+	@override String get done => 'เสร็จ';
+	@override String selectedCount({required Object n}) => 'เลือกแล้ว ${n} รายการ';
+	@override String limitUsed({required Object used, required Object limit}) => 'ใช้ไป ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => 'สูงสุด ${limit} รายการ';
+	@override String get alreadyListed => 'มีอยู่ในรายการแล้ว';
+	@override String sameAs({required Object name}) => 'เหมือนกับ ${name}';
+	@override String get otherBlock => 'อื่น ๆ';
+	@override String drillInto({required Object name, required Object n}) => 'แท็กภายใต้ ${name} ${n} รายการ';
+	@override String get toc => 'สารบัญหน้านี้';
+	@override String get needCategory => 'เลือกหมวดหมู่';
+	@override late final _TranslationsTagPickerHomeTh home = _TranslationsTagPickerHomeTh._(_root);
+	@override late final _TranslationsTagPickerWorkTh work = _TranslationsTagPickerWorkTh._(_root);
+	@override late final _TranslationsTagPickerDisplayTh display = _TranslationsTagPickerDisplayTh._(_root);
+	@override late final _TranslationsTagPickerManageTh manage = _TranslationsTagPickerManageTh._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'ผลงาน',
+		'character': 'ตัวละคร',
+		'music': 'ดนตรี',
+		'genre': 'แนว',
+		'appearance': 'รูปลักษณ์',
+		'outfit': 'เครื่องแต่งกาย',
+		'adult': 'ผู้ใหญ่',
+		'creator': 'ผู้สร้าง',
+		'format': 'รูปแบบ',
+		'category': 'หมวดหมู่',
+		'other': 'อื่น ๆ',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'เกม',
+		'work_anime_manga': 'อนิเมะ · มังงะ',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'นักร้องเสมือน',
+		'work_film_tv': 'ภาพยนตร์ · ทีวี',
+		'work_other': 'อื่น ๆ',
+		'character_game': 'เกม',
+		'character_anime_manga': 'อนิเมะ · มังงะ',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'นักร้องเสมือน',
+		'character_film_tv': 'ภาพยนตร์ · ทีวี',
+		'character_original': 'ออริจินัล',
+		'character_other': 'อื่น ๆ',
+		'music_song': 'เพลง',
+		'music_artist': 'ศิลปิน · วง',
+		'appearance_hair_eyes': 'สีผม · สีตา',
+		'appearance_body': 'รูปร่าง',
+		'appearance_species': 'เผ่าพันธุ์ · หูสัตว์',
+		'appearance_other': 'อื่น ๆ',
+		'outfit_swimwear': 'ชุดว่ายน้ำ',
+		'outfit_underwear': 'ชุดชั้นใน',
+		'outfit_uniform': 'เครื่องแบบ',
+		'outfit_traditional': 'ชุดดั้งเดิม',
+		'outfit_costume': 'ชุดคอสตูม',
+		'outfit_accessory': 'เครื่องประดับ',
+		'outfit_exposure': 'สภาพการแต่งกาย',
+		'outfit_other': 'อื่น ๆ',
+		'act_sex': 'เซ็กส์',
+		'act_oral': 'ออรัล',
+		'act_anal': 'ทวารหนัก',
+		'act_masturbation': 'ช่วยตัวเอง',
+		'act_toy': 'ของเล่น',
+		'act_group': 'หลายคน',
+		'act_position': 'ท่า',
+		'act_other': 'การกระทำอื่น ๆ',
+		'fetish_relationship': 'ความสัมพันธ์',
+		'fetish_domination': 'การครอบงำ',
+		'fetish_body': 'ร่างกาย',
+		'fetish_fluid': 'ของเหลว',
+		'fetish_monster': 'สัตว์ประหลาด',
+		'fetish_other': 'รสนิยมอื่น ๆ',
+		'genre_dance': 'เต้น',
+		'genre_story': 'เนื้อเรื่อง',
+		'genre_music_video': 'MV · คัฟเวอร์',
+		'genre_animation': 'ลายเส้น · แอนิเมชัน',
+		'genre_parody': 'ล้อเลียน',
+		'genre_setting': 'ฉาก · เทศกาล',
+		'genre_other': 'อื่น ๆ',
+		'format_quality': 'คุณภาพ',
+		'format_orientation': 'สัดส่วนภาพ',
+		'format_camera': 'กล้อง · มุมมอง',
+		'format_vr': 'VR',
+		'format_tool': 'เครื่องมือ',
+		'format_other': 'อื่น ๆ',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorTh extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'บันทึกไฟล์ที่เสร็จแล้วไม่สำเร็จ';
 	@override String get sourceMissing => 'ไม่พบไฟล์วิดีโอ';
 	@override String get backgrounded => 'หยุดเพราะแอปเข้าสู่เบื้องหลัง จะเริ่มใหม่อัตโนมัติเมื่อกลับมา';
+	@override String get remoteUnreachable => 'เชื่อมต่อคอมพิวเตอร์ที่ประมวลผลไม่ได้';
+	@override String get remoteUnauthorized => 'คอมพิวเตอร์เพิกถอนการจับคู่แล้ว กรุณาจับคู่ใหม่';
+	@override String get remoteRejected => 'คอมพิวเตอร์ประมวลผลวิดีโอนี้ไม่ได้';
+	@override String get remoteCancelled => 'ถูกยกเลิกบนคอมพิวเตอร์';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentTh extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'อุปกรณ์นี้ไม่รองรับการเพิ่มเฟรม';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteTh extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'ประมวลผลเฟรมบนคอมพิวเตอร์';
+	@override String get title => 'เพิ่มเฟรมผ่าน LAN';
+	@override String get preferRemote => 'ใช้คอมพิวเตอร์';
+	@override String get unpair => 'ยกเลิกการจับคู่';
+	@override String unpairConfirm({required Object name}) => 'ยกเลิกการจับคู่กับ "${name}" หรือไม่? งานเพิ่มเฟรมจะทำบนอุปกรณ์นี้';
+	@override String get myComputer => 'คอมพิวเตอร์ของฉัน';
+	@override String get address => 'ที่อยู่';
+	@override String get nearby => 'คอมพิวเตอร์ใกล้เคียง';
+	@override String get manualAdd => 'ป้อนที่อยู่';
+	@override String get addressHint => 'เช่น 192.168.1.5:47821';
+	@override String get addressInvalid => 'ที่อยู่ไม่ถูกต้อง';
+	@override String get probeFailed => 'ไม่พบบริการเพิ่มเฟรมที่ที่อยู่นี้';
+	@override String get pairTooMany => 'ลองผิดหลายครั้งเกินไป รอสักครู่แล้วใช้รหัสใหม่บนคอมพิวเตอร์';
+	@override String get pairUnreachable => 'เชื่อมต่อคอมพิวเตอร์นี้ไม่ได้';
+	@override String get pairError => 'จับคู่ไม่สำเร็จ';
+	@override String get hostTitle => 'บริการเพิ่มเฟรมผ่าน LAN';
+	@override String hostStartFailed({required Object error}) => 'เริ่มบริการไม่ได้: ${error}';
+	@override String get pairingCode => 'รหัสจับคู่';
+	@override String get firewallHint => 'หากมือถือหาคอมพิวเตอร์นี้ไม่เจอ ให้ตรวจสอบว่าไฟร์วอลล์อนุญาตแอปนี้ หรือป้อนที่อยู่ด้านบนในมือถือ';
+	@override String get pairedDevices => 'มือถือที่จับคู่แล้ว';
+	@override String get revoke => 'เพิกถอน';
+	@override String revokeConfirm({required Object name}) => '"${name}" จะส่งงานมายังคอมพิวเตอร์นี้ไม่ได้จนกว่าจะจับคู่ใหม่';
+	@override String get thisDevice => 'อุปกรณ์นี้';
+	@override String get online => 'ออนไลน์';
+	@override String get offline => 'เชื่อมต่อไม่ได้';
+	@override String get troubleshoot => 'หาคอมพิวเตอร์ไม่เจอ?';
+	@override String get checkSameWifi => 'โทรศัพท์และคอมพิวเตอร์ใช้ Wi-Fi เดียวกัน';
+	@override String get checkVpn => 'ปิด VPN หรือพร็อกซีบนโทรศัพท์';
+	@override String get checkFirewall => 'ไฟร์วอลล์ของคอมพิวเตอร์อนุญาตแอปนี้';
+	@override String get checkRouter => 'เราเตอร์: ไม่เปิด AP isolation และไม่ใช่เครือข่ายแขก';
+	@override String pairedAt({required Object time}) => 'จับคู่เมื่อ ${time}';
+	@override String get copyAddress => 'คัดลอกที่อยู่';
+	@override String get firstUseHostTitle => 'ให้โทรศัพท์ใช้คอมพิวเตอร์เครื่องนี้แทรกเฟรมไหม';
+	@override String get firstUseHostBody => 'เมื่อเปิดบริการเพิ่มเฟรมผ่าน LAN โทรศัพท์ใน Wi-Fi เดียวกันจะส่งงานแทรกเฟรมมาให้คอมพิวเตอร์เครื่องนี้ได้ เร็วกว่าทำบนโทรศัพท์มาก ปิดได้ทุกเมื่อที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN';
+	@override String get firstUseHostAction => 'เปิด';
+	@override String get firstUseNotNow => 'ไว้ทีหลัง';
+	@override String get firstUseClientTitle => 'ใช้คอมพิวเตอร์แทรกเฟรมไหม';
+	@override String get firstUseClientBody => 'การแทรกเฟรมบนโทรศัพท์ช้า วิดีโอหนึ่งเรื่องอาจใช้เวลานาน ถ้ามีคอมพิวเตอร์ที่ติดตั้งแอปนี้อยู่ใน Wi-Fi เดียวกัน ก็ให้คอมพิวเตอร์ทำแทนได้';
+	@override String get firstUseClientLocal => 'ใช้โทรศัพท์นี้';
+	@override String get firstUseClientConnect => 'เชื่อมต่อคอมพิวเตอร์';
+	@override String get checkDesktopService => 'บนคอมพิวเตอร์ เปิดแอปนี้ ไปที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN แล้วเปิดบริการเพิ่มเฟรมผ่าน LAN';
+	@override String get hostHelpTitle => 'หน้านี้มีไว้ทำอะไร?';
+	@override String get hostHelpWhat => 'ให้มือถือที่อยู่ใน Wi-Fi เดียวกันส่งงานเพิ่มเฟรมมาให้คอมพิวเตอร์เครื่องนี้ทำ เร็วกว่ามากและมือถือไม่ร้อน';
+	@override String get hostHelpStep1 => 'เปิด "บริการเพิ่มเฟรมผ่าน LAN" ที่นี่';
+	@override String get hostHelpStep2 => 'บนมือถือ ไปที่ ตั้งค่า › เพิ่มเฟรมผ่าน LAN แตะคอมพิวเตอร์เครื่องนี้ แล้วใส่รหัสจับคู่ที่แสดงอยู่ที่นี่';
+	@override String get hostHelpStep3 => 'จากนั้นงานเพิ่มเฟรมที่เริ่มบนมือถือจะทำงานบนคอมพิวเตอร์เครื่องนี้ และมือถือจะดึงผลลัพธ์กลับไปเองเมื่อเสร็จ';
+	@override String get hostHelpKeepOpen => 'เปิดแอปนี้ค้างไว้ระหว่างประมวลผล มือถือและคอมพิวเตอร์ต้องอยู่ใน Wi-Fi เดียวกัน';
+	@override String fromDevice({required Object name}) => 'จาก ${name}';
+	@override String uploading({required Object percent}) => 'กำลังส่งไปคอมพิวเตอร์ · ${percent}%';
+	@override String queued({required Object count}) => 'รอคิวบนคอมพิวเตอร์ · ข้างหน้า ${count} งาน';
+	@override String get remotePreparing => 'คอมพิวเตอร์กำลังเตรียม…';
+	@override String processing({required Object percent, required Object speed}) => 'กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'กำลังรับผลลัพธ์ · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeTh extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'ใช้บ่อย';
+	@override String get recent => 'ล่าสุด';
+	@override String get used => 'เคยใช้';
+	@override String get sens => 'ละเอียดอ่อน';
+	@override String get folderTop => 'แท็กในโฟลเดอร์นี้';
+	@override String get hot => 'ยอดนิยม';
+	@override String get mine => 'แท็กที่ฉันใช้บ่อย';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkTh extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'ตัวละคร';
+	@override String get sequels => 'ภาค · ภาคต่อ';
+	@override String get others => 'อื่น ๆ';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayTh extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'การทำงานกับแท็ก';
+	@override String get watch => 'ดูวิดีโอ';
+	@override String get favorite => 'ใช้บ่อย';
+	@override String get block => 'บล็อก';
+	@override String get copy => 'คัดลอก';
+	@override String watchTag({required Object name}) => 'ดูวิดีโอแท็ก ${name}';
+	@override String get addFavorite => 'เพิ่มในใช้บ่อย';
+	@override String get removeFavorite => 'เอาออกจากใช้บ่อย';
+	@override String get blockTag => 'บล็อกแท็กนี้';
+	@override String get copyId => 'คัดลอกชื่อต้นฉบับ';
+	@override String copied({required Object id}) => 'คัดลอก ${id} แล้ว';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageTh extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'บล็อกแท็ก';
+	@override String get add => 'เพิ่ม';
+	@override String get replaceTitle => 'เปลี่ยนแท็ก';
+	@override String get replace => 'แทนที่';
+	@override String get details => 'รายละเอียด';
+	@override String get unblockTag => 'เลิกบล็อกแท็กนี้';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5547,6 +5868,10 @@ extension on TranslationsTh {
 			'common.publishedAt' => 'เผยแพร่เมื่อ',
 			'common.externalVideo' => 'วิดีโอภายนอก',
 			'common.originalText' => 'ข้อความต้นฉบับ',
+			'common.translatedTag' => 'แปลแล้ว',
+			'common.translationText' => 'คำแปล',
+			'common.alreadyInTargetLanguage' => 'เป็นภาษาปลายทางอยู่แล้ว',
+			'common.translatingShort' => 'กำลังแปล',
 			'common.showOriginalText' => 'แสดงข้อความต้นฉบับ',
 			'common.showProcessedText' => 'แสดงข้อความที่ประมวลผลแล้ว',
 			'common.preview' => 'ตัวอย่าง',
@@ -5852,12 +6177,12 @@ extension on TranslationsTh {
 			'settings.basicSettings' => 'การตั้งค่าพื้นฐาน',
 			'settings.personalizedSettings' => 'การตั้งค่าส่วนบุคคล',
 			'settings.otherSettings' => 'การตั้งค่าอื่นๆ',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'การกำหนดค่าการค้นหา',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'การกำหนดค่านี้กำหนดว่าจะใช้การกำหนดค่าก่อนหน้าซ้ำหรือไม่เมื่อเล่นวิดีโออีกครั้ง',
 			'settings.playControl' => 'การควบคุมการเล่น',
 			'settings.playbackSpeedSettings' => 'การเล่นและความเร็ว',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'พฤติกรรมการเล่น',
 			'settings.enhancementSettings' => 'โหมดโรงภาพยนตร์และการเพิ่มประสิทธิภาพ',
 			'settings.fastForwardTime' => 'เวลาเดินหน้าอย่างเร็ว',
@@ -6010,7 +6335,7 @@ extension on TranslationsTh {
 			'settings.disableForumReplyQuote' => 'ปิดใช้การอ้างอิงการตอบกลับฟอรัม',
 			'settings.disableForumReplyQuoteDesc' => 'ปิดการแนบข้อมูลชั้นที่ตอบกลับเมื่อตอบกลับในฟอรัม',
 			'settings.theaterMode' => 'โหมดโรงภาพยนตร์',
-			'settings.theaterModeDesc' => 'หลังจากเปิดใช้งาน พื้นหลังของเครื่องเล่นจะถูกตั้งเป็นเวอร์ชันเบลอของภาพปกวิดีโอ',
+			'settings.theaterModeDesc' => 'แถบดำรอบวิดีโอจะเรืองแสงนุ่มนวลจากภาพปัจจุบัน และเปลี่ยนตามวิดีโอ',
 			'settings.appLinks' => 'ลิงก์แอป',
 			'settings.defaultBrowser' => 'เรียกดูเริ่มต้น',
 			'settings.defaultBrowserDesc' => 'โปรดเปิดรายการกำหนดค่าลิงก์เริ่มต้นในการตั้งค่าระบบและเพิ่มลิงก์เว็บไซต์ iwara.tv',
@@ -6020,18 +6345,12 @@ extension on TranslationsTh {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6370,10 +6689,10 @@ extension on TranslationsTh {
 			'settings.keybinding.actionGalleryPlayPause' => 'เล่น / หยุดชั่วคราว',
 			'settings.keybinding.actionGallerySeekBackward' => 'ย้อนกลับ',
 			'settings.keybinding.actionGallerySeekForward' => 'เดินหน้าอย่างเร็ว',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'สลับปิด/เปิดเสียง',
 			'settings.keybinding.actionPlayPause' => 'เล่น / หยุดชั่วคราว',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'เพิ่มความเร็ว',
 			'settings.keybinding.actionSpeedDown' => 'ลดความเร็ว',
 			'settings.keybinding.actionSeekForward' => 'เลื่อนไปข้างหน้า',
@@ -6884,10 +7203,10 @@ extension on TranslationsTh {
 			'videoDetail.gestureGuide.quest.still' => 'ภาพประกอบนิ่ง',
 			'videoDetail.gestureGuide.quest.done' => 'เข้าใจแล้ว ดำเนินการต่อ',
 			'videoDetail.gestureGuide.quest.leftController' => 'มือซ้าย',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'มือขวา',
 			'videoDetail.gestureGuide.quest.trigger' => 'ไกชี้',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'ปุ่มกริป',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'ปุ่มกริปทั้งสองข้าง',
 			'videoDetail.gestureGuide.quest.stick' => 'ก้านอนาล็อก',
@@ -7071,7 +7390,6 @@ extension on TranslationsTh {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'ไวยากรณ์ Markdown พิเศษของ Iwara',
 			'markdown.internalLink' => 'ลิงก์ภายในเว็บไซต์',
 			'markdown.supportAutoConvertLinkBelow' => 'รองรับการแปลงลิงก์ต่อไปนี้โดยอัตโนมัติ:',
-			'markdown.convertLinkExample' => '🎬 ลิงก์วิดีโอ\n🖼️ ลิงก์รูปภาพ\n👤 ลิงก์ผู้ใช้\n📌 ลิงก์ฟอรัม\n🎵 ลิงก์เพลย์ลิสต์\n💬 ลิงก์กระทู้',
 			'markdown.mentionUser' => 'กล่าวถึงผู้ใช้',
 			'markdown.mentionUserDescription' => 'พิมพ์ @ ตามด้วยชื่อผู้ใช้ ระบบจะแปลงเป็นลิงก์ผู้ใช้โดยอัตโนมัติ',
 			'markdown.markdownBasicSyntax' => 'ไวยากรณ์พื้นฐานของ Markdown',
@@ -7398,11 +7716,11 @@ extension on TranslationsTh {
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -7912,11 +8230,11 @@ extension on TranslationsTh {
 			'translation.fallbackTranslationFailed' => 'การเปลี่ยนกลับไปใช้การแปลแบบปกติก็ล้มเหลวเช่นกัน',
 			'translation.translationSettings' => 'การตั้งค่าการแปลภาษา',
 			'translation.enableGoogleTranslation' => 'เปิดใช้งาน Google Translation',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'กำลังคิด…',
 			'translation.thoughtProcess' => 'กระบวนการคิด',
 			'translation.modelCompatibility' => 'ความเข้ากันได้ของโมเดล',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => 'ปรับพารามิเตอร์คำขอสำหรับโมเดลสมัยใหม่ เช่น โมเดลการให้เหตุผล (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'โมเดลการให้เหตุผล (Reasoning Model)',
 			'translation.reasoningModelDescription' => 'สำหรับ o1/o3, DeepSeek-R1, QwQ ฯลฯ รวมพรอมต์เข้ากับข้อความของผู้ใช้ ละเว้น temperature และใช้ max_completion_tokens แทน',
@@ -7996,8 +8314,7 @@ extension on TranslationsTh {
 			'displaySettings.customNavigationOrderDesc' => 'ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง',
 			'displaySettings.mediaCardSettings' => 'การ์ดสื่อ',
 			'displaySettings.followingMarkTitle' => 'ทำเครื่องหมายผู้สร้างที่ติดตาม',
-			'displaySettings.followingMarkDesc' => 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)',
-			'displaySettings.followingMarkTag' => 'กำลังติดตาม',
+			'displaySettings.followingMarkDesc' => 'คนที่คุณติดตามจะมีเครื่องหมายถูกที่รูปโปรไฟล์ ส่วนติดตามพิเศษจะเป็นดาว หน้าการติดตามแสดงเฉพาะดาว และหน้าผู้สร้างจะไม่ทำเครื่องหมายที่ตัวผู้สร้างเอง',
 			'layoutSettings.title' => 'การตั้งค่าเลย์เอาต์',
 			'layoutSettings.descriptionTitle' => 'คำอธิบายการกำหนดค่าเลย์เอาต์',
 			'layoutSettings.descriptionContent' => 'การกำหนดค่าที่นี่จะเป็นตัวกำหนดจำนวนคอลัมน์ที่แสดงในหน้ารายการวิดีโอและแกลเลอรี คุณสามารถเลือกโหมดอัตโนมัติเพื่อให้ระบบปรับตามความกว้างหน้าจอโดยอัตโนมัติ หรือเลือกโหมดกำหนดเองเพื่อกำหนดจำนวนคอลัมน์แบบคงที่',
@@ -8426,12 +8743,12 @@ extension on TranslationsTh {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'หากไม่ยอมรับจะไม่สามารถใช้แอปได้',
 			'firstTimeSetup.common.settingsChangeableTip' => 'การตั้งค่าเหล่านี้เปลี่ยนได้ทุกเมื่อในการตั้งค่า',
 			'firstTimeSetup.common.previousStep' => 'ขั้นตอนก่อนหน้า',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'ขั้นตอนถัดไป',
 			'firstTimeSetup.common.finishSetup' => 'เสร็จสิ้นการตั้งค่า',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'โปรดยอมรับข้อตกลงผู้ใช้และกฎของชุมชนก่อน',
 			'proxyHelper.systemProxyDetected' => 'ตรวจพบพร็อกซีของระบบ',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'คัดลอกแล้ว',
 			'proxyHelper.copy' => 'คัดลอก',
 			'tagSelector.selectTags' => 'เลือกแท็ก',
@@ -8940,12 +9257,12 @@ extension on TranslationsTh {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9123,6 +9440,8 @@ extension on TranslationsTh {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'ความยาวบริบท',
+			'ai.contextWindowUnknown' => 'ไม่มีในแคตตาล็อก ดูเอกสารของโมเดล',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9271,10 +9590,241 @@ extension on TranslationsTh {
 			'frameInterp.error.finalizeFailed' => 'บันทึกไฟล์ที่เสร็จแล้วไม่สำเร็จ',
 			'frameInterp.error.sourceMissing' => 'ไม่พบไฟล์วิดีโอ',
 			'frameInterp.error.backgrounded' => 'หยุดเพราะแอปเข้าสู่เบื้องหลัง จะเริ่มใหม่อัตโนมัติเมื่อกลับมา',
+			'frameInterp.error.remoteUnreachable' => 'เชื่อมต่อคอมพิวเตอร์ที่ประมวลผลไม่ได้',
+			'frameInterp.error.remoteUnauthorized' => 'คอมพิวเตอร์เพิกถอนการจับคู่แล้ว กรุณาจับคู่ใหม่',
+			'frameInterp.error.remoteRejected' => 'คอมพิวเตอร์ประมวลผลวิดีโอนี้ไม่ได้',
+			'frameInterp.error.remoteCancelled' => 'ถูกยกเลิกบนคอมพิวเตอร์',
 			'frameInterp.notification.title' => 'กำลังแทรกเฟรม',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'กำลังแทรกเฟรม · รอคิว ${count} รายการ',
 			'frameInterp.notification.waiting' => 'รอเริ่ม',
 			'frameInterp.component.unsupported' => 'อุปกรณ์นี้ไม่รองรับการเพิ่มเฟรม',
+			'frameInterp.remote.entry' => 'ประมวลผลเฟรมบนคอมพิวเตอร์',
+			'frameInterp.remote.title' => 'เพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.preferRemote' => 'ใช้คอมพิวเตอร์',
+			'frameInterp.remote.unpair' => 'ยกเลิกการจับคู่',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'ยกเลิกการจับคู่กับ "${name}" หรือไม่? งานเพิ่มเฟรมจะทำบนอุปกรณ์นี้',
+			'frameInterp.remote.myComputer' => 'คอมพิวเตอร์ของฉัน',
+			'frameInterp.remote.address' => 'ที่อยู่',
+			'frameInterp.remote.nearby' => 'คอมพิวเตอร์ใกล้เคียง',
+			'frameInterp.remote.manualAdd' => 'ป้อนที่อยู่',
+			'frameInterp.remote.addressHint' => 'เช่น 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'ที่อยู่ไม่ถูกต้อง',
+			'frameInterp.remote.probeFailed' => 'ไม่พบบริการเพิ่มเฟรมที่ที่อยู่นี้',
+			'frameInterp.remote.pairTooMany' => 'ลองผิดหลายครั้งเกินไป รอสักครู่แล้วใช้รหัสใหม่บนคอมพิวเตอร์',
+			'frameInterp.remote.pairUnreachable' => 'เชื่อมต่อคอมพิวเตอร์นี้ไม่ได้',
+			'frameInterp.remote.pairError' => 'จับคู่ไม่สำเร็จ',
+			'frameInterp.remote.hostTitle' => 'บริการเพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'เริ่มบริการไม่ได้: ${error}',
+			'frameInterp.remote.pairingCode' => 'รหัสจับคู่',
+			'frameInterp.remote.firewallHint' => 'หากมือถือหาคอมพิวเตอร์นี้ไม่เจอ ให้ตรวจสอบว่าไฟร์วอลล์อนุญาตแอปนี้ หรือป้อนที่อยู่ด้านบนในมือถือ',
+			'frameInterp.remote.pairedDevices' => 'มือถือที่จับคู่แล้ว',
+			'frameInterp.remote.revoke' => 'เพิกถอน',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" จะส่งงานมายังคอมพิวเตอร์นี้ไม่ได้จนกว่าจะจับคู่ใหม่',
+			'frameInterp.remote.thisDevice' => 'อุปกรณ์นี้',
+			'frameInterp.remote.online' => 'ออนไลน์',
+			'frameInterp.remote.offline' => 'เชื่อมต่อไม่ได้',
+			'frameInterp.remote.troubleshoot' => 'หาคอมพิวเตอร์ไม่เจอ?',
+			'frameInterp.remote.checkSameWifi' => 'โทรศัพท์และคอมพิวเตอร์ใช้ Wi-Fi เดียวกัน',
+			'frameInterp.remote.checkVpn' => 'ปิด VPN หรือพร็อกซีบนโทรศัพท์',
+			'frameInterp.remote.checkFirewall' => 'ไฟร์วอลล์ของคอมพิวเตอร์อนุญาตแอปนี้',
+			'frameInterp.remote.checkRouter' => 'เราเตอร์: ไม่เปิด AP isolation และไม่ใช่เครือข่ายแขก',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'จับคู่เมื่อ ${time}',
+			'frameInterp.remote.copyAddress' => 'คัดลอกที่อยู่',
+			'frameInterp.remote.firstUseHostTitle' => 'ให้โทรศัพท์ใช้คอมพิวเตอร์เครื่องนี้แทรกเฟรมไหม',
+			'frameInterp.remote.firstUseHostBody' => 'เมื่อเปิดบริการเพิ่มเฟรมผ่าน LAN โทรศัพท์ใน Wi-Fi เดียวกันจะส่งงานแทรกเฟรมมาให้คอมพิวเตอร์เครื่องนี้ได้ เร็วกว่าทำบนโทรศัพท์มาก ปิดได้ทุกเมื่อที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.firstUseHostAction' => 'เปิด',
+			'frameInterp.remote.firstUseNotNow' => 'ไว้ทีหลัง',
+			'frameInterp.remote.firstUseClientTitle' => 'ใช้คอมพิวเตอร์แทรกเฟรมไหม',
+			'frameInterp.remote.firstUseClientBody' => 'การแทรกเฟรมบนโทรศัพท์ช้า วิดีโอหนึ่งเรื่องอาจใช้เวลานาน ถ้ามีคอมพิวเตอร์ที่ติดตั้งแอปนี้อยู่ใน Wi-Fi เดียวกัน ก็ให้คอมพิวเตอร์ทำแทนได้',
+			'frameInterp.remote.firstUseClientLocal' => 'ใช้โทรศัพท์นี้',
+			'frameInterp.remote.firstUseClientConnect' => 'เชื่อมต่อคอมพิวเตอร์',
+			'frameInterp.remote.checkDesktopService' => 'บนคอมพิวเตอร์ เปิดแอปนี้ ไปที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN แล้วเปิดบริการเพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.hostHelpTitle' => 'หน้านี้มีไว้ทำอะไร?',
+			'frameInterp.remote.hostHelpWhat' => 'ให้มือถือที่อยู่ใน Wi-Fi เดียวกันส่งงานเพิ่มเฟรมมาให้คอมพิวเตอร์เครื่องนี้ทำ เร็วกว่ามากและมือถือไม่ร้อน',
+			'frameInterp.remote.hostHelpStep1' => 'เปิด "บริการเพิ่มเฟรมผ่าน LAN" ที่นี่',
+			'frameInterp.remote.hostHelpStep2' => 'บนมือถือ ไปที่ ตั้งค่า › เพิ่มเฟรมผ่าน LAN แตะคอมพิวเตอร์เครื่องนี้ แล้วใส่รหัสจับคู่ที่แสดงอยู่ที่นี่',
+			'frameInterp.remote.hostHelpStep3' => 'จากนั้นงานเพิ่มเฟรมที่เริ่มบนมือถือจะทำงานบนคอมพิวเตอร์เครื่องนี้ และมือถือจะดึงผลลัพธ์กลับไปเองเมื่อเสร็จ',
+			'frameInterp.remote.hostHelpKeepOpen' => 'เปิดแอปนี้ค้างไว้ระหว่างประมวลผล มือถือและคอมพิวเตอร์ต้องอยู่ใน Wi-Fi เดียวกัน',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'จาก ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'กำลังส่งไปคอมพิวเตอร์ · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'รอคิวบนคอมพิวเตอร์ · ข้างหน้า ${count} งาน',
+			'frameInterp.remote.remotePreparing' => 'คอมพิวเตอร์กำลังเตรียม…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'กำลังรับผลลัพธ์ · ${percent}%',
+			'tagsPromo.line' => 'แท็กน้อยไป? จัดการแท็กยุ่งยาก? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์',
+			'tagsPromo.title' => 'ให้ครีเอเตอร์ติดแท็กได้ง่ายขึ้น',
+			'tagsPromo.tagline' => 'ส่วนเสริมเว็บ Iwara สำหรับครีเอเตอร์ · ใช้บนเบราว์เซอร์คอมพิวเตอร์',
+			'tagsPromo.intro' => 'แนะนำให้ครีเอเตอร์ การเลือกและจัดระเบียบแท็กจะง่ายขึ้นมาก',
+			'tagsPromo.fTags' => 'เลือกแท็กหลายภาษา',
+			'tagsPromo.fPublish' => 'เผยแพร่ทีละขั้น',
+			'tagsPromo.fDrafts' => 'ฉบับร่างและเทมเพลต',
+			'tagsPromo.fWall' => 'ผนังจัดการผลงาน',
+			'tagsPromo.open' => 'ดูปลั๊กอิน',
+			'userRole.user' => 'ผู้ใช้ทั่วไป',
+			'userRole.current' => 'ตอนนี้',
+			'userRole.limitedCan' => 'แสดงความคิดเห็น โพสต์และตอบกระทู้ฟอรัม และอัปโหลดผลงานได้',
+			'userRole.limitedReview' => 'สิ่งที่โพสต์ต้องรอผู้ดูแลตรวจ: ไม่กี่นาทีถึงหลายวัน',
+			'userRole.limitedPromote' => 'การเลื่อนขั้นดูจากความคิดเห็นและการตอบกระทู้ฟอรัม: เมื่อผ่านการอนุมัติมากพอจะเป็นผู้ใช้ทั่วไปอัตโนมัติ ไม่ใช่จากการอัปโหลดวิดีโอหรือรูปภาพ',
+			'userRole.limitedBanned' => 'บัญชีที่เคยถูกแบนจะมาอยู่ที่นี่และไม่เลื่อนขั้นอัตโนมัติ',
+			'userRole.restrictedBasic' => 'ใช้ได้เฉพาะฟังก์ชันพื้นฐานที่สุด',
+			'userRole.restrictedNoInteract' => 'โต้ตอบกับผู้ใช้อื่นไม่ได้เลย',
+			'userRole.restrictedWho' => 'สำหรับบัญชีที่ถูกแบนหรือกรณีพิเศษ',
+			'userRole.admin' => 'ผู้ดูแลระบบ',
+			'userRole.adminDesc' => 'ใช้ได้ทุกฟีเจอร์ของเว็บไซต์',
+			'userRole.officer' => 'เจ้าหน้าที่',
+			'userRole.officerDesc' => 'ดูแลหน้าเว็บ กฎ และฟังก์ชันผู้ดูแลอื่นๆ พร้อมสิทธิ์จัดการสูงสุด',
+			'userRole.moderator' => 'ผู้ดูแล',
+			'userRole.moderatorDesc' => 'ดูแลชุมชนขั้นพื้นฐาน: แบนผู้ใช้ แก้ไขหรือลบสิ่งที่โพสต์',
+			'userRole.janitor' => 'ผู้ช่วยชุมชน',
+			'userRole.janitorDesc' => 'เข้าถึงหน้าที่คนทั่วไปมองไม่เห็น (เช่นวิดีโอส่วนตัวและแผงผู้ดูแล) และออกคำเตือนได้ ได้สิทธิ์ Premium ทั้งหมดด้วย',
+			'userRole.limited' => 'ผู้ใช้จำกัด',
+			'userRole.restricted' => 'ผู้ใช้ถูกจำกัดสิทธิ์',
+			'donate.button' => 'ทิป',
+			'donate.title' => ({required Object name}) => 'สนับสนุน ${name}',
+			'donate.lead' => 'การทิปบน Iwara ใช้ Wura ซึ่งเป็นสกุลเงินของเว็บไซต์ และทำผ่านเว็บไซต์',
+			'donate.step1Title' => 'เตรียม Wura',
+			'donate.step1' => 'ซื้อบัตรกำนัล Wura จากร้าน Iwara โค้ดจะส่งไปทางอีเมล',
+			'donate.step2Title' => 'แลกเข้ากระเป๋าเงิน',
+			'donate.step2' => 'แลกโค้ดบนเว็บไซต์ แล้วยอดเงินจะแสดงในกระเป๋าเงินของคุณ',
+			'donate.step3Title' => 'ทิปที่หน้าโปรไฟล์',
+			'donate.step3' => ({required Object name}) => 'เปิดโปรไฟล์ของ ${name} แตะ "บริจาค" แล้วใส่จำนวนและข้อความ',
+			'donate.whatIsWura' => 'Wura คืออะไร?',
+			'donate.loadFailed' => 'โหลดคำอธิบายไม่สำเร็จ ดูได้ที่เว็บไซต์',
+			'donate.openWeb' => 'ไปทิปบนเว็บไซต์',
+			'donate.whyOnlySome' => ({required Object program}) => 'ทำไมครีเอเตอร์บางคนถึงมีปุ่มนี้แต่บางคนไม่มี? ทิปส่งได้เฉพาะครีเอเตอร์ที่เข้าร่วม${program}ของ Iwara ปุ่มจึงแสดงเฉพาะที่วิดีโอ แกลเลอรี และโปรไฟล์ของพวกเขา',
+			'donate.programName' => 'โปรแกรมครีเอเตอร์',
+			'tagPicker.title' => 'แท็ก',
+			'tagPicker.searchHint' => 'ค้นหาแท็ก',
+			'tagPicker.clearSearch' => 'ล้างการค้นหา',
+			'tagPicker.translatedShort' => 'แปล',
+			'tagPicker.originalShort' => 'ต้นฉบับ',
+			'tagPicker.showTranslated' => 'แสดงชื่อแปล',
+			'tagPicker.showOriginal' => 'แสดงชื่อต้นฉบับ',
+			'tagPicker.browseAll' => 'ดูแท็กทั้งหมด',
+			'tagPicker.browseByGroup' => 'ดูตามกลุ่ม',
+			'tagPicker.back' => 'ย้อนกลับ',
+			'tagPicker.close' => 'ปิด',
+			'tagPicker.recommended' => 'แนะนำ',
+			'tagPicker.allGroups' => 'ทุกกลุ่ม',
+			'tagPicker.searchTitle' => 'ค้นหา',
+			'tagPicker.noMatch' => 'ไม่มีแท็กที่ตรงกัน',
+			'tagPicker.unknownTag' => 'ไม่มีในพจนานุกรม',
+			'tagPicker.exclude' => 'ยกเว้น',
+			'tagPicker.toInclude' => 'เปลี่ยนเป็นรวม',
+			'tagPicker.toExclude' => 'เปลี่ยนเป็นยกเว้น',
+			'tagPicker.select' => 'เลือก',
+			'tagPicker.deselect' => 'ยกเลิกการเลือก',
+			'tagPicker.removeTag' => ({required Object name}) => 'เอา ${name} ออก',
+			'tagPicker.modeAll' => 'ทั้งหมด',
+			'tagPicker.modeAny' => 'อย่างใดอย่างหนึ่ง',
+			'tagPicker.modeLabel' => 'วิธีจับคู่หลายแท็ก',
+			'tagPicker.clear' => 'ล้าง',
+			'tagPicker.cancel' => 'ยกเลิก',
+			'tagPicker.apply' => 'ใช้',
+			'tagPicker.done' => 'เสร็จ',
+			'tagPicker.selectedCount' => ({required Object n}) => 'เลือกแล้ว ${n} รายการ',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => 'ใช้ไป ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => 'สูงสุด ${limit} รายการ',
+			'tagPicker.alreadyListed' => 'มีอยู่ในรายการแล้ว',
+			'tagPicker.sameAs' => ({required Object name}) => 'เหมือนกับ ${name}',
+			'tagPicker.otherBlock' => 'อื่น ๆ',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => 'แท็กภายใต้ ${name} ${n} รายการ',
+			'tagPicker.toc' => 'สารบัญหน้านี้',
+			'tagPicker.needCategory' => 'เลือกหมวดหมู่',
+			'tagPicker.home.pool' => 'ใช้บ่อย',
+			'tagPicker.home.recent' => 'ล่าสุด',
+			'tagPicker.home.used' => 'เคยใช้',
+			'tagPicker.home.sens' => 'ละเอียดอ่อน',
+			'tagPicker.home.folderTop' => 'แท็กในโฟลเดอร์นี้',
+			'tagPicker.home.hot' => 'ยอดนิยม',
+			'tagPicker.home.mine' => 'แท็กที่ฉันใช้บ่อย',
+			'tagPicker.work.characters' => 'ตัวละคร',
+			'tagPicker.work.sequels' => 'ภาค · ภาคต่อ',
+			'tagPicker.work.others' => 'อื่น ๆ',
+			'tagPicker.display.actions' => 'การทำงานกับแท็ก',
+			'tagPicker.display.watch' => 'ดูวิดีโอ',
+			'tagPicker.display.favorite' => 'ใช้บ่อย',
+			'tagPicker.display.block' => 'บล็อก',
+			'tagPicker.display.copy' => 'คัดลอก',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'ดูวิดีโอแท็ก ${name}',
+			'tagPicker.display.addFavorite' => 'เพิ่มในใช้บ่อย',
+			'tagPicker.display.removeFavorite' => 'เอาออกจากใช้บ่อย',
+			'tagPicker.display.blockTag' => 'บล็อกแท็กนี้',
+			'tagPicker.display.copyId' => 'คัดลอกชื่อต้นฉบับ',
+			'tagPicker.display.copied' => ({required Object id}) => 'คัดลอก ${id} แล้ว',
+			'tagPicker.manage.blockTitle' => 'บล็อกแท็ก',
+			'tagPicker.manage.add' => 'เพิ่ม',
+			'tagPicker.manage.replaceTitle' => 'เปลี่ยนแท็ก',
+			'tagPicker.manage.replace' => 'แทนที่',
+			'tagPicker.manage.details' => 'รายละเอียด',
+			'tagPicker.manage.unblockTag' => 'เลิกบล็อกแท็กนี้',
+			'tagPicker.groups.work' => 'ผลงาน',
+			'tagPicker.groups.character' => 'ตัวละคร',
+			'tagPicker.groups.music' => 'ดนตรี',
+			'tagPicker.groups.genre' => 'แนว',
+			'tagPicker.groups.appearance' => 'รูปลักษณ์',
+			'tagPicker.groups.outfit' => 'เครื่องแต่งกาย',
+			'tagPicker.groups.adult' => 'ผู้ใหญ่',
+			'tagPicker.groups.creator' => 'ผู้สร้าง',
+			'tagPicker.groups.format' => 'รูปแบบ',
+			'tagPicker.groups.category' => 'หมวดหมู่',
+			'tagPicker.groups.other' => 'อื่น ๆ',
+			'tagPicker.subs.work_game' => 'เกม',
+			'tagPicker.subs.work_anime_manga' => 'อนิเมะ · มังงะ',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'นักร้องเสมือน',
+			'tagPicker.subs.work_film_tv' => 'ภาพยนตร์ · ทีวี',
+			'tagPicker.subs.work_other' => 'อื่น ๆ',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'เกม',
+			'tagPicker.subs.character_anime_manga' => 'อนิเมะ · มังงะ',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'นักร้องเสมือน',
+			'tagPicker.subs.character_film_tv' => 'ภาพยนตร์ · ทีวี',
+			'tagPicker.subs.character_original' => 'ออริจินัล',
+			'tagPicker.subs.character_other' => 'อื่น ๆ',
+			'tagPicker.subs.music_song' => 'เพลง',
+			'tagPicker.subs.music_artist' => 'ศิลปิน · วง',
+			'tagPicker.subs.appearance_hair_eyes' => 'สีผม · สีตา',
+			'tagPicker.subs.appearance_body' => 'รูปร่าง',
+			'tagPicker.subs.appearance_species' => 'เผ่าพันธุ์ · หูสัตว์',
+			'tagPicker.subs.appearance_other' => 'อื่น ๆ',
+			'tagPicker.subs.outfit_swimwear' => 'ชุดว่ายน้ำ',
+			'tagPicker.subs.outfit_underwear' => 'ชุดชั้นใน',
+			'tagPicker.subs.outfit_uniform' => 'เครื่องแบบ',
+			'tagPicker.subs.outfit_traditional' => 'ชุดดั้งเดิม',
+			'tagPicker.subs.outfit_costume' => 'ชุดคอสตูม',
+			'tagPicker.subs.outfit_accessory' => 'เครื่องประดับ',
+			'tagPicker.subs.outfit_exposure' => 'สภาพการแต่งกาย',
+			'tagPicker.subs.outfit_other' => 'อื่น ๆ',
+			'tagPicker.subs.act_sex' => 'เซ็กส์',
+			'tagPicker.subs.act_oral' => 'ออรัล',
+			'tagPicker.subs.act_anal' => 'ทวารหนัก',
+			'tagPicker.subs.act_masturbation' => 'ช่วยตัวเอง',
+			'tagPicker.subs.act_toy' => 'ของเล่น',
+			'tagPicker.subs.act_group' => 'หลายคน',
+			'tagPicker.subs.act_position' => 'ท่า',
+			'tagPicker.subs.act_other' => 'การกระทำอื่น ๆ',
+			'tagPicker.subs.fetish_relationship' => 'ความสัมพันธ์',
+			'tagPicker.subs.fetish_domination' => 'การครอบงำ',
+			'tagPicker.subs.fetish_body' => 'ร่างกาย',
+			'tagPicker.subs.fetish_fluid' => 'ของเหลว',
+			'tagPicker.subs.fetish_monster' => 'สัตว์ประหลาด',
+			'tagPicker.subs.fetish_other' => 'รสนิยมอื่น ๆ',
+			'tagPicker.subs.genre_dance' => 'เต้น',
+			'tagPicker.subs.genre_story' => 'เนื้อเรื่อง',
+			'tagPicker.subs.genre_music_video' => 'MV · คัฟเวอร์',
+			'tagPicker.subs.genre_animation' => 'ลายเส้น · แอนิเมชัน',
+			'tagPicker.subs.genre_parody' => 'ล้อเลียน',
+			'tagPicker.subs.genre_setting' => 'ฉาก · เทศกาล',
+			'tagPicker.subs.genre_other' => 'อื่น ๆ',
+			'tagPicker.subs.format_quality' => 'คุณภาพ',
+			'tagPicker.subs.format_orientation' => 'สัดส่วนภาพ',
+			'tagPicker.subs.format_camera' => 'กล้อง · มุมมอง',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'เครื่องมือ',
+			'tagPicker.subs.format_other' => 'อื่น ๆ',
 			_ => null,
 		};
 	}

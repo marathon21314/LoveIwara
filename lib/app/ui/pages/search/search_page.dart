@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/oreno3d_localization_service.dart';
+import 'package:i_iwara/app/services/tag_localization_service.dart';
+import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker.dart';
 import 'package:i_iwara/app/services/user_preference_service.dart';
 import 'package:i_iwara/app/ui/widgets/oreno3d_tag_picker_dialog.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
@@ -70,6 +72,27 @@ class _SearchPageState extends State<SearchPage> {
   // 滚动控制器
   final ScrollController _scrollController = ScrollController();
 
+  /// 「浏览全部标签」面板的状态：即点即跳，点一下标签就关面板、去标签列表页。
+  /// 整个页面共用一只（跳走前先记下点的是谁，面板关掉后再跳）。
+  late final TagPickerController _tagBrowser = TagPickerController(
+    config: TagPickerConfig(
+      commit: TagPickerCommit.jump,
+      home: [
+        TagPickerHomeSection(
+          TagPickerHomeKind.pool,
+          ids: () => [
+            for (final tag in userPreferenceService.videoSearchTagHistory)
+              tag.id,
+          ],
+        ),
+      ],
+      onJump: _onTagJump,
+    ),
+  );
+
+  /// 面板里点中的标签；面板关掉后据此跳转。
+  String? _pendingTagJump;
+
   @override
   void initState() {
     super.initState();
@@ -123,6 +146,19 @@ class _SearchPageState extends State<SearchPage> {
     userPreferenceService.clearVideoSearchHistory();
   }
 
+  /// 换板块：排序退回新板块的默认值，筛选清空（与结果页的
+  /// `SearchResultController.updateSegment` 同一条规矩）。
+  ///
+  /// ⛔ 筛选必须跟着清。各板块的字段表不一样，而服务端对不存在的字段静默忽略：
+  /// 早先这里只换板块和排序，视频板块设的 `duration` / `tags` 带到用户板块后
+  /// 角标还显示着数量，实际一条都没筛（2026-12-10）。
+  void _selectSegment(SearchSegment next) {
+    if (next == _selectedSegment.value) return;
+    _selectedSegment.value = next;
+    _selectedSort.value = FilterConfig.getDefaultSortForSegment(next);
+    _filters.clear();
+  }
+
   void _handleSubmit(String value) {
     _searchErrorText.value = '';
 
@@ -170,6 +206,68 @@ class _SearchPageState extends State<SearchPage> {
         onSelected: (e) => _browseOreno3d(e.type, e.id, e.name),
       ),
     );
+  }
+
+  /// 打开「浏览全部标签」面板（窄屏底部弹层，宽屏弹窗）。
+  Future<void> _openTagBrowser() async {
+    _pendingTagJump = null;
+    await showTagPickerPanel(
+      context,
+      _tagBrowser.config,
+      _tagBrowser,
+      title: slang.t.tagPicker.browseAll,
+    );
+    final id = _pendingTagJump;
+    _pendingTagJump = null;
+    if (id == null || !mounted) return;
+    final tag = tagModelOf(id);
+    // 当前在图库板块就去标签的图库列表，其余去视频列表。
+    if (_selectedSegment.value == SearchSegment.image) {
+      NaviService.navigateToTagGalleryListPage(tag);
+    } else {
+      NaviService.navigateToTagVideoListPage(tag);
+    }
+  }
+
+  /// 面板里点了标签：记下来，关掉面板（面板挂在 root Navigator 上）。
+  void _onTagJump(String id) {
+    if (_pendingTagJump != null) return;
+    _pendingTagJump = id;
+    Navigator.of(context, rootNavigator: true).pop();
+  }
+
+  /// 整行的「浏览全部标签」。Oreno3D 板块不出（那里是另一套标签，有自己的
+  /// 浏览入口），出现与消失都带高度过渡。
+  Widget _buildTagBrowseEntry({required bool isWide}) {
+    final t = slang.Translations.of(context);
+    return Obx(() {
+      final show = _selectedSegment.value != SearchSegment.oreno3d;
+      final count = TagLocalizationService.catalog?.browsableCount();
+      return AnimatedSize(
+        duration: GlassTokens.motionDuration,
+        curve: GlassTokens.motionCurve,
+        alignment: Alignment.topCenter,
+        child: AnimatedSwitcher(
+          duration: GlassTokens.motionDuration,
+          child: show
+              ? Padding(
+                  key: const ValueKey('tag-browse'),
+                  padding: isWide
+                      ? const EdgeInsets.only(bottom: 24)
+                      : const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  child: TagBrowseButton(
+                    label: t.tagPicker.browseAll,
+                    count: count == null || count == 0 ? null : count,
+                    onTap: _openTagBrowser,
+                  ),
+                )
+              : const SizedBox(
+                  key: ValueKey('tag-browse-none'),
+                  width: double.infinity,
+                ),
+        ),
+      );
+    });
   }
 
   void _openSavedSearchDrawer() {
@@ -490,6 +588,9 @@ class _SearchPageState extends State<SearchPage> {
               // 1. 选项行：分段下拉 + 排序/筛选/更多（一行收口，不横滚）
               _buildMobileOptionsRow(),
 
+              // 浏览全部标签（点标签直接去标签列表页）
+              _buildTagBrowseEntry(isWide: false),
+
               // 2. Oreno3D 专属收藏区
               _buildOreno3dSection(isWide: false),
 
@@ -551,11 +652,7 @@ class _SearchPageState extends State<SearchPage> {
                 selectedIndex: validIndex,
                 dropdownOnly: true,
                 onChanged: (index) {
-                  final nextSeg = kSearchSegmentsByPriority[index];
-                  _selectedSegment.value = nextSeg;
-                  _selectedSort.value = FilterConfig.getDefaultSortForSegment(
-                    nextSeg,
-                  );
+                  _selectSegment(kSearchSegmentsByPriority[index]);
                 },
               ),
             ),
@@ -723,6 +820,9 @@ class _SearchPageState extends State<SearchPage> {
 
                   const SizedBox(height: 24),
 
+                  // 浏览全部标签（点标签直接去标签列表页）
+                  _buildTagBrowseEntry(isWide: true),
+
                   // 2. Oreno3D 专属收藏区
                   _buildOreno3dSection(isWide: true),
 
@@ -836,11 +936,7 @@ class _SearchPageState extends State<SearchPage> {
               items: items,
               selectedIndex: validIndex,
               onChanged: (index) {
-                final nextSeg = kSearchSegmentsByPriority[index];
-                _selectedSegment.value = nextSeg;
-                _selectedSort.value = FilterConfig.getDefaultSortForSegment(
-                  nextSeg,
-                );
+                _selectSegment(kSearchSegmentsByPriority[index]);
               },
             );
           }),
@@ -1221,6 +1317,7 @@ class _SearchPageState extends State<SearchPage> {
     _controller.dispose();
     _focusNode.dispose();
     _scrollController.dispose();
+    _tagBrowser.dispose();
     super.dispose();
   }
 }

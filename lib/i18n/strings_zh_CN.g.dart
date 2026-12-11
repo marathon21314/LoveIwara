@@ -103,6 +103,10 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override late final _TranslationsPagedSearchZhCn pagedSearch = _TranslationsPagedSearchZhCn._(_root);
 	@override late final _TranslationsPollZhCn poll = _TranslationsPollZhCn._(_root);
 	@override late final _TranslationsFrameInterpZhCn frameInterp = _TranslationsFrameInterpZhCn._(_root);
+	@override late final _TranslationsTagsPromoZhCn tagsPromo = _TranslationsTagsPromoZhCn._(_root);
+	@override late final _TranslationsUserRoleZhCn userRole = _TranslationsUserRoleZhCn._(_root);
+	@override late final _TranslationsDonateZhCn donate = _TranslationsDonateZhCn._(_root);
+	@override late final _TranslationsTagPickerZhCn tagPicker = _TranslationsTagPickerZhCn._(_root);
 }
 
 // Path: personalProfile
@@ -348,6 +352,10 @@ class _TranslationsCommonZhCn extends TranslationsCommonEn {
 	@override String get publishedAt => '发布时间';
 	@override String get externalVideo => '站外视频';
 	@override String get originalText => '原文';
+	@override String get translatedTag => '已翻译';
+	@override String get translationText => '译文';
+	@override String get alreadyInTargetLanguage => '已经是目标语言，无需翻译';
+	@override String get translatingShort => '翻译中';
 	@override String get showOriginalText => '显示原始文本';
 	@override String get showProcessedText => '显示处理后文本';
 	@override String get preview => '预览';
@@ -856,7 +864,7 @@ class _TranslationsSettingsZhCn extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => '禁用论坛回复引用';
 	@override String get disableForumReplyQuoteDesc => '禁用论坛回复时携带被回复楼层信息';
 	@override String get theaterMode => '剧院模式';
-	@override String get theaterModeDesc => '开启后，播放器背景会被设置为视频封面的模糊版本';
+	@override String get theaterModeDesc => '画面四周的黑边会透出当前画面的柔光，随视频变化';
 	@override String get appLinks => '应用链接';
 	@override String get defaultBrowser => '默认浏览';
 	@override String get defaultBrowserDesc => '请在系统设置中打开默认链接配置项，并添加网站链接';
@@ -866,18 +874,12 @@ class _TranslationsSettingsZhCn extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => '自动';
 	@override String get glassQualityAutoDesc => '根据帧耗时调整画质，折射效果可能随之变化';
 	@override String get glassQualityStandard => '流畅';
-	@override String get glassQualityStandardDesc => '轻量玻璃，保留高光并优先保证流畅';
 	@override String get glassQualityPremium => '完整折射';
-	@override String get glassQualityPremiumDesc => '固定使用完整透镜，GPU 开销更高；桌面平台使用轻量效果';
-	@override String get glassQualityCurrent => '当前生效';
-	@override String get glassChromeParametersDesc => '导航玻璃参数实时应用至顶部胶囊、按钮和底栏';
 	@override String get glassPreview => '预览';
-	@override String get glassPremiumOnly => '仅在「完整折射」画质下生效';
-	@override String get glassSaturationNeedsBlur => '「流畅」画质下需背景模糊大于 0 才生效';
 	@override String get glassOpacity => '不透明度';
 	@override String get glassBlur => '背景模糊（sigma）';
-	@override String get glassBlurDesc => '0 保持背景清晰；模糊会增加一次渲染，可能降低流畅度';
-	@override String get glassAdvancedParameters => '导航玻璃高级参数';
+	@override String get glassTargetNav => '导航';
+	@override String get glassTargetMenu => '菜单';
 	@override String get glassThickness => '透镜厚度';
 	@override String get glassRefractiveIndex => '折射率';
 	@override String get glassLightIntensity => '高光强度';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownZhCn extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 专用语法';
 	@override String get internalLink => '站内链接';
 	@override String get supportAutoConvertLinkBelow => '支持自动转换以下类型的链接：';
-	@override String get convertLinkExample => '🎬 视频链接\n🖼️ 图片链接\n👤 用户链接\n📌 论坛链接\n🎵 播放列表链接\n💬 投稿链接';
 	@override String get mentionUser => '提及用户';
 	@override String get mentionUserDescription => '输入@后跟用户名，将自动转换为用户链接';
 	@override String get markdownBasicSyntax => 'Markdown 基本语法';
@@ -2291,8 +2292,7 @@ class _TranslationsDisplaySettingsZhCn extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => '调整底部导航栏和侧边栏中页面的显示顺序';
 	@override String get mediaCardSettings => '媒体卡片';
 	@override String get followingMarkTitle => '标记已关注的作者';
-	@override String get followingMarkDesc => '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）';
-	@override String get followingMarkTag => '已关注';
+	@override String get followingMarkDesc => '关注的人头像右下角带一枚对勾，特别关注是星星；订阅页只显示星星，作者页不标作者本人';
 }
 
 // Path: layoutSettings
@@ -3073,7 +3073,7 @@ class _TranslationsAiZhCn extends TranslationsAiEn {
 	@override String get structuredOutput => '结构化输出';
 	@override String get structuredOutputHint => 'AI 搜索要用它。不少中转端点并不支持，搜索老是失败就关掉。';
 	@override String get temperature => '温度';
-	@override String get maxTokens => '最大 token';
+	@override String get maxTokens => '输出上限（token）';
 	@override String get maxTokensAuto => '自动（模型上限）';
 	@override String get test => '测试';
 	@override String get testOk => '连接正常';
@@ -3167,6 +3167,8 @@ class _TranslationsAiZhCn extends TranslationsAiEn {
 	@override String get sendTemperature => '下发 temperature';
 	@override String get sendTemperatureHint => '有的端点收到这个参数会直接拒绝请求。';
 	@override String maxTokensFromCatalog({required Object tokens}) => '目录里写的是 ${tokens}';
+	@override String get contextWindowLabel => '上下文长度';
+	@override String get contextWindowUnknown => '目录里没记，按模型文档填';
 	@override String get maxTokensHint => '留空＝跟随目录。填 0 ＝ 根本不发这个参数，由服务端用该模型自己的上限。';
 	@override String catalogVersion({required Object version}) => '供应商目录 ${version}';
 	@override String get catalogMissing => '供应商目录还没就绪。';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpZhCn extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorZhCn error = _TranslationsFrameInterpErrorZhCn._(_root);
 	@override late final _TranslationsFrameInterpNotificationZhCn notification = _TranslationsFrameInterpNotificationZhCn._(_root);
 	@override late final _TranslationsFrameInterpComponentZhCn component = _TranslationsFrameInterpComponentZhCn._(_root);
+	@override late final _TranslationsFrameInterpRemoteZhCn remote = _TranslationsFrameInterpRemoteZhCn._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoZhCn extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '标签太少？管理标签麻烦？推荐作者试试我们的网页插件';
+	@override String get title => '让作者更方便地打标签';
+	@override String get tagline => '给创作者的 Iwara 网页端增强 · 电脑浏览器使用';
+	@override String get intro => '把它推荐给作者，作者给作品挑标签、整理标签都会省事很多。';
+	@override String get fTags => '多语言标签选择';
+	@override String get fPublish => '分步发布';
+	@override String get fDrafts => '草稿与模板';
+	@override String get fWall => '作品管理墙';
+	@override String get open => '查看插件';
+}
+
+// Path: userRole
+class _TranslationsUserRoleZhCn extends TranslationsUserRoleEn {
+	_TranslationsUserRoleZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '普通用户';
+	@override String get current => '当前身份';
+	@override String get limitedCan => '可以发评论、论坛帖和回复，也能上传作品';
+	@override String get limitedReview => '发出的内容要先经版主审核：几分钟到几天不等';
+	@override String get limitedPromote => '升级看的是评论和论坛回复：通过审核的够多后自动升为普通用户，不是靠上传视频或图库';
+	@override String get limitedBanned => '曾被封禁的账号会降到这里，且不会自动升级';
+	@override String get restrictedBasic => '只能使用网站最基础的功能';
+	@override String get restrictedNoInteract => '不能与其他用户有任何互动';
+	@override String get restrictedWho => '用于被封禁的账号或特殊情况';
+	@override String get admin => '管理员';
+	@override String get adminDesc => '可以使用网站的全部功能。';
+	@override String get officer => '管理官';
+	@override String get officerDesc => '可以管理网站页面和规则等后台功能，并拥有最高级别的处理权限。';
+	@override String get moderator => '版主';
+	@override String get moderatorDesc => '负责基础的社区管理：封禁用户、编辑或删除用户发布的内容。';
+	@override String get janitor => '社区助理';
+	@override String get janitorDesc => '可以访问一般人看不到的页面（如私密视频、管理面板），并能发出警告；同时享有高级会员的全部权益。';
+	@override String get limited => '受限用户';
+	@override String get restricted => '限制用户';
+}
+
+// Path: donate
+class _TranslationsDonateZhCn extends TranslationsDonateEn {
+	_TranslationsDonateZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '打赏';
+	@override String title({required Object name}) => '支持 ${name}';
+	@override String get lead => 'Iwara 上的打赏用站内货币 Wura 完成，需要到网页端操作。';
+	@override String get step1Title => '准备 Wura';
+	@override String get step1 => '在 Iwara 商店购买 Wura 兑换券，兑换码会发到邮箱';
+	@override String get step2Title => '兑换到钱包';
+	@override String get step2 => '在网页端兑换兑换码，余额会出现在你的钱包里';
+	@override String get step3Title => '在主页上打赏';
+	@override String step3({required Object name}) => '打开 ${name} 的主页，点「捐」，填好数量和留言即可';
+	@override String get whatIsWura => '什么是 Wura？';
+	@override String get loadFailed => '说明没加载出来，可以先去网页端看看';
+	@override String get openWeb => '去网页端打赏';
+	@override String whyOnlySome({required Object program}) => '为什么有的作者有这个按钮，有的没有？只有加入了 Iwara「${program}」的作者才能收打赏，所以按钮只出现在他们的视频、图库和主页上。';
+	@override String get programName => '创作者计划';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerZhCn extends TranslationsTagPickerEn {
+	_TranslationsTagPickerZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '标签';
+	@override String get searchHint => '搜索标签';
+	@override String get clearSearch => '清空搜索';
+	@override String get translatedShort => '译';
+	@override String get originalShort => '原';
+	@override String get showTranslated => '显示译名';
+	@override String get showOriginal => '显示原名';
+	@override String get browseAll => '浏览全部标签';
+	@override String get browseByGroup => '按分组浏览';
+	@override String get back => '返回';
+	@override String get close => '关闭';
+	@override String get recommended => '推荐';
+	@override String get allGroups => '全部分组';
+	@override String get searchTitle => '搜索';
+	@override String get noMatch => '没有匹配的标签';
+	@override String get unknownTag => '未收录';
+	@override String get exclude => '排除';
+	@override String get toInclude => '改为包含';
+	@override String get toExclude => '改为排除';
+	@override String get select => '选中';
+	@override String get deselect => '取消选中';
+	@override String removeTag({required Object name}) => '移除 ${name}';
+	@override String get modeAll => '全部';
+	@override String get modeAny => '任一';
+	@override String get modeLabel => '多个标签的匹配方式';
+	@override String get clear => '清空';
+	@override String get cancel => '取消';
+	@override String get apply => '应用';
+	@override String get done => '完成';
+	@override String selectedCount({required Object n}) => '已选 ${n} 个';
+	@override String limitUsed({required Object used, required Object limit}) => '已用 ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => '最多 ${limit} 个';
+	@override String get alreadyListed => '已在名单里';
+	@override String sameAs({required Object name}) => '同 ${name}';
+	@override String get otherBlock => '其他';
+	@override String drillInto({required Object name, required Object n}) => '${name} 下的 ${n} 个标签';
+	@override String get toc => '本页目录';
+	@override String get needCategory => '选一个分类';
+	@override late final _TranslationsTagPickerHomeZhCn home = _TranslationsTagPickerHomeZhCn._(_root);
+	@override late final _TranslationsTagPickerWorkZhCn work = _TranslationsTagPickerWorkZhCn._(_root);
+	@override late final _TranslationsTagPickerDisplayZhCn display = _TranslationsTagPickerDisplayZhCn._(_root);
+	@override late final _TranslationsTagPickerManageZhCn manage = _TranslationsTagPickerManageZhCn._(_root);
+	@override Map<String, String> get groups => {
+		'work': '作品',
+		'character': '角色',
+		'music': '音乐',
+		'genre': '题材',
+		'appearance': '外观',
+		'outfit': '服装',
+		'adult': '成人',
+		'creator': '作者',
+		'format': '规格',
+		'category': '分类',
+		'other': '其他',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': '游戏',
+		'work_anime_manga': '动漫',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': '虚拟歌手',
+		'work_film_tv': '影视',
+		'work_other': '其他',
+		'character_game': '游戏',
+		'character_anime_manga': '动漫',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': '虚拟歌手',
+		'character_film_tv': '影视',
+		'character_original': '原创',
+		'character_other': '其他',
+		'music_song': '歌曲',
+		'music_artist': '歌手 · 组合',
+		'appearance_hair_eyes': '发色 · 瞳色',
+		'appearance_body': '身材',
+		'appearance_species': '种族 · 兽耳',
+		'appearance_other': '其他',
+		'outfit_swimwear': '泳装',
+		'outfit_underwear': '内衣',
+		'outfit_uniform': '制服',
+		'outfit_traditional': '传统服饰',
+		'outfit_costume': '角色服',
+		'outfit_accessory': '配饰',
+		'outfit_exposure': '着装状态',
+		'outfit_other': '其他',
+		'act_sex': '性爱',
+		'act_oral': '口',
+		'act_anal': '后庭',
+		'act_masturbation': '自慰',
+		'act_toy': '道具',
+		'act_group': '多人',
+		'act_position': '体位',
+		'act_other': '其他行为',
+		'fetish_relationship': '关系',
+		'fetish_domination': '支配',
+		'fetish_body': '身体',
+		'fetish_fluid': '体液',
+		'fetish_monster': '异种',
+		'fetish_other': '其他癖好',
+		'genre_dance': '舞蹈',
+		'genre_story': '剧情',
+		'genre_music_video': 'MV · 翻跳',
+		'genre_animation': '画风 · 动画',
+		'genre_parody': '恶搞',
+		'genre_setting': '场景 · 节日',
+		'genre_other': '其他',
+		'format_quality': '画质',
+		'format_orientation': '画幅',
+		'format_camera': '镜头 · 视角',
+		'format_vr': 'VR',
+		'format_tool': '工具',
+		'format_other': '其他',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorZhCn extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '成品文件保存失败';
 	@override String get sourceMissing => '视频文件已不存在';
 	@override String get backgrounded => '应用切到了后台，回到前台后会自动重新开始';
+	@override String get remoteUnreachable => '连不上处理补帧的电脑';
+	@override String get remoteUnauthorized => '电脑已撤销配对，请重新配对';
+	@override String get remoteRejected => '电脑没能处理这个视频';
+	@override String get remoteCancelled => '在电脑上被取消了';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentZhCn extends TranslationsFrameInterpCompo
 
 	// Translations
 	@override String get unsupported => '此设备暂不支持补帧';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteZhCn extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => '交给电脑补帧';
+	@override String get title => '局域网补帧';
+	@override String get preferRemote => '补帧交给电脑';
+	@override String get unpair => '取消配对';
+	@override String unpairConfirm({required Object name}) => '取消与「${name}」的配对？之后的补帧会在本机处理。';
+	@override String get myComputer => '我的电脑';
+	@override String get address => '地址';
+	@override String get nearby => '附近的电脑';
+	@override String get manualAdd => '手动输入地址';
+	@override String get addressHint => '例如 192.168.1.5:47821';
+	@override String get addressInvalid => '地址格式不对';
+	@override String get probeFailed => '这个地址上没有找到补帧服务';
+	@override String get pairTooMany => '试错次数太多，请稍等片刻，用电脑上新的配对码再试';
+	@override String get pairUnreachable => '连不上这台电脑';
+	@override String get pairError => '配对失败';
+	@override String get hostTitle => '局域网补帧服务';
+	@override String hostStartFailed({required Object error}) => '服务没能启动：${error}';
+	@override String get pairingCode => '配对码';
+	@override String get firewallHint => '手机搜不到这台电脑时，检查系统防火墙是否放行了本应用，或在手机上手动输入上面的地址。';
+	@override String get pairedDevices => '已配对的手机';
+	@override String get revoke => '撤销';
+	@override String revokeConfirm({required Object name}) => '撤销后「${name}」不能再把补帧交给这台电脑，需要重新配对。';
+	@override String get thisDevice => '本机';
+	@override String get online => '在线';
+	@override String get offline => '连不上';
+	@override String get troubleshoot => '搜不到电脑？';
+	@override String get checkSameWifi => '手机和电脑连同一个 Wi-Fi';
+	@override String get checkVpn => '关掉手机上的 VPN 或代理';
+	@override String get checkFirewall => '电脑防火墙放行本应用';
+	@override String get checkRouter => '路由器没开 AP 隔离，不是访客网络';
+	@override String pairedAt({required Object time}) => '配对于 ${time}';
+	@override String get copyAddress => '复制地址';
+	@override String get firstUseHostTitle => '让手机也能用这台电脑补帧？';
+	@override String get firstUseHostBody => '打开「局域网补帧服务」后，同一 Wi-Fi 下的手机可以把补帧交给这台电脑来算，比在手机上快得多。之后可以在「设置 › 局域网补帧」里随时关掉。';
+	@override String get firstUseHostAction => '打开服务';
+	@override String get firstUseNotNow => '暂不';
+	@override String get firstUseClientTitle => '交给电脑补帧？';
+	@override String get firstUseClientBody => '在手机上补帧很慢，一段视频可能要算很久。如果同一 Wi-Fi 下有一台装了本应用的电脑，可以让它来算。';
+	@override String get firstUseClientLocal => '在手机上补帧';
+	@override String get firstUseClientConnect => '连接电脑';
+	@override String get checkDesktopService => '在电脑上打开本应用，进入「设置 › 局域网补帧」，打开「局域网补帧服务」';
+	@override String get hostHelpTitle => '这个页面是做什么的？';
+	@override String get hostHelpWhat => '让同一个 Wi-Fi 下的手机把补帧任务交给这台电脑：电脑算得快，手机不发烫也不耗电。';
+	@override String get hostHelpStep1 => '在这里打开「局域网补帧服务」';
+	@override String get hostHelpStep2 => '在手机上进入「设置 › 局域网补帧」，点这台电脑，输入这里显示的配对码';
+	@override String get hostHelpStep3 => '之后手机发起的补帧会在这台电脑上跑，完成后手机自动取回成品';
+	@override String get hostHelpKeepOpen => '处理期间让本应用保持运行；手机和电脑要连同一个 Wi-Fi';
+	@override String fromDevice({required Object name}) => '来自 ${name}';
+	@override String uploading({required Object percent}) => '正在传到电脑 · ${percent}%';
+	@override String queued({required Object count}) => '在电脑上排队 · 前面还有 ${count} 个';
+	@override String get remotePreparing => '电脑准备中…';
+	@override String processing({required Object percent, required Object speed}) => '电脑处理中 · ${percent}% · ${speed} 帧/秒';
+	@override String downloading({required Object percent}) => '正在取回 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeZhCn extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => '常用';
+	@override String get recent => '最近';
+	@override String get used => '用过';
+	@override String get sens => '敏感';
+	@override String get folderTop => '夹内标签';
+	@override String get hot => '热门';
+	@override String get mine => '我的常用';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkZhCn extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => '角色';
+	@override String get sequels => '分部 · 续作';
+	@override String get others => '其他';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayZhCn extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => '标签操作';
+	@override String get watch => '看视频';
+	@override String get favorite => '常用';
+	@override String get block => '屏蔽';
+	@override String get copy => '复制';
+	@override String watchTag({required Object name}) => '看「${name}」的视频';
+	@override String get addFavorite => '加入常用';
+	@override String get removeFavorite => '移出常用';
+	@override String get blockTag => '屏蔽这个标签';
+	@override String get copyId => '复制原名';
+	@override String copied({required Object id}) => '已复制 ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageZhCn extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => '屏蔽标签';
+	@override String get add => '加入';
+	@override String get replaceTitle => '换一个标签';
+	@override String get replace => '替换';
+	@override String get details => '详情';
+	@override String get unblockTag => '取消屏蔽这个标签';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5547,6 +5868,10 @@ extension on TranslationsZhCn {
 			'common.publishedAt' => '发布时间',
 			'common.externalVideo' => '站外视频',
 			'common.originalText' => '原文',
+			'common.translatedTag' => '已翻译',
+			'common.translationText' => '译文',
+			'common.alreadyInTargetLanguage' => '已经是目标语言，无需翻译',
+			'common.translatingShort' => '翻译中',
 			'common.showOriginalText' => '显示原始文本',
 			'common.showProcessedText' => '显示处理后文本',
 			'common.preview' => '预览',
@@ -5852,12 +6177,12 @@ extension on TranslationsZhCn {
 			'settings.basicSettings' => '基础设置',
 			'settings.personalizedSettings' => '个性化设置',
 			'settings.otherSettings' => '其他设置',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '搜索配置',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => '此配置决定当你之后播放视频时是否会沿用之前的配置。',
 			'settings.playControl' => '播放控制',
 			'settings.playbackSpeedSettings' => '播放与倍速',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '播放行为',
 			'settings.enhancementSettings' => '剧院与画质增强',
 			'settings.fastForwardTime' => '快进时间',
@@ -6010,7 +6335,7 @@ extension on TranslationsZhCn {
 			'settings.disableForumReplyQuote' => '禁用论坛回复引用',
 			'settings.disableForumReplyQuoteDesc' => '禁用论坛回复时携带被回复楼层信息',
 			'settings.theaterMode' => '剧院模式',
-			'settings.theaterModeDesc' => '开启后，播放器背景会被设置为视频封面的模糊版本',
+			'settings.theaterModeDesc' => '画面四周的黑边会透出当前画面的柔光，随视频变化',
 			'settings.appLinks' => '应用链接',
 			'settings.defaultBrowser' => '默认浏览',
 			'settings.defaultBrowserDesc' => '请在系统设置中打开默认链接配置项，并添加网站链接',
@@ -6020,18 +6345,12 @@ extension on TranslationsZhCn {
 			'settings.glassQualityAuto' => '自动',
 			'settings.glassQualityAutoDesc' => '根据帧耗时调整画质，折射效果可能随之变化',
 			'settings.glassQualityStandard' => '流畅',
-			'settings.glassQualityStandardDesc' => '轻量玻璃，保留高光并优先保证流畅',
 			'settings.glassQualityPremium' => '完整折射',
-			'settings.glassQualityPremiumDesc' => '固定使用完整透镜，GPU 开销更高；桌面平台使用轻量效果',
-			'settings.glassQualityCurrent' => '当前生效',
-			'settings.glassChromeParametersDesc' => '导航玻璃参数实时应用至顶部胶囊、按钮和底栏',
 			'settings.glassPreview' => '预览',
-			'settings.glassPremiumOnly' => '仅在「完整折射」画质下生效',
-			'settings.glassSaturationNeedsBlur' => '「流畅」画质下需背景模糊大于 0 才生效',
 			'settings.glassOpacity' => '不透明度',
 			'settings.glassBlur' => '背景模糊（sigma）',
-			'settings.glassBlurDesc' => '0 保持背景清晰；模糊会增加一次渲染，可能降低流畅度',
-			'settings.glassAdvancedParameters' => '导航玻璃高级参数',
+			'settings.glassTargetNav' => '导航',
+			'settings.glassTargetMenu' => '菜单',
 			'settings.glassThickness' => '透镜厚度',
 			'settings.glassRefractiveIndex' => '折射率',
 			'settings.glassLightIntensity' => '高光强度',
@@ -6370,10 +6689,10 @@ extension on TranslationsZhCn {
 			'settings.keybinding.actionGalleryPlayPause' => '播放 / 暂停',
 			'settings.keybinding.actionGallerySeekBackward' => '快退',
 			'settings.keybinding.actionGallerySeekForward' => '快进',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => '静音切换',
 			'settings.keybinding.actionPlayPause' => '播放 / 暂停',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '加快倍速',
 			'settings.keybinding.actionSpeedDown' => '减慢倍速',
 			'settings.keybinding.actionSeekForward' => '快进',
@@ -6884,10 +7203,10 @@ extension on TranslationsZhCn {
 			'videoDetail.gestureGuide.quest.still' => '静态示意',
 			'videoDetail.gestureGuide.quest.done' => '知道了，继续',
 			'videoDetail.gestureGuide.quest.leftController' => '左手',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => '右手',
 			'videoDetail.gestureGuide.quest.trigger' => '食指扳机',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => '侧握键',
 			'videoDetail.gestureGuide.quest.bothGrips' => '双手侧握键',
 			'videoDetail.gestureGuide.quest.stick' => '摇杆',
@@ -7071,7 +7390,6 @@ extension on TranslationsZhCn {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 专用语法',
 			'markdown.internalLink' => '站内链接',
 			'markdown.supportAutoConvertLinkBelow' => '支持自动转换以下类型的链接：',
-			'markdown.convertLinkExample' => '🎬 视频链接\n🖼️ 图片链接\n👤 用户链接\n📌 论坛链接\n🎵 播放列表链接\n💬 投稿链接',
 			'markdown.mentionUser' => '提及用户',
 			'markdown.mentionUserDescription' => '输入@后跟用户名，将自动转换为用户链接',
 			'markdown.markdownBasicSyntax' => 'Markdown 基本语法',
@@ -7398,11 +7716,11 @@ extension on TranslationsZhCn {
 			'download.actions.openWith' => '用其他应用打开',
 			'download.actions.redownload' => '重新下载',
 			'download.actions.relocate' => '移动文件到…',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.categorize' => '归类到…',
 			'download.actions.viewOnline' => '查看在线页面',
 			'download.actions.delete' => '删除…',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.redownloadStarted' => ({required Object count}) => '已开始重新下载 ${count} 项',
 			'download.actions.redownloadNone' => '没有可重新下载的项目',
 			'download.actions.deleteTitle' => ({required Object count}) => '删除 ${count} 项下载？',
@@ -7912,11 +8230,11 @@ extension on TranslationsZhCn {
 			'translation.fallbackTranslationFailed' => '降级到普通翻译也失败',
 			'translation.translationSettings' => '翻译设置',
 			'translation.enableGoogleTranslation' => '启用 Google 翻译',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考过程',
 			'translation.modelCompatibility' => '模型兼容性',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => '为推理模型(o1/o3、DeepSeek-R1、QwQ 等)等当代模型适配请求参数',
 			'translation.reasoningModel' => '推理模型',
 			'translation.reasoningModelDescription' => '适用于 o1/o3、DeepSeek-R1、QwQ 等：将提示词并入用户消息、不下发 temperature、改用 max_completion_tokens',
@@ -8239,8 +8557,7 @@ extension on TranslationsZhCn {
 			'displaySettings.customNavigationOrderDesc' => '调整底部导航栏和侧边栏中页面的显示顺序',
 			'displaySettings.mediaCardSettings' => '媒体卡片',
 			'displaySettings.followingMarkTitle' => '标记已关注的作者',
-			'displaySettings.followingMarkDesc' => '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）',
-			'displaySettings.followingMarkTag' => '已关注',
+			'displaySettings.followingMarkDesc' => '关注的人头像右下角带一枚对勾，特别关注是星星；订阅页只显示星星，作者页不标作者本人',
 			'layoutSettings.title' => '布局设置',
 			'layoutSettings.descriptionTitle' => '布局配置说明',
 			'layoutSettings.descriptionContent' => '这里的配置将决定视频、图库列表页面中显示的列数。您可以选择自动模式让系统根据屏幕宽度自动调整，或选择手动模式固定列数。',
@@ -8426,12 +8743,12 @@ extension on TranslationsZhCn {
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意将无法使用本应用',
 			'firstTimeSetup.common.settingsChangeableTip' => '这些设置都可以在应用设置中随时修改',
 			'firstTimeSetup.common.previousStep' => '上一步',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '下一步',
 			'firstTimeSetup.common.finishSetup' => '完成设置',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '请先同意用户协议和社区规则',
 			'proxyHelper.systemProxyDetected' => '检测到系统代理',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => '已复制',
 			'proxyHelper.copy' => '复制',
 			'tagSelector.selectTags' => '选择标签',
@@ -8940,12 +9257,12 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '用户名',
 			'localMedia.webdav.password' => '密码',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名称（可选）',
 			'localMedia.webdav.connect' => '连接',
 			'localMedia.webdav.invalidAddress' => '地址格式不对',
 			'localMedia.webdav.errorAuth' => '用户名或密码不对',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => '连不上服务器：检查地址和端口，以及设备和 NAS 是否在同一网络',
 			'localMedia.webdav.errorNotWebdav' => '这个地址不是 WebDAV 服务',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '连接失败（${code}）',
@@ -9029,7 +9346,7 @@ extension on TranslationsZhCn {
 			'ai.structuredOutput' => '结构化输出',
 			'ai.structuredOutputHint' => 'AI 搜索要用它。不少中转端点并不支持，搜索老是失败就关掉。',
 			'ai.temperature' => '温度',
-			'ai.maxTokens' => '最大 token',
+			'ai.maxTokens' => '输出上限（token）',
 			'ai.maxTokensAuto' => '自动（模型上限）',
 			'ai.test' => '测试',
 			'ai.testOk' => '连接正常',
@@ -9123,6 +9440,8 @@ extension on TranslationsZhCn {
 			'ai.sendTemperature' => '下发 temperature',
 			'ai.sendTemperatureHint' => '有的端点收到这个参数会直接拒绝请求。',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => '目录里写的是 ${tokens}',
+			'ai.contextWindowLabel' => '上下文长度',
+			'ai.contextWindowUnknown' => '目录里没记，按模型文档填',
 			'ai.maxTokensHint' => '留空＝跟随目录。填 0 ＝ 根本不发这个参数，由服务端用该模型自己的上限。',
 			'ai.catalogVersion' => ({required Object version}) => '供应商目录 ${version}',
 			'ai.catalogMissing' => '供应商目录还没就绪。',
@@ -9271,10 +9590,241 @@ extension on TranslationsZhCn {
 			'frameInterp.error.finalizeFailed' => '成品文件保存失败',
 			'frameInterp.error.sourceMissing' => '视频文件已不存在',
 			'frameInterp.error.backgrounded' => '应用切到了后台，回到前台后会自动重新开始',
+			'frameInterp.error.remoteUnreachable' => '连不上处理补帧的电脑',
+			'frameInterp.error.remoteUnauthorized' => '电脑已撤销配对，请重新配对',
+			'frameInterp.error.remoteRejected' => '电脑没能处理这个视频',
+			'frameInterp.error.remoteCancelled' => '在电脑上被取消了',
 			'frameInterp.notification.title' => '正在补帧',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => '正在补帧 · ${count} 个排队',
 			'frameInterp.notification.waiting' => '等待开始',
 			'frameInterp.component.unsupported' => '此设备暂不支持补帧',
+			'frameInterp.remote.entry' => '交给电脑补帧',
+			'frameInterp.remote.title' => '局域网补帧',
+			'frameInterp.remote.preferRemote' => '补帧交给电脑',
+			'frameInterp.remote.unpair' => '取消配对',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '取消与「${name}」的配对？之后的补帧会在本机处理。',
+			'frameInterp.remote.myComputer' => '我的电脑',
+			'frameInterp.remote.address' => '地址',
+			'frameInterp.remote.nearby' => '附近的电脑',
+			'frameInterp.remote.manualAdd' => '手动输入地址',
+			'frameInterp.remote.addressHint' => '例如 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => '地址格式不对',
+			'frameInterp.remote.probeFailed' => '这个地址上没有找到补帧服务',
+			'frameInterp.remote.pairTooMany' => '试错次数太多，请稍等片刻，用电脑上新的配对码再试',
+			'frameInterp.remote.pairUnreachable' => '连不上这台电脑',
+			'frameInterp.remote.pairError' => '配对失败',
+			'frameInterp.remote.hostTitle' => '局域网补帧服务',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => '服务没能启动：${error}',
+			'frameInterp.remote.pairingCode' => '配对码',
+			'frameInterp.remote.firewallHint' => '手机搜不到这台电脑时，检查系统防火墙是否放行了本应用，或在手机上手动输入上面的地址。',
+			'frameInterp.remote.pairedDevices' => '已配对的手机',
+			'frameInterp.remote.revoke' => '撤销',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '撤销后「${name}」不能再把补帧交给这台电脑，需要重新配对。',
+			'frameInterp.remote.thisDevice' => '本机',
+			'frameInterp.remote.online' => '在线',
+			'frameInterp.remote.offline' => '连不上',
+			'frameInterp.remote.troubleshoot' => '搜不到电脑？',
+			'frameInterp.remote.checkSameWifi' => '手机和电脑连同一个 Wi-Fi',
+			'frameInterp.remote.checkVpn' => '关掉手机上的 VPN 或代理',
+			'frameInterp.remote.checkFirewall' => '电脑防火墙放行本应用',
+			'frameInterp.remote.checkRouter' => '路由器没开 AP 隔离，不是访客网络',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '配对于 ${time}',
+			'frameInterp.remote.copyAddress' => '复制地址',
+			'frameInterp.remote.firstUseHostTitle' => '让手机也能用这台电脑补帧？',
+			'frameInterp.remote.firstUseHostBody' => '打开「局域网补帧服务」后，同一 Wi-Fi 下的手机可以把补帧交给这台电脑来算，比在手机上快得多。之后可以在「设置 › 局域网补帧」里随时关掉。',
+			'frameInterp.remote.firstUseHostAction' => '打开服务',
+			'frameInterp.remote.firstUseNotNow' => '暂不',
+			'frameInterp.remote.firstUseClientTitle' => '交给电脑补帧？',
+			'frameInterp.remote.firstUseClientBody' => '在手机上补帧很慢，一段视频可能要算很久。如果同一 Wi-Fi 下有一台装了本应用的电脑，可以让它来算。',
+			'frameInterp.remote.firstUseClientLocal' => '在手机上补帧',
+			'frameInterp.remote.firstUseClientConnect' => '连接电脑',
+			'frameInterp.remote.checkDesktopService' => '在电脑上打开本应用，进入「设置 › 局域网补帧」，打开「局域网补帧服务」',
+			'frameInterp.remote.hostHelpTitle' => '这个页面是做什么的？',
+			'frameInterp.remote.hostHelpWhat' => '让同一个 Wi-Fi 下的手机把补帧任务交给这台电脑：电脑算得快，手机不发烫也不耗电。',
+			'frameInterp.remote.hostHelpStep1' => '在这里打开「局域网补帧服务」',
+			'frameInterp.remote.hostHelpStep2' => '在手机上进入「设置 › 局域网补帧」，点这台电脑，输入这里显示的配对码',
+			'frameInterp.remote.hostHelpStep3' => '之后手机发起的补帧会在这台电脑上跑，完成后手机自动取回成品',
+			'frameInterp.remote.hostHelpKeepOpen' => '处理期间让本应用保持运行；手机和电脑要连同一个 Wi-Fi',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '来自 ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => '正在传到电脑 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => '在电脑上排队 · 前面还有 ${count} 个',
+			'frameInterp.remote.remotePreparing' => '电脑准备中…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '电脑处理中 · ${percent}% · ${speed} 帧/秒',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
+			'tagsPromo.line' => '标签太少？管理标签麻烦？推荐作者试试我们的网页插件',
+			'tagsPromo.title' => '让作者更方便地打标签',
+			'tagsPromo.tagline' => '给创作者的 Iwara 网页端增强 · 电脑浏览器使用',
+			'tagsPromo.intro' => '把它推荐给作者，作者给作品挑标签、整理标签都会省事很多。',
+			'tagsPromo.fTags' => '多语言标签选择',
+			'tagsPromo.fPublish' => '分步发布',
+			'tagsPromo.fDrafts' => '草稿与模板',
+			'tagsPromo.fWall' => '作品管理墙',
+			'tagsPromo.open' => '查看插件',
+			'userRole.user' => '普通用户',
+			'userRole.current' => '当前身份',
+			'userRole.limitedCan' => '可以发评论、论坛帖和回复，也能上传作品',
+			'userRole.limitedReview' => '发出的内容要先经版主审核：几分钟到几天不等',
+			'userRole.limitedPromote' => '升级看的是评论和论坛回复：通过审核的够多后自动升为普通用户，不是靠上传视频或图库',
+			'userRole.limitedBanned' => '曾被封禁的账号会降到这里，且不会自动升级',
+			'userRole.restrictedBasic' => '只能使用网站最基础的功能',
+			'userRole.restrictedNoInteract' => '不能与其他用户有任何互动',
+			'userRole.restrictedWho' => '用于被封禁的账号或特殊情况',
+			'userRole.admin' => '管理员',
+			'userRole.adminDesc' => '可以使用网站的全部功能。',
+			'userRole.officer' => '管理官',
+			'userRole.officerDesc' => '可以管理网站页面和规则等后台功能，并拥有最高级别的处理权限。',
+			'userRole.moderator' => '版主',
+			'userRole.moderatorDesc' => '负责基础的社区管理：封禁用户、编辑或删除用户发布的内容。',
+			'userRole.janitor' => '社区助理',
+			'userRole.janitorDesc' => '可以访问一般人看不到的页面（如私密视频、管理面板），并能发出警告；同时享有高级会员的全部权益。',
+			'userRole.limited' => '受限用户',
+			'userRole.restricted' => '限制用户',
+			'donate.button' => '打赏',
+			'donate.title' => ({required Object name}) => '支持 ${name}',
+			'donate.lead' => 'Iwara 上的打赏用站内货币 Wura 完成，需要到网页端操作。',
+			'donate.step1Title' => '准备 Wura',
+			'donate.step1' => '在 Iwara 商店购买 Wura 兑换券，兑换码会发到邮箱',
+			'donate.step2Title' => '兑换到钱包',
+			'donate.step2' => '在网页端兑换兑换码，余额会出现在你的钱包里',
+			'donate.step3Title' => '在主页上打赏',
+			'donate.step3' => ({required Object name}) => '打开 ${name} 的主页，点「捐」，填好数量和留言即可',
+			'donate.whatIsWura' => '什么是 Wura？',
+			'donate.loadFailed' => '说明没加载出来，可以先去网页端看看',
+			'donate.openWeb' => '去网页端打赏',
+			'donate.whyOnlySome' => ({required Object program}) => '为什么有的作者有这个按钮，有的没有？只有加入了 Iwara「${program}」的作者才能收打赏，所以按钮只出现在他们的视频、图库和主页上。',
+			'donate.programName' => '创作者计划',
+			'tagPicker.title' => '标签',
+			'tagPicker.searchHint' => '搜索标签',
+			'tagPicker.clearSearch' => '清空搜索',
+			'tagPicker.translatedShort' => '译',
+			'tagPicker.originalShort' => '原',
+			'tagPicker.showTranslated' => '显示译名',
+			'tagPicker.showOriginal' => '显示原名',
+			'tagPicker.browseAll' => '浏览全部标签',
+			'tagPicker.browseByGroup' => '按分组浏览',
+			'tagPicker.back' => '返回',
+			'tagPicker.close' => '关闭',
+			'tagPicker.recommended' => '推荐',
+			'tagPicker.allGroups' => '全部分组',
+			'tagPicker.searchTitle' => '搜索',
+			'tagPicker.noMatch' => '没有匹配的标签',
+			'tagPicker.unknownTag' => '未收录',
+			'tagPicker.exclude' => '排除',
+			'tagPicker.toInclude' => '改为包含',
+			'tagPicker.toExclude' => '改为排除',
+			'tagPicker.select' => '选中',
+			'tagPicker.deselect' => '取消选中',
+			'tagPicker.removeTag' => ({required Object name}) => '移除 ${name}',
+			'tagPicker.modeAll' => '全部',
+			'tagPicker.modeAny' => '任一',
+			'tagPicker.modeLabel' => '多个标签的匹配方式',
+			'tagPicker.clear' => '清空',
+			'tagPicker.cancel' => '取消',
+			'tagPicker.apply' => '应用',
+			'tagPicker.done' => '完成',
+			'tagPicker.selectedCount' => ({required Object n}) => '已选 ${n} 个',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '已用 ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => '最多 ${limit} 个',
+			'tagPicker.alreadyListed' => '已在名单里',
+			'tagPicker.sameAs' => ({required Object name}) => '同 ${name}',
+			'tagPicker.otherBlock' => '其他',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} 下的 ${n} 个标签',
+			'tagPicker.toc' => '本页目录',
+			'tagPicker.needCategory' => '选一个分类',
+			'tagPicker.home.pool' => '常用',
+			'tagPicker.home.recent' => '最近',
+			'tagPicker.home.used' => '用过',
+			'tagPicker.home.sens' => '敏感',
+			'tagPicker.home.folderTop' => '夹内标签',
+			'tagPicker.home.hot' => '热门',
+			'tagPicker.home.mine' => '我的常用',
+			'tagPicker.work.characters' => '角色',
+			'tagPicker.work.sequels' => '分部 · 续作',
+			'tagPicker.work.others' => '其他',
+			'tagPicker.display.actions' => '标签操作',
+			'tagPicker.display.watch' => '看视频',
+			'tagPicker.display.favorite' => '常用',
+			'tagPicker.display.block' => '屏蔽',
+			'tagPicker.display.copy' => '复制',
+			'tagPicker.display.watchTag' => ({required Object name}) => '看「${name}」的视频',
+			'tagPicker.display.addFavorite' => '加入常用',
+			'tagPicker.display.removeFavorite' => '移出常用',
+			'tagPicker.display.blockTag' => '屏蔽这个标签',
+			'tagPicker.display.copyId' => '复制原名',
+			'tagPicker.display.copied' => ({required Object id}) => '已复制 ${id}',
+			'tagPicker.manage.blockTitle' => '屏蔽标签',
+			'tagPicker.manage.add' => '加入',
+			'tagPicker.manage.replaceTitle' => '换一个标签',
+			'tagPicker.manage.replace' => '替换',
+			'tagPicker.manage.details' => '详情',
+			'tagPicker.manage.unblockTag' => '取消屏蔽这个标签',
+			'tagPicker.groups.work' => '作品',
+			'tagPicker.groups.character' => '角色',
+			'tagPicker.groups.music' => '音乐',
+			'tagPicker.groups.genre' => '题材',
+			'tagPicker.groups.appearance' => '外观',
+			'tagPicker.groups.outfit' => '服装',
+			'tagPicker.groups.adult' => '成人',
+			'tagPicker.groups.creator' => '作者',
+			'tagPicker.groups.format' => '规格',
+			'tagPicker.groups.category' => '分类',
+			'tagPicker.groups.other' => '其他',
+			'tagPicker.subs.work_game' => '游戏',
+			'tagPicker.subs.work_anime_manga' => '动漫',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => '虚拟歌手',
+			'tagPicker.subs.work_film_tv' => '影视',
+			'tagPicker.subs.work_other' => '其他',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => '游戏',
+			'tagPicker.subs.character_anime_manga' => '动漫',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => '虚拟歌手',
+			'tagPicker.subs.character_film_tv' => '影视',
+			'tagPicker.subs.character_original' => '原创',
+			'tagPicker.subs.character_other' => '其他',
+			'tagPicker.subs.music_song' => '歌曲',
+			'tagPicker.subs.music_artist' => '歌手 · 组合',
+			'tagPicker.subs.appearance_hair_eyes' => '发色 · 瞳色',
+			'tagPicker.subs.appearance_body' => '身材',
+			'tagPicker.subs.appearance_species' => '种族 · 兽耳',
+			'tagPicker.subs.appearance_other' => '其他',
+			'tagPicker.subs.outfit_swimwear' => '泳装',
+			'tagPicker.subs.outfit_underwear' => '内衣',
+			'tagPicker.subs.outfit_uniform' => '制服',
+			'tagPicker.subs.outfit_traditional' => '传统服饰',
+			'tagPicker.subs.outfit_costume' => '角色服',
+			'tagPicker.subs.outfit_accessory' => '配饰',
+			'tagPicker.subs.outfit_exposure' => '着装状态',
+			'tagPicker.subs.outfit_other' => '其他',
+			'tagPicker.subs.act_sex' => '性爱',
+			'tagPicker.subs.act_oral' => '口',
+			'tagPicker.subs.act_anal' => '后庭',
+			'tagPicker.subs.act_masturbation' => '自慰',
+			'tagPicker.subs.act_toy' => '道具',
+			'tagPicker.subs.act_group' => '多人',
+			'tagPicker.subs.act_position' => '体位',
+			'tagPicker.subs.act_other' => '其他行为',
+			'tagPicker.subs.fetish_relationship' => '关系',
+			'tagPicker.subs.fetish_domination' => '支配',
+			'tagPicker.subs.fetish_body' => '身体',
+			'tagPicker.subs.fetish_fluid' => '体液',
+			'tagPicker.subs.fetish_monster' => '异种',
+			'tagPicker.subs.fetish_other' => '其他癖好',
+			'tagPicker.subs.genre_dance' => '舞蹈',
+			'tagPicker.subs.genre_story' => '剧情',
+			'tagPicker.subs.genre_music_video' => 'MV · 翻跳',
+			'tagPicker.subs.genre_animation' => '画风 · 动画',
+			'tagPicker.subs.genre_parody' => '恶搞',
+			'tagPicker.subs.genre_setting' => '场景 · 节日',
+			'tagPicker.subs.genre_other' => '其他',
+			'tagPicker.subs.format_quality' => '画质',
+			'tagPicker.subs.format_orientation' => '画幅',
+			'tagPicker.subs.format_camera' => '镜头 · 视角',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => '工具',
+			'tagPicker.subs.format_other' => '其他',
 			_ => null,
 		};
 	}

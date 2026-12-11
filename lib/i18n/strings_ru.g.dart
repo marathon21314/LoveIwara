@@ -103,6 +103,10 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchRu pagedSearch = _TranslationsPagedSearchRu._(_root);
 	@override late final _TranslationsPollRu poll = _TranslationsPollRu._(_root);
 	@override late final _TranslationsFrameInterpRu frameInterp = _TranslationsFrameInterpRu._(_root);
+	@override late final _TranslationsTagsPromoRu tagsPromo = _TranslationsTagsPromoRu._(_root);
+	@override late final _TranslationsUserRoleRu userRole = _TranslationsUserRoleRu._(_root);
+	@override late final _TranslationsDonateRu donate = _TranslationsDonateRu._(_root);
+	@override late final _TranslationsTagPickerRu tagPicker = _TranslationsTagPickerRu._(_root);
 }
 
 // Path: personalProfile
@@ -348,6 +352,10 @@ class _TranslationsCommonRu extends TranslationsCommonEn {
 	@override String get publishedAt => 'Опубликовано';
 	@override String get externalVideo => 'Внешнее видео';
 	@override String get originalText => 'Исходный текст';
+	@override String get translatedTag => 'Переведено';
+	@override String get translationText => 'Перевод';
+	@override String get alreadyInTargetLanguage => 'Текст уже на нужном языке';
+	@override String get translatingShort => 'Перевод…';
 	@override String get showOriginalText => 'Показать оригинал';
 	@override String get showProcessedText => 'Показать обработанный текст';
 	@override String get preview => 'Предпросмотр';
@@ -856,7 +864,7 @@ class _TranslationsSettingsRu extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Отключить цитирование в ответах форума';
 	@override String get disableForumReplyQuoteDesc => 'Не добавлять информацию о цитируемом сообщении при ответе на форуме';
 	@override String get theaterMode => 'Режим кинотеатра';
-	@override String get theaterModeDesc => 'Размывать обложку видео в качестве фона плеера';
+	@override String get theaterModeDesc => 'Чёрные поля вокруг видео мягко подсвечиваются цветами текущего кадра и меняются вместе с видео';
 	@override String get appLinks => 'Ссылки приложения';
 	@override String get defaultBrowser => 'Открытие ссылок';
 	@override String get defaultBrowserDesc => 'Откройте параметры ссылок по умолчанию в системных настройках и добавьте сайт iwara.tv';
@@ -866,18 +874,12 @@ class _TranslationsSettingsRu extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownRu extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Особый синтаксис Markdown Iwara';
 	@override String get internalLink => 'Внутренняя ссылка';
 	@override String get supportAutoConvertLinkBelow => 'Поддерживается автоматическое преобразование следующих ссылок:';
-	@override String get convertLinkExample => '🎬 Ссылка на видео\n🖼️ Ссылка на изображение\n👤 Ссылка на пользователя\n📌 Ссылка на форум\n🎵 Ссылка на плейлист\n💬 Ссылка на тему';
 	@override String get mentionUser => 'Упоминание пользователя';
 	@override String get mentionUserDescription => 'Введите @, а затем имя пользователя — оно автоматически преобразуется в ссылку на пользователя';
 	@override String get markdownBasicSyntax => 'Основы синтаксиса Markdown';
@@ -2036,8 +2037,7 @@ class _TranslationsDisplaySettingsRu extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Настройте порядок отображения страниц на нижней панели навигации и в боковом меню';
 	@override String get mediaCardSettings => 'Карточки медиа';
 	@override String get followingMarkTitle => 'Отмечать авторов, на которых вы подписаны';
-	@override String get followingMarkDesc => 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)';
-	@override String get followingMarkTag => 'Подписка';
+	@override String get followingMarkDesc => 'У тех, на кого вы подписаны, на аватаре галочка, у особых подписок — звезда. На странице подписок только звёзды, на странице автора сам автор не отмечается';
 }
 
 // Path: layoutSettings
@@ -3167,6 +3167,8 @@ class _TranslationsAiRu extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Длина контекста';
+	@override String get contextWindowUnknown => 'Нет в каталоге — см. документацию модели';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpRu extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorRu error = _TranslationsFrameInterpErrorRu._(_root);
 	@override late final _TranslationsFrameInterpNotificationRu notification = _TranslationsFrameInterpNotificationRu._(_root);
 	@override late final _TranslationsFrameInterpComponentRu component = _TranslationsFrameInterpComponentRu._(_root);
+	@override late final _TranslationsFrameInterpRemoteRu remote = _TranslationsFrameInterpRemoteRu._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoRu extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Мало тегов? Неудобно управлять тегами? Посоветуйте автору наше веб-расширение';
+	@override String get title => 'Ставить теги проще для авторов';
+	@override String get tagline => 'Улучшения сайта Iwara для авторов · браузер на компьютере';
+	@override String get intro => 'Посоветуйте его автору — подбирать и упорядочивать теги станет намного проще.';
+	@override String get fTags => 'Многоязычный выбор тегов';
+	@override String get fPublish => 'Пошаговая публикация';
+	@override String get fDrafts => 'Черновики и шаблоны';
+	@override String get fWall => 'Стена работ';
+	@override String get open => 'Открыть расширение';
+}
+
+// Path: userRole
+class _TranslationsUserRoleRu extends TranslationsUserRoleEn {
+	_TranslationsUserRoleRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Пользователь';
+	@override String get current => 'Сейчас';
+	@override String get limitedCan => 'Может комментировать, писать и отвечать на форуме, загружать работы';
+	@override String get limitedReview => 'Всё, что вы публикуете, ждёт проверки модератором: от минут до дней';
+	@override String get limitedPromote => 'Повышение зависит от комментариев и ответов на форуме: когда одобрено достаточно, вы автоматически становитесь пользователем. Загрузка видео или изображений к этому не ведёт';
+	@override String get limitedBanned => 'Ранее заблокированные аккаунты попадают сюда и не повышаются автоматически';
+	@override String get restrictedBasic => 'Только самые базовые функции';
+	@override String get restrictedNoInteract => 'Никакого общения с другими пользователями';
+	@override String get restrictedWho => 'Для заблокированных аккаунтов или особых случаев';
+	@override String get admin => 'Администратор';
+	@override String get adminDesc => 'Доступны все функции сайта.';
+	@override String get officer => 'Офицер';
+	@override String get officerDesc => 'Управляет страницами, правилами и другими функциями администрирования, с самыми сильными правами модерации.';
+	@override String get moderator => 'Модератор';
+	@override String get moderatorDesc => 'Базовая модерация: блокировка пользователей, правка и удаление их публикаций.';
+	@override String get janitor => 'Помощник сообщества';
+	@override String get janitorDesc => 'Видит скрытые от других страницы (например, приватные видео и панель администратора) и может выносить предупреждения. Также получает все преимущества Premium.';
+	@override String get limited => 'Ограниченный';
+	@override String get restricted => 'Урезанный';
+}
+
+// Path: donate
+class _TranslationsDonateRu extends TranslationsDonateEn {
+	_TranslationsDonateRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Донат';
+	@override String title({required Object name}) => 'Поддержать ${name}';
+	@override String get lead => 'Донаты на Iwara оплачиваются в Wura — валюте сайта — и отправляются на сайте.';
+	@override String get step1Title => 'Получите Wura';
+	@override String get step1 => 'Купите ваучер Wura в магазине Iwara. Код придёт на почту.';
+	@override String get step2Title => 'Активируйте его';
+	@override String get step2 => 'Активируйте код на сайте — баланс появится в кошельке.';
+	@override String get step3Title => 'Задонатьте в профиле';
+	@override String step3({required Object name}) => 'Откройте профиль ${name}, нажмите «Пожертвовать» и укажите сумму и сообщение.';
+	@override String get whatIsWura => 'Что такое Wura?';
+	@override String get loadFailed => 'Не удалось загрузить описание. Его можно прочитать на сайте.';
+	@override String get openWeb => 'Задонатить на сайте';
+	@override String whyOnlySome({required Object program}) => 'Почему эта кнопка есть не у всех авторов? Чаевые могут получать только авторы из ${program} Iwara, поэтому кнопка видна только у их видео, галерей и профилей.';
+	@override String get programName => 'программы для авторов';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerRu extends TranslationsTagPickerEn {
+	_TranslationsTagPickerRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Теги';
+	@override String get searchHint => 'Поиск тегов';
+	@override String get clearSearch => 'Очистить поиск';
+	@override String get translatedShort => 'Пер';
+	@override String get originalShort => 'ID';
+	@override String get showTranslated => 'Показывать переводы';
+	@override String get showOriginal => 'Показывать оригинальные имена';
+	@override String get browseAll => 'Все теги';
+	@override String get browseByGroup => 'По группам';
+	@override String get back => 'Назад';
+	@override String get close => 'Закрыть';
+	@override String get recommended => 'Рекомендуемые';
+	@override String get allGroups => 'Все группы';
+	@override String get searchTitle => 'Поиск';
+	@override String get noMatch => 'Подходящих тегов нет';
+	@override String get unknownTag => 'Нет в словаре';
+	@override String get exclude => 'Исключить';
+	@override String get toInclude => 'Сделать включающим';
+	@override String get toExclude => 'Сделать исключающим';
+	@override String get select => 'Выбрать';
+	@override String get deselect => 'Снять выбор';
+	@override String removeTag({required Object name}) => 'Убрать ${name}';
+	@override String get modeAll => 'Все';
+	@override String get modeAny => 'Любой';
+	@override String get modeLabel => 'Как совпадают несколько тегов';
+	@override String get clear => 'Очистить';
+	@override String get cancel => 'Отмена';
+	@override String get apply => 'Применить';
+	@override String get done => 'Готово';
+	@override String selectedCount({required Object n}) => 'Выбрано: ${n}';
+	@override String limitUsed({required Object used, required Object limit}) => 'Занято ${used} из ${limit}';
+	@override String limitReached({required Object limit}) => 'Не больше ${limit}';
+	@override String get alreadyListed => 'Уже в списке';
+	@override String sameAs({required Object name}) => 'то же, что ${name}';
+	@override String get otherBlock => 'Прочее';
+	@override String drillInto({required Object name, required Object n}) => 'Теги в «${name}»: ${n}';
+	@override String get toc => 'На этой странице';
+	@override String get needCategory => 'Выберите категорию';
+	@override late final _TranslationsTagPickerHomeRu home = _TranslationsTagPickerHomeRu._(_root);
+	@override late final _TranslationsTagPickerWorkRu work = _TranslationsTagPickerWorkRu._(_root);
+	@override late final _TranslationsTagPickerDisplayRu display = _TranslationsTagPickerDisplayRu._(_root);
+	@override late final _TranslationsTagPickerManageRu manage = _TranslationsTagPickerManageRu._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Произведения',
+		'character': 'Персонажи',
+		'music': 'Музыка',
+		'genre': 'Жанры',
+		'appearance': 'Внешность',
+		'outfit': 'Одежда',
+		'adult': 'Для взрослых',
+		'creator': 'Авторы',
+		'format': 'Формат',
+		'category': 'Категории',
+		'other': 'Прочее',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Игры',
+		'work_anime_manga': 'Аниме · Манга',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Виртуальные певцы',
+		'work_film_tv': 'Кино · ТВ',
+		'work_other': 'Прочее',
+		'character_game': 'Игры',
+		'character_anime_manga': 'Аниме · Манга',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Виртуальные певцы',
+		'character_film_tv': 'Кино · ТВ',
+		'character_original': 'Оригинальные',
+		'character_other': 'Прочее',
+		'music_song': 'Песни',
+		'music_artist': 'Исполнители · Группы',
+		'appearance_hair_eyes': 'Волосы · Глаза',
+		'appearance_body': 'Телосложение',
+		'appearance_species': 'Расы · Звериные уши',
+		'appearance_other': 'Прочее',
+		'outfit_swimwear': 'Купальники',
+		'outfit_underwear': 'Бельё',
+		'outfit_uniform': 'Униформа',
+		'outfit_traditional': 'Традиционная одежда',
+		'outfit_costume': 'Костюмы',
+		'outfit_accessory': 'Аксессуары',
+		'outfit_exposure': 'Степень одетости',
+		'outfit_other': 'Прочее',
+		'act_sex': 'Секс',
+		'act_oral': 'Орал',
+		'act_anal': 'Анал',
+		'act_masturbation': 'Мастурбация',
+		'act_toy': 'Игрушки',
+		'act_group': 'Группой',
+		'act_position': 'Позы',
+		'act_other': 'Прочие действия',
+		'fetish_relationship': 'Отношения',
+		'fetish_domination': 'Доминирование',
+		'fetish_body': 'Тело',
+		'fetish_fluid': 'Жидкости',
+		'fetish_monster': 'Монстры',
+		'fetish_other': 'Прочие фетиши',
+		'genre_dance': 'Танцы',
+		'genre_story': 'Сюжет',
+		'genre_music_video': 'Клипы · Каверы',
+		'genre_animation': 'Стиль · Анимация',
+		'genre_parody': 'Пародия',
+		'genre_setting': 'Место действия · Праздники',
+		'genre_other': 'Прочее',
+		'format_quality': 'Качество',
+		'format_orientation': 'Соотношение сторон',
+		'format_camera': 'Камера · Ракурс',
+		'format_vr': 'VR',
+		'format_tool': 'Инструменты',
+		'format_other': 'Прочее',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorRu extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Не удалось сохранить готовый файл';
 	@override String get sourceMissing => 'Видеофайл больше не существует';
 	@override String get backgrounded => 'Прервано: приложение ушло в фон. Запустится заново, когда вы вернётесь';
+	@override String get remoteUnreachable => 'Не удаётся подключиться к компьютеру, выполняющему интерполяцию';
+	@override String get remoteUnauthorized => 'Компьютер отозвал сопряжение. Выполните его снова.';
+	@override String get remoteRejected => 'Компьютер не смог обработать это видео';
+	@override String get remoteCancelled => 'Отменено на компьютере';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentRu extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'Интерполяция кадров недоступна на этом устройстве';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteRu extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Интерполяция на компьютере';
+	@override String get title => 'Интерполяция кадров по локальной сети';
+	@override String get preferRemote => 'Использовать компьютер';
+	@override String get unpair => 'Отменить сопряжение';
+	@override String unpairConfirm({required Object name}) => 'Отменить сопряжение с «${name}»? Интерполяция будет выполняться на этом устройстве.';
+	@override String get myComputer => 'Мой компьютер';
+	@override String get address => 'Адрес';
+	@override String get nearby => 'Компьютеры рядом';
+	@override String get manualAdd => 'Ввести адрес';
+	@override String get addressHint => 'например, 192.168.1.5:47821';
+	@override String get addressInvalid => 'Неверный адрес';
+	@override String get probeFailed => 'По этому адресу сервис интерполяции не найден';
+	@override String get pairTooMany => 'Слишком много попыток. Подождите и используйте новый код с компьютера.';
+	@override String get pairUnreachable => 'Не удаётся подключиться к компьютеру';
+	@override String get pairError => 'Не удалось выполнить сопряжение';
+	@override String get hostTitle => 'Сервис интерполяции по локальной сети';
+	@override String hostStartFailed({required Object error}) => 'Не удалось запустить сервис: ${error}';
+	@override String get pairingCode => 'Код сопряжения';
+	@override String get firewallHint => 'Если телефоны не находят этот компьютер, проверьте, что брандмауэр разрешает это приложение, или введите на телефоне один из адресов выше.';
+	@override String get pairedDevices => 'Сопряжённые телефоны';
+	@override String get revoke => 'Отозвать';
+	@override String revokeConfirm({required Object name}) => '«${name}» не сможет отправлять задачи на этот компьютер, пока не выполнит сопряжение снова.';
+	@override String get thisDevice => 'Это устройство';
+	@override String get online => 'В сети';
+	@override String get offline => 'Недоступен';
+	@override String get troubleshoot => 'Не находится компьютер?';
+	@override String get checkSameWifi => 'Телефон и компьютер в одной сети Wi-Fi';
+	@override String get checkVpn => 'VPN или прокси на телефоне выключены';
+	@override String get checkFirewall => 'Брандмауэр компьютера разрешает это приложение';
+	@override String get checkRouter => 'Роутер: без изоляции AP, не гостевая сеть';
+	@override String pairedAt({required Object time}) => 'Сопряжено ${time}';
+	@override String get copyAddress => 'Скопировать адрес';
+	@override String get firstUseHostTitle => 'Разрешить телефонам использовать этот компьютер для интерполяции?';
+	@override String get firstUseHostBody => 'Со службой «Сервис интерполяции по локальной сети» телефоны в той же сети Wi-Fi смогут передавать интерполяцию этому компьютеру — намного быстрее, чем на телефоне. Выключить можно в любой момент: Настройки › Интерполяция кадров по локальной сети.';
+	@override String get firstUseHostAction => 'Включить';
+	@override String get firstUseNotNow => 'Не сейчас';
+	@override String get firstUseClientTitle => 'Интерполировать на компьютере?';
+	@override String get firstUseClientBody => 'На телефоне интерполяция идёт медленно, одно видео может занять много времени. Если в той же сети Wi-Fi есть компьютер с этим приложением, он сделает это быстрее.';
+	@override String get firstUseClientLocal => 'На этом телефоне';
+	@override String get firstUseClientConnect => 'Подключить компьютер';
+	@override String get checkDesktopService => 'На компьютере откройте это приложение, перейдите в Настройки › Интерполяция кадров по локальной сети и включите службу «Сервис интерполяции по локальной сети»';
+	@override String get hostHelpTitle => 'Что это за страница?';
+	@override String get hostHelpWhat => 'Телефоны в той же сети Wi-Fi могут передавать интерполяцию этому компьютеру. Здесь это намного быстрее, а телефон не греется.';
+	@override String get hostHelpStep1 => 'Включите здесь «Сервис интерполяции по локальной сети»';
+	@override String get hostHelpStep2 => 'На телефоне откройте Настройки › Интерполяция кадров по локальной сети, нажмите на этот компьютер и введите показанный здесь код сопряжения';
+	@override String get hostHelpStep3 => 'После этого интерполяция, запущенная на телефоне, выполняется на этом компьютере, а телефон сам забирает результат';
+	@override String get hostHelpKeepOpen => 'Не закрывайте приложение во время работы. Телефон и компьютер должны быть в одной сети Wi-Fi.';
+	@override String fromDevice({required Object name}) => 'От ${name}';
+	@override String uploading({required Object percent}) => 'Отправка на компьютер · ${percent}%';
+	@override String queued({required Object count}) => 'В очереди на компьютере · впереди ${count}';
+	@override String get remotePreparing => 'Компьютер готовится…';
+	@override String processing({required Object percent, required Object speed}) => 'Обработка на компьютере · ${percent}% · ${speed} к/с';
+	@override String downloading({required Object percent}) => 'Получение результата · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeRu extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Избранные';
+	@override String get recent => 'Недавние';
+	@override String get used => 'Уже использованные';
+	@override String get sens => 'Чувствительные';
+	@override String get folderTop => 'Теги в этой папке';
+	@override String get hot => 'Популярные';
+	@override String get mine => 'Мои избранные';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkRu extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Персонажи';
+	@override String get sequels => 'Части · Продолжения';
+	@override String get others => 'Прочее';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayRu extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Действия с тегами';
+	@override String get watch => 'Смотреть';
+	@override String get favorite => 'Избранное';
+	@override String get block => 'Блок';
+	@override String get copy => 'Копия';
+	@override String watchTag({required Object name}) => 'Смотреть видео с тегом ${name}';
+	@override String get addFavorite => 'Добавить в избранные';
+	@override String get removeFavorite => 'Убрать из избранных';
+	@override String get blockTag => 'Заблокировать этот тег';
+	@override String get copyId => 'Скопировать оригинальное имя';
+	@override String copied({required Object id}) => 'Скопировано: ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageRu extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Блокировать теги';
+	@override String get add => 'Добавить';
+	@override String get replaceTitle => 'Заменить тег';
+	@override String get replace => 'Заменить';
+	@override String get details => 'Подробнее';
+	@override String get unblockTag => 'Разблокировать этот тег';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5547,6 +5868,10 @@ extension on TranslationsRu {
 			'common.publishedAt' => 'Опубликовано',
 			'common.externalVideo' => 'Внешнее видео',
 			'common.originalText' => 'Исходный текст',
+			'common.translatedTag' => 'Переведено',
+			'common.translationText' => 'Перевод',
+			'common.alreadyInTargetLanguage' => 'Текст уже на нужном языке',
+			'common.translatingShort' => 'Перевод…',
 			'common.showOriginalText' => 'Показать оригинал',
 			'common.showProcessedText' => 'Показать обработанный текст',
 			'common.preview' => 'Предпросмотр',
@@ -5852,12 +6177,12 @@ extension on TranslationsRu {
 			'settings.basicSettings' => 'Основные настройки',
 			'settings.personalizedSettings' => 'Персонализация',
 			'settings.otherSettings' => 'Прочие настройки',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Настройки поиска',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Использовать ли предыдущие параметры при повторном воспроизведении видео.',
 			'settings.playControl' => 'Управление воспроизведением',
 			'settings.playbackSpeedSettings' => 'Скорость воспроизведения',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Поведение воспроизведения',
 			'settings.enhancementSettings' => 'Кинотеатр и улучшение',
 			'settings.fastForwardTime' => 'Время перемотки вперед',
@@ -6010,7 +6335,7 @@ extension on TranslationsRu {
 			'settings.disableForumReplyQuote' => 'Отключить цитирование в ответах форума',
 			'settings.disableForumReplyQuoteDesc' => 'Не добавлять информацию о цитируемом сообщении при ответе на форуме',
 			'settings.theaterMode' => 'Режим кинотеатра',
-			'settings.theaterModeDesc' => 'Размывать обложку видео в качестве фона плеера',
+			'settings.theaterModeDesc' => 'Чёрные поля вокруг видео мягко подсвечиваются цветами текущего кадра и меняются вместе с видео',
 			'settings.appLinks' => 'Ссылки приложения',
 			'settings.defaultBrowser' => 'Открытие ссылок',
 			'settings.defaultBrowserDesc' => 'Откройте параметры ссылок по умолчанию в системных настройках и добавьте сайт iwara.tv',
@@ -6020,18 +6345,12 @@ extension on TranslationsRu {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6370,10 +6689,10 @@ extension on TranslationsRu {
 			'settings.keybinding.actionGalleryPlayPause' => 'Воспроизведение / Пауза',
 			'settings.keybinding.actionGallerySeekBackward' => 'Назад',
 			'settings.keybinding.actionGallerySeekForward' => 'Вперед',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Вкл./Выкл. звук',
 			'settings.keybinding.actionPlayPause' => 'Воспроизведение / Пауза',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Увеличить скорость',
 			'settings.keybinding.actionSpeedDown' => 'Уменьшить скорость',
 			'settings.keybinding.actionSeekForward' => 'Вперед',
@@ -6884,10 +7203,10 @@ extension on TranslationsRu {
 			'videoDetail.gestureGuide.quest.still' => 'Иллюстрация',
 			'videoDetail.gestureGuide.quest.done' => 'Понятно, продолжить',
 			'videoDetail.gestureGuide.quest.leftController' => 'Левая рука',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Правая рука',
 			'videoDetail.gestureGuide.quest.trigger' => 'Триггер (курок)',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'Боковая кнопка (хват)',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'Обе боковые кнопки',
 			'videoDetail.gestureGuide.quest.stick' => 'Стик',
@@ -7071,7 +7390,6 @@ extension on TranslationsRu {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Особый синтаксис Markdown Iwara',
 			'markdown.internalLink' => 'Внутренняя ссылка',
 			'markdown.supportAutoConvertLinkBelow' => 'Поддерживается автоматическое преобразование следующих ссылок:',
-			'markdown.convertLinkExample' => '🎬 Ссылка на видео\n🖼️ Ссылка на изображение\n👤 Ссылка на пользователя\n📌 Ссылка на форум\n🎵 Ссылка на плейлист\n💬 Ссылка на тему',
 			'markdown.mentionUser' => 'Упоминание пользователя',
 			'markdown.mentionUserDescription' => 'Введите @, а затем имя пользователя — оно автоматически преобразуется в ссылку на пользователя',
 			'markdown.markdownBasicSyntax' => 'Основы синтаксиса Markdown',
@@ -7398,11 +7716,11 @@ extension on TranslationsRu {
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -7912,11 +8230,11 @@ extension on TranslationsRu {
 			'translation.fallbackTranslationFailed' => 'Резервный обычный перевод также не удался',
 			'translation.translationSettings' => 'Настройки перевода',
 			'translation.enableGoogleTranslation' => 'Включить перевод Google',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Размышление...',
 			'translation.thoughtProcess' => 'Процесс рассуждения',
 			'translation.modelCompatibility' => 'Совместимость моделей',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => 'Адаптирует параметры запроса для современных моделей, таких как модели рассуждения (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Модель рассуждений',
 			'translation.reasoningModelDescription' => 'Для o1/o3, DeepSeek-R1, QwQ и др. Объединяет подсказку с сообщением пользователя, пропускает temperature и использует max_completion_tokens',
@@ -7996,8 +8314,7 @@ extension on TranslationsRu {
 			'displaySettings.customNavigationOrderDesc' => 'Настройте порядок отображения страниц на нижней панели навигации и в боковом меню',
 			'displaySettings.mediaCardSettings' => 'Карточки медиа',
 			'displaySettings.followingMarkTitle' => 'Отмечать авторов, на которых вы подписаны',
-			'displaySettings.followingMarkDesc' => 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)',
-			'displaySettings.followingMarkTag' => 'Подписка',
+			'displaySettings.followingMarkDesc' => 'У тех, на кого вы подписаны, на аватаре галочка, у особых подписок — звезда. На странице подписок только звёзды, на странице автора сам автор не отмечается',
 			'layoutSettings.title' => 'Настройки макета',
 			'layoutSettings.descriptionTitle' => 'Описание настройки макета',
 			'layoutSettings.descriptionContent' => 'Настроенная здесь конфигурация определяет число столбцов на страницах списков видео и галерей. Выберите автоматический режим, чтобы система подстраивалась под ширину экрана, или ручной режим, чтобы зафиксировать число столбцов.',
@@ -8426,12 +8743,12 @@ extension on TranslationsRu {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'При несогласии использовать приложение нельзя',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Эти настройки можно изменить в любое время в разделе «Настройки»',
 			'firstTimeSetup.common.previousStep' => 'Назад',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Далее',
 			'firstTimeSetup.common.finishSetup' => 'Завершить настройку',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Сначала примите пользовательское соглашение и правила сообщества',
 			'proxyHelper.systemProxyDetected' => 'Обнаружен системный прокси',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'Скопировано',
 			'proxyHelper.copy' => 'Копировать',
 			'tagSelector.selectTags' => 'Выбрать теги',
@@ -8940,12 +9257,12 @@ extension on TranslationsRu {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9123,6 +9440,8 @@ extension on TranslationsRu {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Длина контекста',
+			'ai.contextWindowUnknown' => 'Нет в каталоге — см. документацию модели',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9271,10 +9590,241 @@ extension on TranslationsRu {
 			'frameInterp.error.finalizeFailed' => 'Не удалось сохранить готовый файл',
 			'frameInterp.error.sourceMissing' => 'Видеофайл больше не существует',
 			'frameInterp.error.backgrounded' => 'Прервано: приложение ушло в фон. Запустится заново, когда вы вернётесь',
+			'frameInterp.error.remoteUnreachable' => 'Не удаётся подключиться к компьютеру, выполняющему интерполяцию',
+			'frameInterp.error.remoteUnauthorized' => 'Компьютер отозвал сопряжение. Выполните его снова.',
+			'frameInterp.error.remoteRejected' => 'Компьютер не смог обработать это видео',
+			'frameInterp.error.remoteCancelled' => 'Отменено на компьютере',
 			'frameInterp.notification.title' => 'Интерполяция кадров',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Интерполяция кадров · в очереди: ${count}',
 			'frameInterp.notification.waiting' => 'Ожидание запуска',
 			'frameInterp.component.unsupported' => 'Интерполяция кадров недоступна на этом устройстве',
+			'frameInterp.remote.entry' => 'Интерполяция на компьютере',
+			'frameInterp.remote.title' => 'Интерполяция кадров по локальной сети',
+			'frameInterp.remote.preferRemote' => 'Использовать компьютер',
+			'frameInterp.remote.unpair' => 'Отменить сопряжение',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Отменить сопряжение с «${name}»? Интерполяция будет выполняться на этом устройстве.',
+			'frameInterp.remote.myComputer' => 'Мой компьютер',
+			'frameInterp.remote.address' => 'Адрес',
+			'frameInterp.remote.nearby' => 'Компьютеры рядом',
+			'frameInterp.remote.manualAdd' => 'Ввести адрес',
+			'frameInterp.remote.addressHint' => 'например, 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Неверный адрес',
+			'frameInterp.remote.probeFailed' => 'По этому адресу сервис интерполяции не найден',
+			'frameInterp.remote.pairTooMany' => 'Слишком много попыток. Подождите и используйте новый код с компьютера.',
+			'frameInterp.remote.pairUnreachable' => 'Не удаётся подключиться к компьютеру',
+			'frameInterp.remote.pairError' => 'Не удалось выполнить сопряжение',
+			'frameInterp.remote.hostTitle' => 'Сервис интерполяции по локальной сети',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Не удалось запустить сервис: ${error}',
+			'frameInterp.remote.pairingCode' => 'Код сопряжения',
+			'frameInterp.remote.firewallHint' => 'Если телефоны не находят этот компьютер, проверьте, что брандмауэр разрешает это приложение, или введите на телефоне один из адресов выше.',
+			'frameInterp.remote.pairedDevices' => 'Сопряжённые телефоны',
+			'frameInterp.remote.revoke' => 'Отозвать',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '«${name}» не сможет отправлять задачи на этот компьютер, пока не выполнит сопряжение снова.',
+			'frameInterp.remote.thisDevice' => 'Это устройство',
+			'frameInterp.remote.online' => 'В сети',
+			'frameInterp.remote.offline' => 'Недоступен',
+			'frameInterp.remote.troubleshoot' => 'Не находится компьютер?',
+			'frameInterp.remote.checkSameWifi' => 'Телефон и компьютер в одной сети Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'VPN или прокси на телефоне выключены',
+			'frameInterp.remote.checkFirewall' => 'Брандмауэр компьютера разрешает это приложение',
+			'frameInterp.remote.checkRouter' => 'Роутер: без изоляции AP, не гостевая сеть',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Сопряжено ${time}',
+			'frameInterp.remote.copyAddress' => 'Скопировать адрес',
+			'frameInterp.remote.firstUseHostTitle' => 'Разрешить телефонам использовать этот компьютер для интерполяции?',
+			'frameInterp.remote.firstUseHostBody' => 'Со службой «Сервис интерполяции по локальной сети» телефоны в той же сети Wi-Fi смогут передавать интерполяцию этому компьютеру — намного быстрее, чем на телефоне. Выключить можно в любой момент: Настройки › Интерполяция кадров по локальной сети.',
+			'frameInterp.remote.firstUseHostAction' => 'Включить',
+			'frameInterp.remote.firstUseNotNow' => 'Не сейчас',
+			'frameInterp.remote.firstUseClientTitle' => 'Интерполировать на компьютере?',
+			'frameInterp.remote.firstUseClientBody' => 'На телефоне интерполяция идёт медленно, одно видео может занять много времени. Если в той же сети Wi-Fi есть компьютер с этим приложением, он сделает это быстрее.',
+			'frameInterp.remote.firstUseClientLocal' => 'На этом телефоне',
+			'frameInterp.remote.firstUseClientConnect' => 'Подключить компьютер',
+			'frameInterp.remote.checkDesktopService' => 'На компьютере откройте это приложение, перейдите в Настройки › Интерполяция кадров по локальной сети и включите службу «Сервис интерполяции по локальной сети»',
+			'frameInterp.remote.hostHelpTitle' => 'Что это за страница?',
+			'frameInterp.remote.hostHelpWhat' => 'Телефоны в той же сети Wi-Fi могут передавать интерполяцию этому компьютеру. Здесь это намного быстрее, а телефон не греется.',
+			'frameInterp.remote.hostHelpStep1' => 'Включите здесь «Сервис интерполяции по локальной сети»',
+			'frameInterp.remote.hostHelpStep2' => 'На телефоне откройте Настройки › Интерполяция кадров по локальной сети, нажмите на этот компьютер и введите показанный здесь код сопряжения',
+			'frameInterp.remote.hostHelpStep3' => 'После этого интерполяция, запущенная на телефоне, выполняется на этом компьютере, а телефон сам забирает результат',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Не закрывайте приложение во время работы. Телефон и компьютер должны быть в одной сети Wi-Fi.',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'От ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Отправка на компьютер · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'В очереди на компьютере · впереди ${count}',
+			'frameInterp.remote.remotePreparing' => 'Компьютер готовится…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Обработка на компьютере · ${percent}% · ${speed} к/с',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Получение результата · ${percent}%',
+			'tagsPromo.line' => 'Мало тегов? Неудобно управлять тегами? Посоветуйте автору наше веб-расширение',
+			'tagsPromo.title' => 'Ставить теги проще для авторов',
+			'tagsPromo.tagline' => 'Улучшения сайта Iwara для авторов · браузер на компьютере',
+			'tagsPromo.intro' => 'Посоветуйте его автору — подбирать и упорядочивать теги станет намного проще.',
+			'tagsPromo.fTags' => 'Многоязычный выбор тегов',
+			'tagsPromo.fPublish' => 'Пошаговая публикация',
+			'tagsPromo.fDrafts' => 'Черновики и шаблоны',
+			'tagsPromo.fWall' => 'Стена работ',
+			'tagsPromo.open' => 'Открыть расширение',
+			'userRole.user' => 'Пользователь',
+			'userRole.current' => 'Сейчас',
+			'userRole.limitedCan' => 'Может комментировать, писать и отвечать на форуме, загружать работы',
+			'userRole.limitedReview' => 'Всё, что вы публикуете, ждёт проверки модератором: от минут до дней',
+			'userRole.limitedPromote' => 'Повышение зависит от комментариев и ответов на форуме: когда одобрено достаточно, вы автоматически становитесь пользователем. Загрузка видео или изображений к этому не ведёт',
+			'userRole.limitedBanned' => 'Ранее заблокированные аккаунты попадают сюда и не повышаются автоматически',
+			'userRole.restrictedBasic' => 'Только самые базовые функции',
+			'userRole.restrictedNoInteract' => 'Никакого общения с другими пользователями',
+			'userRole.restrictedWho' => 'Для заблокированных аккаунтов или особых случаев',
+			'userRole.admin' => 'Администратор',
+			'userRole.adminDesc' => 'Доступны все функции сайта.',
+			'userRole.officer' => 'Офицер',
+			'userRole.officerDesc' => 'Управляет страницами, правилами и другими функциями администрирования, с самыми сильными правами модерации.',
+			'userRole.moderator' => 'Модератор',
+			'userRole.moderatorDesc' => 'Базовая модерация: блокировка пользователей, правка и удаление их публикаций.',
+			'userRole.janitor' => 'Помощник сообщества',
+			'userRole.janitorDesc' => 'Видит скрытые от других страницы (например, приватные видео и панель администратора) и может выносить предупреждения. Также получает все преимущества Premium.',
+			'userRole.limited' => 'Ограниченный',
+			'userRole.restricted' => 'Урезанный',
+			'donate.button' => 'Донат',
+			'donate.title' => ({required Object name}) => 'Поддержать ${name}',
+			'donate.lead' => 'Донаты на Iwara оплачиваются в Wura — валюте сайта — и отправляются на сайте.',
+			'donate.step1Title' => 'Получите Wura',
+			'donate.step1' => 'Купите ваучер Wura в магазине Iwara. Код придёт на почту.',
+			'donate.step2Title' => 'Активируйте его',
+			'donate.step2' => 'Активируйте код на сайте — баланс появится в кошельке.',
+			'donate.step3Title' => 'Задонатьте в профиле',
+			'donate.step3' => ({required Object name}) => 'Откройте профиль ${name}, нажмите «Пожертвовать» и укажите сумму и сообщение.',
+			'donate.whatIsWura' => 'Что такое Wura?',
+			'donate.loadFailed' => 'Не удалось загрузить описание. Его можно прочитать на сайте.',
+			'donate.openWeb' => 'Задонатить на сайте',
+			'donate.whyOnlySome' => ({required Object program}) => 'Почему эта кнопка есть не у всех авторов? Чаевые могут получать только авторы из ${program} Iwara, поэтому кнопка видна только у их видео, галерей и профилей.',
+			'donate.programName' => 'программы для авторов',
+			'tagPicker.title' => 'Теги',
+			'tagPicker.searchHint' => 'Поиск тегов',
+			'tagPicker.clearSearch' => 'Очистить поиск',
+			'tagPicker.translatedShort' => 'Пер',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Показывать переводы',
+			'tagPicker.showOriginal' => 'Показывать оригинальные имена',
+			'tagPicker.browseAll' => 'Все теги',
+			'tagPicker.browseByGroup' => 'По группам',
+			'tagPicker.back' => 'Назад',
+			'tagPicker.close' => 'Закрыть',
+			'tagPicker.recommended' => 'Рекомендуемые',
+			'tagPicker.allGroups' => 'Все группы',
+			'tagPicker.searchTitle' => 'Поиск',
+			'tagPicker.noMatch' => 'Подходящих тегов нет',
+			'tagPicker.unknownTag' => 'Нет в словаре',
+			'tagPicker.exclude' => 'Исключить',
+			'tagPicker.toInclude' => 'Сделать включающим',
+			'tagPicker.toExclude' => 'Сделать исключающим',
+			'tagPicker.select' => 'Выбрать',
+			'tagPicker.deselect' => 'Снять выбор',
+			'tagPicker.removeTag' => ({required Object name}) => 'Убрать ${name}',
+			'tagPicker.modeAll' => 'Все',
+			'tagPicker.modeAny' => 'Любой',
+			'tagPicker.modeLabel' => 'Как совпадают несколько тегов',
+			'tagPicker.clear' => 'Очистить',
+			'tagPicker.cancel' => 'Отмена',
+			'tagPicker.apply' => 'Применить',
+			'tagPicker.done' => 'Готово',
+			'tagPicker.selectedCount' => ({required Object n}) => 'Выбрано: ${n}',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => 'Занято ${used} из ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Не больше ${limit}',
+			'tagPicker.alreadyListed' => 'Уже в списке',
+			'tagPicker.sameAs' => ({required Object name}) => 'то же, что ${name}',
+			'tagPicker.otherBlock' => 'Прочее',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => 'Теги в «${name}»: ${n}',
+			'tagPicker.toc' => 'На этой странице',
+			'tagPicker.needCategory' => 'Выберите категорию',
+			'tagPicker.home.pool' => 'Избранные',
+			'tagPicker.home.recent' => 'Недавние',
+			'tagPicker.home.used' => 'Уже использованные',
+			'tagPicker.home.sens' => 'Чувствительные',
+			'tagPicker.home.folderTop' => 'Теги в этой папке',
+			'tagPicker.home.hot' => 'Популярные',
+			'tagPicker.home.mine' => 'Мои избранные',
+			'tagPicker.work.characters' => 'Персонажи',
+			'tagPicker.work.sequels' => 'Части · Продолжения',
+			'tagPicker.work.others' => 'Прочее',
+			'tagPicker.display.actions' => 'Действия с тегами',
+			'tagPicker.display.watch' => 'Смотреть',
+			'tagPicker.display.favorite' => 'Избранное',
+			'tagPicker.display.block' => 'Блок',
+			'tagPicker.display.copy' => 'Копия',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Смотреть видео с тегом ${name}',
+			'tagPicker.display.addFavorite' => 'Добавить в избранные',
+			'tagPicker.display.removeFavorite' => 'Убрать из избранных',
+			'tagPicker.display.blockTag' => 'Заблокировать этот тег',
+			'tagPicker.display.copyId' => 'Скопировать оригинальное имя',
+			'tagPicker.display.copied' => ({required Object id}) => 'Скопировано: ${id}',
+			'tagPicker.manage.blockTitle' => 'Блокировать теги',
+			'tagPicker.manage.add' => 'Добавить',
+			'tagPicker.manage.replaceTitle' => 'Заменить тег',
+			'tagPicker.manage.replace' => 'Заменить',
+			'tagPicker.manage.details' => 'Подробнее',
+			'tagPicker.manage.unblockTag' => 'Разблокировать этот тег',
+			'tagPicker.groups.work' => 'Произведения',
+			'tagPicker.groups.character' => 'Персонажи',
+			'tagPicker.groups.music' => 'Музыка',
+			'tagPicker.groups.genre' => 'Жанры',
+			'tagPicker.groups.appearance' => 'Внешность',
+			'tagPicker.groups.outfit' => 'Одежда',
+			'tagPicker.groups.adult' => 'Для взрослых',
+			'tagPicker.groups.creator' => 'Авторы',
+			'tagPicker.groups.format' => 'Формат',
+			'tagPicker.groups.category' => 'Категории',
+			'tagPicker.groups.other' => 'Прочее',
+			'tagPicker.subs.work_game' => 'Игры',
+			'tagPicker.subs.work_anime_manga' => 'Аниме · Манга',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Виртуальные певцы',
+			'tagPicker.subs.work_film_tv' => 'Кино · ТВ',
+			'tagPicker.subs.work_other' => 'Прочее',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Игры',
+			'tagPicker.subs.character_anime_manga' => 'Аниме · Манга',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Виртуальные певцы',
+			'tagPicker.subs.character_film_tv' => 'Кино · ТВ',
+			'tagPicker.subs.character_original' => 'Оригинальные',
+			'tagPicker.subs.character_other' => 'Прочее',
+			'tagPicker.subs.music_song' => 'Песни',
+			'tagPicker.subs.music_artist' => 'Исполнители · Группы',
+			'tagPicker.subs.appearance_hair_eyes' => 'Волосы · Глаза',
+			'tagPicker.subs.appearance_body' => 'Телосложение',
+			'tagPicker.subs.appearance_species' => 'Расы · Звериные уши',
+			'tagPicker.subs.appearance_other' => 'Прочее',
+			'tagPicker.subs.outfit_swimwear' => 'Купальники',
+			'tagPicker.subs.outfit_underwear' => 'Бельё',
+			'tagPicker.subs.outfit_uniform' => 'Униформа',
+			'tagPicker.subs.outfit_traditional' => 'Традиционная одежда',
+			'tagPicker.subs.outfit_costume' => 'Костюмы',
+			'tagPicker.subs.outfit_accessory' => 'Аксессуары',
+			'tagPicker.subs.outfit_exposure' => 'Степень одетости',
+			'tagPicker.subs.outfit_other' => 'Прочее',
+			'tagPicker.subs.act_sex' => 'Секс',
+			'tagPicker.subs.act_oral' => 'Орал',
+			'tagPicker.subs.act_anal' => 'Анал',
+			'tagPicker.subs.act_masturbation' => 'Мастурбация',
+			'tagPicker.subs.act_toy' => 'Игрушки',
+			'tagPicker.subs.act_group' => 'Группой',
+			'tagPicker.subs.act_position' => 'Позы',
+			'tagPicker.subs.act_other' => 'Прочие действия',
+			'tagPicker.subs.fetish_relationship' => 'Отношения',
+			'tagPicker.subs.fetish_domination' => 'Доминирование',
+			'tagPicker.subs.fetish_body' => 'Тело',
+			'tagPicker.subs.fetish_fluid' => 'Жидкости',
+			'tagPicker.subs.fetish_monster' => 'Монстры',
+			'tagPicker.subs.fetish_other' => 'Прочие фетиши',
+			'tagPicker.subs.genre_dance' => 'Танцы',
+			'tagPicker.subs.genre_story' => 'Сюжет',
+			'tagPicker.subs.genre_music_video' => 'Клипы · Каверы',
+			'tagPicker.subs.genre_animation' => 'Стиль · Анимация',
+			'tagPicker.subs.genre_parody' => 'Пародия',
+			'tagPicker.subs.genre_setting' => 'Место действия · Праздники',
+			'tagPicker.subs.genre_other' => 'Прочее',
+			'tagPicker.subs.format_quality' => 'Качество',
+			'tagPicker.subs.format_orientation' => 'Соотношение сторон',
+			'tagPicker.subs.format_camera' => 'Камера · Ракурс',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Инструменты',
+			'tagPicker.subs.format_other' => 'Прочее',
 			_ => null,
 		};
 	}

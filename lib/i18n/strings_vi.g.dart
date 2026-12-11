@@ -103,6 +103,10 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchVi pagedSearch = _TranslationsPagedSearchVi._(_root);
 	@override late final _TranslationsPollVi poll = _TranslationsPollVi._(_root);
 	@override late final _TranslationsFrameInterpVi frameInterp = _TranslationsFrameInterpVi._(_root);
+	@override late final _TranslationsTagsPromoVi tagsPromo = _TranslationsTagsPromoVi._(_root);
+	@override late final _TranslationsUserRoleVi userRole = _TranslationsUserRoleVi._(_root);
+	@override late final _TranslationsDonateVi donate = _TranslationsDonateVi._(_root);
+	@override late final _TranslationsTagPickerVi tagPicker = _TranslationsTagPickerVi._(_root);
 }
 
 // Path: personalProfile
@@ -348,6 +352,10 @@ class _TranslationsCommonVi extends TranslationsCommonEn {
 	@override String get publishedAt => 'Đăng lúc';
 	@override String get externalVideo => 'Video ngoài';
 	@override String get originalText => 'Văn bản gốc';
+	@override String get translatedTag => 'Đã dịch';
+	@override String get translationText => 'Bản dịch';
+	@override String get alreadyInTargetLanguage => 'Đã ở ngôn ngữ đích';
+	@override String get translatingShort => 'Đang dịch';
 	@override String get showOriginalText => 'Hiện văn bản gốc';
 	@override String get showProcessedText => 'Hiện văn bản đã xử lý';
 	@override String get preview => 'Xem trước';
@@ -856,7 +864,7 @@ class _TranslationsSettingsVi extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Tắt trích dẫn trả lời diễn đàn';
 	@override String get disableForumReplyQuoteDesc => 'Tắt việc mang theo thông tin tầng đã trả lời khi trả lời trên diễn đàn';
 	@override String get theaterMode => 'Chế độ rạp hát';
-	@override String get theaterModeDesc => 'Sau khi bật, nền trình phát sẽ được đặt thành phiên bản làm mờ của ảnh bìa video';
+	@override String get theaterModeDesc => 'Các viền đen quanh video phát ánh sáng dịu từ khung hình hiện tại và thay đổi theo video';
 	@override String get appLinks => 'Liên kết ứng dụng';
 	@override String get defaultBrowser => 'Trình duyệt mặc định';
 	@override String get defaultBrowserDesc => 'Vui lòng mở mục cấu hình liên kết mặc định trong cài đặt hệ thống và thêm liên kết trang web iwara.tv';
@@ -866,18 +874,12 @@ class _TranslationsSettingsVi extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownVi extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Cú pháp Markdown đặc biệt của Iwara';
 	@override String get internalLink => 'Liên kết nội bộ';
 	@override String get supportAutoConvertLinkBelow => 'Hỗ trợ tự động chuyển đổi liên kết dưới đây:';
-	@override String get convertLinkExample => '🎬 Liên kết video\n🖼️ Liên kết ảnh\n👤 Liên kết người dùng\n📌 Liên kết diễn đàn\n🎵 Liên kết danh sách phát\n💬 Liên kết chủ đề';
 	@override String get mentionUser => 'Nhắc tên người dùng';
 	@override String get mentionUserDescription => 'Nhập @ theo sau là tên người dùng, sẽ tự động chuyển thành liên kết người dùng';
 	@override String get markdownBasicSyntax => 'Cú pháp Markdown cơ bản';
@@ -2036,8 +2037,7 @@ class _TranslationsDisplaySettingsVi extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên';
 	@override String get mediaCardSettings => 'Thẻ nội dung';
 	@override String get followingMarkTitle => 'Đánh dấu tác giả đang theo dõi';
-	@override String get followingMarkDesc => 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)';
-	@override String get followingMarkTag => 'Đang theo dõi';
+	@override String get followingMarkDesc => 'Người bạn theo dõi có dấu tích trên ảnh đại diện, theo dõi đặc biệt là ngôi sao. Trang đăng ký chỉ hiện ngôi sao, trang tác giả không đánh dấu chính tác giả';
 }
 
 // Path: layoutSettings
@@ -3167,6 +3167,8 @@ class _TranslationsAiVi extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Độ dài ngữ cảnh';
+	@override String get contextWindowUnknown => 'Không có trong danh mục; xem tài liệu của mô hình';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpVi extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorVi error = _TranslationsFrameInterpErrorVi._(_root);
 	@override late final _TranslationsFrameInterpNotificationVi notification = _TranslationsFrameInterpNotificationVi._(_root);
 	@override late final _TranslationsFrameInterpComponentVi component = _TranslationsFrameInterpComponentVi._(_root);
+	@override late final _TranslationsFrameInterpRemoteVi remote = _TranslationsFrameInterpRemoteVi._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoVi extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Ít thẻ quá? Quản lý thẻ phiền phức? Giới thiệu tiện ích web của chúng tôi cho tác giả';
+	@override String get title => 'Gắn thẻ dễ hơn cho tác giả';
+	@override String get tagline => 'Tiện ích web Iwara cho nhà sáng tạo · dùng trên trình duyệt máy tính';
+	@override String get intro => 'Giới thiệu cho tác giả — chọn và sắp xếp thẻ sẽ dễ hơn nhiều.';
+	@override String get fTags => 'Chọn thẻ đa ngôn ngữ';
+	@override String get fPublish => 'Đăng theo từng bước';
+	@override String get fDrafts => 'Bản nháp & mẫu';
+	@override String get fWall => 'Tường quản lý tác phẩm';
+	@override String get open => 'Xem tiện ích';
+}
+
+// Path: userRole
+class _TranslationsUserRoleVi extends TranslationsUserRoleEn {
+	_TranslationsUserRoleVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Người dùng';
+	@override String get current => 'Hiện tại';
+	@override String get limitedCan => 'Có thể bình luận, đăng bài và trả lời trên diễn đàn, tải tác phẩm lên';
+	@override String get limitedReview => 'Nội dung bạn đăng chờ kiểm duyệt: từ vài phút đến vài ngày';
+	@override String get limitedPromote => 'Việc lên cấp dựa vào bình luận và trả lời trên diễn đàn: được duyệt đủ nhiều thì tự động thành người dùng. Không phải nhờ tải video hay ảnh lên';
+	@override String get limitedBanned => 'Tài khoản từng bị cấm sẽ về đây và không tự động lên';
+	@override String get restrictedBasic => 'Chỉ các chức năng cơ bản nhất';
+	@override String get restrictedNoInteract => 'Không thể tương tác với người dùng khác';
+	@override String get restrictedWho => 'Dành cho tài khoản bị cấm hoặc trường hợp đặc biệt';
+	@override String get admin => 'Quản trị viên';
+	@override String get adminDesc => 'Dùng được mọi tính năng của trang.';
+	@override String get officer => 'Sĩ quan';
+	@override String get officerDesc => 'Quản lý trang, quy định và các chức năng quản trị khác, với quyền kiểm duyệt cao nhất.';
+	@override String get moderator => 'Kiểm duyệt viên';
+	@override String get moderatorDesc => 'Kiểm duyệt cơ bản: cấm người dùng, sửa hoặc xoá nội dung họ đăng.';
+	@override String get janitor => 'Trợ lý cộng đồng';
+	@override String get janitorDesc => 'Xem được các trang người khác không thấy (như video riêng tư và bảng quản trị) và có thể cảnh cáo. Cũng có mọi quyền lợi Premium.';
+	@override String get limited => 'Bị giới hạn';
+	@override String get restricted => 'Bị hạn chế';
+}
+
+// Path: donate
+class _TranslationsDonateVi extends TranslationsDonateEn {
+	_TranslationsDonateVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Tặng quà';
+	@override String title({required Object name}) => 'Ủng hộ ${name}';
+	@override String get lead => 'Tặng quà trên Iwara dùng Wura, tiền tệ riêng của trang, và thực hiện trên trang web.';
+	@override String get step1Title => 'Chuẩn bị Wura';
+	@override String get step1 => 'Mua phiếu Wura trong cửa hàng Iwara. Mã sẽ được gửi qua email.';
+	@override String get step2Title => 'Đổi vào ví';
+	@override String get step2 => 'Đổi mã trên trang web, số dư sẽ hiện trong ví của bạn.';
+	@override String get step3Title => 'Tặng trên trang cá nhân';
+	@override String step3({required Object name}) => 'Mở trang cá nhân của ${name}, nhấn «Quyên góp», nhập số lượng và lời nhắn.';
+	@override String get whatIsWura => 'Wura là gì?';
+	@override String get loadFailed => 'Không tải được phần giải thích. Bạn có thể xem trên trang web.';
+	@override String get openWeb => 'Tặng quà trên trang web';
+	@override String whyOnlySome({required Object program}) => 'Vì sao chỉ một số tác giả có nút này? Chỉ tác giả tham gia ${program} của Iwara mới nhận được tiền tip, nên nút chỉ hiện ở video, thư viện ảnh và trang hồ sơ của họ.';
+	@override String get programName => 'Chương trình Nhà sáng tạo';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerVi extends TranslationsTagPickerEn {
+	_TranslationsTagPickerVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Thẻ';
+	@override String get searchHint => 'Tìm thẻ';
+	@override String get clearSearch => 'Xóa tìm kiếm';
+	@override String get translatedShort => 'Dịch';
+	@override String get originalShort => 'Gốc';
+	@override String get showTranslated => 'Hiện tên đã dịch';
+	@override String get showOriginal => 'Hiện tên gốc';
+	@override String get browseAll => 'Xem tất cả thẻ';
+	@override String get browseByGroup => 'Xem theo nhóm';
+	@override String get back => 'Quay lại';
+	@override String get close => 'Đóng';
+	@override String get recommended => 'Gợi ý';
+	@override String get allGroups => 'Tất cả nhóm';
+	@override String get searchTitle => 'Tìm kiếm';
+	@override String get noMatch => 'Không có thẻ phù hợp';
+	@override String get unknownTag => 'Không có trong từ điển';
+	@override String get exclude => 'Loại trừ';
+	@override String get toInclude => 'Đổi thành bao gồm';
+	@override String get toExclude => 'Đổi thành loại trừ';
+	@override String get select => 'Chọn';
+	@override String get deselect => 'Bỏ chọn';
+	@override String removeTag({required Object name}) => 'Bỏ ${name}';
+	@override String get modeAll => 'Tất cả';
+	@override String get modeAny => 'Bất kỳ';
+	@override String get modeLabel => 'Cách khớp nhiều thẻ';
+	@override String get clear => 'Xóa hết';
+	@override String get cancel => 'Hủy';
+	@override String get apply => 'Áp dụng';
+	@override String get done => 'Xong';
+	@override String selectedCount({required Object n}) => 'Đã chọn ${n}';
+	@override String limitUsed({required Object used, required Object limit}) => 'Đã dùng ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => 'Tối đa ${limit}';
+	@override String get alreadyListed => 'Đã có trong danh sách';
+	@override String sameAs({required Object name}) => 'giống ${name}';
+	@override String get otherBlock => 'Khác';
+	@override String drillInto({required Object n, required Object name}) => '${n} thẻ thuộc ${name}';
+	@override String get toc => 'Mục lục trang này';
+	@override String get needCategory => 'Chọn một danh mục';
+	@override late final _TranslationsTagPickerHomeVi home = _TranslationsTagPickerHomeVi._(_root);
+	@override late final _TranslationsTagPickerWorkVi work = _TranslationsTagPickerWorkVi._(_root);
+	@override late final _TranslationsTagPickerDisplayVi display = _TranslationsTagPickerDisplayVi._(_root);
+	@override late final _TranslationsTagPickerManageVi manage = _TranslationsTagPickerManageVi._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Tác phẩm',
+		'character': 'Nhân vật',
+		'music': 'Âm nhạc',
+		'genre': 'Thể loại',
+		'appearance': 'Ngoại hình',
+		'outfit': 'Trang phục',
+		'adult': 'Người lớn',
+		'creator': 'Tác giả',
+		'format': 'Định dạng',
+		'category': 'Danh mục',
+		'other': 'Khác',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Trò chơi',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Ca sĩ ảo',
+		'work_film_tv': 'Phim · TV',
+		'work_other': 'Khác',
+		'character_game': 'Trò chơi',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Ca sĩ ảo',
+		'character_film_tv': 'Phim · TV',
+		'character_original': 'Nguyên tác',
+		'character_other': 'Khác',
+		'music_song': 'Bài hát',
+		'music_artist': 'Ca sĩ · Nhóm nhạc',
+		'appearance_hair_eyes': 'Màu tóc · Màu mắt',
+		'appearance_body': 'Vóc dáng',
+		'appearance_species': 'Chủng tộc · Tai thú',
+		'appearance_other': 'Khác',
+		'outfit_swimwear': 'Đồ bơi',
+		'outfit_underwear': 'Đồ lót',
+		'outfit_uniform': 'Đồng phục',
+		'outfit_traditional': 'Trang phục truyền thống',
+		'outfit_costume': 'Trang phục hóa trang',
+		'outfit_accessory': 'Phụ kiện',
+		'outfit_exposure': 'Mức độ ăn mặc',
+		'outfit_other': 'Khác',
+		'act_sex': 'Quan hệ',
+		'act_oral': 'Bằng miệng',
+		'act_anal': 'Hậu môn',
+		'act_masturbation': 'Thủ dâm',
+		'act_toy': 'Đồ chơi',
+		'act_group': 'Nhiều người',
+		'act_position': 'Tư thế',
+		'act_other': 'Hành vi khác',
+		'fetish_relationship': 'Quan hệ',
+		'fetish_domination': 'Thống trị',
+		'fetish_body': 'Cơ thể',
+		'fetish_fluid': 'Dịch thể',
+		'fetish_monster': 'Quái vật',
+		'fetish_other': 'Sở thích khác',
+		'genre_dance': 'Nhảy',
+		'genre_story': 'Cốt truyện',
+		'genre_music_video': 'MV · Cover',
+		'genre_animation': 'Nét vẽ · Hoạt hình',
+		'genre_parody': 'Nhại',
+		'genre_setting': 'Bối cảnh · Lễ hội',
+		'genre_other': 'Khác',
+		'format_quality': 'Chất lượng',
+		'format_orientation': 'Tỷ lệ khung hình',
+		'format_camera': 'Máy quay · Góc nhìn',
+		'format_vr': 'VR',
+		'format_tool': 'Công cụ',
+		'format_other': 'Khác',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorVi extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Không lưu được tệp thành phẩm';
 	@override String get sourceMissing => 'Tệp video không còn tồn tại';
 	@override String get backgrounded => 'Bị dừng vì ứng dụng chuyển sang nền; sẽ chạy lại khi bạn quay lại';
+	@override String get remoteUnreachable => 'Không kết nối được máy tính đang nội suy';
+	@override String get remoteUnauthorized => 'Máy tính đã thu hồi ghép đôi. Hãy ghép đôi lại.';
+	@override String get remoteRejected => 'Máy tính không xử lý được video này';
+	@override String get remoteCancelled => 'Đã bị hủy trên máy tính';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentVi extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'Thiết bị này không hỗ trợ nội suy khung hình';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteVi extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Nội suy khung hình trên máy tính';
+	@override String get title => 'Nội suy khung hình qua LAN';
+	@override String get preferRemote => 'Dùng máy tính';
+	@override String get unpair => 'Hủy ghép đôi';
+	@override String unpairConfirm({required Object name}) => 'Hủy ghép đôi với "${name}"? Nội suy sẽ chạy trên thiết bị này.';
+	@override String get myComputer => 'Máy tính của tôi';
+	@override String get address => 'Địa chỉ';
+	@override String get nearby => 'Máy tính lân cận';
+	@override String get manualAdd => 'Nhập địa chỉ';
+	@override String get addressHint => 'vd. 192.168.1.5:47821';
+	@override String get addressInvalid => 'Địa chỉ không hợp lệ';
+	@override String get probeFailed => 'Không tìm thấy dịch vụ nội suy ở địa chỉ này';
+	@override String get pairTooMany => 'Thử quá nhiều lần. Đợi một lát rồi dùng mã mới trên máy tính.';
+	@override String get pairUnreachable => 'Không kết nối được máy tính này';
+	@override String get pairError => 'Ghép đôi thất bại';
+	@override String get hostTitle => 'Dịch vụ nội suy qua LAN';
+	@override String hostStartFailed({required Object error}) => 'Không khởi động được dịch vụ: ${error}';
+	@override String get pairingCode => 'Mã ghép đôi';
+	@override String get firewallHint => 'Nếu điện thoại không tìm thấy máy tính này, hãy kiểm tra tường lửa có cho phép ứng dụng không, hoặc nhập một địa chỉ ở trên vào điện thoại.';
+	@override String get pairedDevices => 'Điện thoại đã ghép đôi';
+	@override String get revoke => 'Thu hồi';
+	@override String revokeConfirm({required Object name}) => '"${name}" sẽ không gửi tác vụ tới máy tính này được nữa cho tới khi ghép đôi lại.';
+	@override String get thisDevice => 'Thiết bị này';
+	@override String get online => 'Trực tuyến';
+	@override String get offline => 'Không kết nối được';
+	@override String get troubleshoot => 'Không tìm thấy máy tính?';
+	@override String get checkSameWifi => 'Điện thoại và máy tính cùng một Wi-Fi';
+	@override String get checkVpn => 'Tắt VPN hoặc proxy trên điện thoại';
+	@override String get checkFirewall => 'Tường lửa máy tính cho phép ứng dụng này';
+	@override String get checkRouter => 'Router: không bật cách ly AP, không phải mạng khách';
+	@override String pairedAt({required Object time}) => 'Đã ghép nối ${time}';
+	@override String get copyAddress => 'Sao chép địa chỉ';
+	@override String get firstUseHostTitle => 'Cho điện thoại dùng máy tính này để nội suy?';
+	@override String get firstUseHostBody => 'Khi bật Dịch vụ nội suy qua LAN, điện thoại cùng Wi-Fi có thể giao việc nội suy cho máy tính này, nhanh hơn nhiều so với làm trên điện thoại. Có thể tắt bất cứ lúc nào trong Cài đặt › Nội suy khung hình qua LAN.';
+	@override String get firstUseHostAction => 'Bật';
+	@override String get firstUseNotNow => 'Để sau';
+	@override String get firstUseClientTitle => 'Dùng máy tính để nội suy?';
+	@override String get firstUseClientBody => 'Nội suy trên điện thoại rất chậm, một video có thể mất nhiều thời gian. Nếu có máy tính cùng Wi-Fi cài ứng dụng này, máy tính có thể làm thay.';
+	@override String get firstUseClientLocal => 'Dùng điện thoại này';
+	@override String get firstUseClientConnect => 'Kết nối máy tính';
+	@override String get checkDesktopService => 'Trên máy tính, mở ứng dụng này, vào Cài đặt › Nội suy khung hình qua LAN và bật Dịch vụ nội suy qua LAN';
+	@override String get hostHelpTitle => 'Trang này dùng để làm gì?';
+	@override String get hostHelpWhat => 'Cho phép điện thoại cùng Wi-Fi gửi việc nội suy khung hình sang máy tính này. Ở đây chạy nhanh hơn nhiều và điện thoại không bị nóng.';
+	@override String get hostHelpStep1 => 'Bật «Dịch vụ nội suy qua LAN» tại đây';
+	@override String get hostHelpStep2 => 'Trên điện thoại, vào Cài đặt › Nội suy khung hình qua LAN, chạm vào máy tính này và nhập mã ghép đôi hiển thị ở đây';
+	@override String get hostHelpStep3 => 'Từ đó, nội suy bắt đầu trên điện thoại sẽ chạy trên máy tính này và điện thoại tự lấy kết quả khi xong';
+	@override String get hostHelpKeepOpen => 'Giữ ứng dụng này chạy trong lúc xử lý. Điện thoại và máy tính phải cùng một Wi-Fi.';
+	@override String fromDevice({required Object name}) => 'Từ ${name}';
+	@override String uploading({required Object percent}) => 'Đang gửi sang máy tính · ${percent}%';
+	@override String queued({required Object count}) => 'Đang chờ trên máy tính · còn ${count} phía trước';
+	@override String get remotePreparing => 'Máy tính đang chuẩn bị…';
+	@override String processing({required Object percent, required Object speed}) => 'Đang xử lý trên máy tính · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'Đang nhận kết quả · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeVi extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Hay dùng';
+	@override String get recent => 'Gần đây';
+	@override String get used => 'Đã dùng';
+	@override String get sens => 'Nhạy cảm';
+	@override String get folderTop => 'Thẻ trong thư mục';
+	@override String get hot => 'Phổ biến';
+	@override String get mine => 'Thẻ hay dùng của tôi';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkVi extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Nhân vật';
+	@override String get sequels => 'Phần · Phần tiếp theo';
+	@override String get others => 'Khác';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayVi extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Thao tác với thẻ';
+	@override String get watch => 'Xem video';
+	@override String get favorite => 'Hay dùng';
+	@override String get block => 'Chặn';
+	@override String get copy => 'Sao chép';
+	@override String watchTag({required Object name}) => 'Xem video có thẻ ${name}';
+	@override String get addFavorite => 'Thêm vào hay dùng';
+	@override String get removeFavorite => 'Bỏ khỏi hay dùng';
+	@override String get blockTag => 'Chặn thẻ này';
+	@override String get copyId => 'Sao chép tên gốc';
+	@override String copied({required Object id}) => 'Đã sao chép ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageVi extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Chặn thẻ';
+	@override String get add => 'Thêm';
+	@override String get replaceTitle => 'Đổi thẻ';
+	@override String get replace => 'Thay thế';
+	@override String get details => 'Chi tiết';
+	@override String get unblockTag => 'Bỏ chặn thẻ này';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5547,6 +5868,10 @@ extension on TranslationsVi {
 			'common.publishedAt' => 'Đăng lúc',
 			'common.externalVideo' => 'Video ngoài',
 			'common.originalText' => 'Văn bản gốc',
+			'common.translatedTag' => 'Đã dịch',
+			'common.translationText' => 'Bản dịch',
+			'common.alreadyInTargetLanguage' => 'Đã ở ngôn ngữ đích',
+			'common.translatingShort' => 'Đang dịch',
 			'common.showOriginalText' => 'Hiện văn bản gốc',
 			'common.showProcessedText' => 'Hiện văn bản đã xử lý',
 			'common.preview' => 'Xem trước',
@@ -5852,12 +6177,12 @@ extension on TranslationsVi {
 			'settings.basicSettings' => 'Cài đặt cơ bản',
 			'settings.personalizedSettings' => 'Cài đặt cá nhân hóa',
 			'settings.otherSettings' => 'Cài đặt khác',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Cấu hình tìm kiếm',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Cấu hình này quyết định cấu hình trước đó có được dùng lại khi phát video lần nữa hay không.',
 			'settings.playControl' => 'Điều khiển phát',
 			'settings.playbackSpeedSettings' => 'Phát và tốc độ',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Hành vi phát',
 			'settings.enhancementSettings' => 'Rạp hát và nâng cao',
 			'settings.fastForwardTime' => 'Thời gian tua tới',
@@ -6010,7 +6335,7 @@ extension on TranslationsVi {
 			'settings.disableForumReplyQuote' => 'Tắt trích dẫn trả lời diễn đàn',
 			'settings.disableForumReplyQuoteDesc' => 'Tắt việc mang theo thông tin tầng đã trả lời khi trả lời trên diễn đàn',
 			'settings.theaterMode' => 'Chế độ rạp hát',
-			'settings.theaterModeDesc' => 'Sau khi bật, nền trình phát sẽ được đặt thành phiên bản làm mờ của ảnh bìa video',
+			'settings.theaterModeDesc' => 'Các viền đen quanh video phát ánh sáng dịu từ khung hình hiện tại và thay đổi theo video',
 			'settings.appLinks' => 'Liên kết ứng dụng',
 			'settings.defaultBrowser' => 'Trình duyệt mặc định',
 			'settings.defaultBrowserDesc' => 'Vui lòng mở mục cấu hình liên kết mặc định trong cài đặt hệ thống và thêm liên kết trang web iwara.tv',
@@ -6020,18 +6345,12 @@ extension on TranslationsVi {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6370,10 +6689,10 @@ extension on TranslationsVi {
 			'settings.keybinding.actionGalleryPlayPause' => 'Phát / Tạm dừng',
 			'settings.keybinding.actionGallerySeekBackward' => 'Tua lại',
 			'settings.keybinding.actionGallerySeekForward' => 'Tua tới',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Bật/tắt tiếng',
 			'settings.keybinding.actionPlayPause' => 'Phát / Tạm dừng',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Tăng tốc độ',
 			'settings.keybinding.actionSpeedDown' => 'Giảm tốc độ',
 			'settings.keybinding.actionSeekForward' => 'Tua tới',
@@ -6884,10 +7203,10 @@ extension on TranslationsVi {
 			'videoDetail.gestureGuide.quest.still' => 'Ảnh minh họa tĩnh',
 			'videoDetail.gestureGuide.quest.done' => 'Đã hiểu, tiếp tục',
 			'videoDetail.gestureGuide.quest.leftController' => 'Tay trái',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Tay phải',
 			'videoDetail.gestureGuide.quest.trigger' => 'Cò ngón trỏ',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'Nút cầm',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'Cả hai nút cầm',
 			'videoDetail.gestureGuide.quest.stick' => 'Cần điều khiển',
@@ -7071,7 +7390,6 @@ extension on TranslationsVi {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Cú pháp Markdown đặc biệt của Iwara',
 			'markdown.internalLink' => 'Liên kết nội bộ',
 			'markdown.supportAutoConvertLinkBelow' => 'Hỗ trợ tự động chuyển đổi liên kết dưới đây:',
-			'markdown.convertLinkExample' => '🎬 Liên kết video\n🖼️ Liên kết ảnh\n👤 Liên kết người dùng\n📌 Liên kết diễn đàn\n🎵 Liên kết danh sách phát\n💬 Liên kết chủ đề',
 			'markdown.mentionUser' => 'Nhắc tên người dùng',
 			'markdown.mentionUserDescription' => 'Nhập @ theo sau là tên người dùng, sẽ tự động chuyển thành liên kết người dùng',
 			'markdown.markdownBasicSyntax' => 'Cú pháp Markdown cơ bản',
@@ -7398,11 +7716,11 @@ extension on TranslationsVi {
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -7912,11 +8230,11 @@ extension on TranslationsVi {
 			'translation.fallbackTranslationFailed' => 'Dịch dự phòng thông thường cũng thất bại',
 			'translation.translationSettings' => 'Cài đặt dịch',
 			'translation.enableGoogleTranslation' => 'Bật dịch Google',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Đang suy nghĩ...',
 			'translation.thoughtProcess' => 'Quá trình suy nghĩ',
 			'translation.modelCompatibility' => 'Tương thích mô hình',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => 'Điều chỉnh tham số yêu cầu cho các mô hình hiện đại như mô hình suy luận (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Mô hình suy luận',
 			'translation.reasoningModelDescription' => 'Cho o1/o3, DeepSeek-R1, QwQ, v.v. Gộp câu lệnh vào tin nhắn người dùng, bỏ temperature và dùng max_completion_tokens',
@@ -7996,8 +8314,7 @@ extension on TranslationsVi {
 			'displaySettings.customNavigationOrderDesc' => 'Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên',
 			'displaySettings.mediaCardSettings' => 'Thẻ nội dung',
 			'displaySettings.followingMarkTitle' => 'Đánh dấu tác giả đang theo dõi',
-			'displaySettings.followingMarkDesc' => 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)',
-			'displaySettings.followingMarkTag' => 'Đang theo dõi',
+			'displaySettings.followingMarkDesc' => 'Người bạn theo dõi có dấu tích trên ảnh đại diện, theo dõi đặc biệt là ngôi sao. Trang đăng ký chỉ hiện ngôi sao, trang tác giả không đánh dấu chính tác giả',
 			'layoutSettings.title' => 'Cài đặt bố cục',
 			'layoutSettings.descriptionTitle' => 'Mô tả cấu hình bố cục',
 			'layoutSettings.descriptionContent' => 'Cấu hình tại đây quyết định số cột hiển thị trong trang danh sách video và thư viện. Có thể chọn chế độ tự động để hệ thống tự điều chỉnh theo chiều rộng màn hình, hoặc chọn chế độ thủ công để cố định số cột.',
@@ -8426,12 +8743,12 @@ extension on TranslationsVi {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Không đồng ý thì không thể dùng ứng dụng',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Các cài đặt này có thể thay đổi bất cứ lúc nào trong Cài đặt',
 			'firstTimeSetup.common.previousStep' => 'Bước trước',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Bước tiếp theo',
 			'firstTimeSetup.common.finishSetup' => 'Hoàn tất thiết lập',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Vui lòng đồng ý với thỏa thuận người dùng và quy tắc cộng đồng trước',
 			'proxyHelper.systemProxyDetected' => 'Đã phát hiện proxy hệ thống',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'Đã sao chép',
 			'proxyHelper.copy' => 'Sao chép',
 			'tagSelector.selectTags' => 'Chọn thẻ',
@@ -8940,12 +9257,12 @@ extension on TranslationsVi {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9123,6 +9440,8 @@ extension on TranslationsVi {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Độ dài ngữ cảnh',
+			'ai.contextWindowUnknown' => 'Không có trong danh mục; xem tài liệu của mô hình',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9271,10 +9590,241 @@ extension on TranslationsVi {
 			'frameInterp.error.finalizeFailed' => 'Không lưu được tệp thành phẩm',
 			'frameInterp.error.sourceMissing' => 'Tệp video không còn tồn tại',
 			'frameInterp.error.backgrounded' => 'Bị dừng vì ứng dụng chuyển sang nền; sẽ chạy lại khi bạn quay lại',
+			'frameInterp.error.remoteUnreachable' => 'Không kết nối được máy tính đang nội suy',
+			'frameInterp.error.remoteUnauthorized' => 'Máy tính đã thu hồi ghép đôi. Hãy ghép đôi lại.',
+			'frameInterp.error.remoteRejected' => 'Máy tính không xử lý được video này',
+			'frameInterp.error.remoteCancelled' => 'Đã bị hủy trên máy tính',
 			'frameInterp.notification.title' => 'Đang nội suy khung hình',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Đang nội suy khung hình · ${count} đang chờ',
 			'frameInterp.notification.waiting' => 'Đang chờ bắt đầu',
 			'frameInterp.component.unsupported' => 'Thiết bị này không hỗ trợ nội suy khung hình',
+			'frameInterp.remote.entry' => 'Nội suy khung hình trên máy tính',
+			'frameInterp.remote.title' => 'Nội suy khung hình qua LAN',
+			'frameInterp.remote.preferRemote' => 'Dùng máy tính',
+			'frameInterp.remote.unpair' => 'Hủy ghép đôi',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Hủy ghép đôi với "${name}"? Nội suy sẽ chạy trên thiết bị này.',
+			'frameInterp.remote.myComputer' => 'Máy tính của tôi',
+			'frameInterp.remote.address' => 'Địa chỉ',
+			'frameInterp.remote.nearby' => 'Máy tính lân cận',
+			'frameInterp.remote.manualAdd' => 'Nhập địa chỉ',
+			'frameInterp.remote.addressHint' => 'vd. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Địa chỉ không hợp lệ',
+			'frameInterp.remote.probeFailed' => 'Không tìm thấy dịch vụ nội suy ở địa chỉ này',
+			'frameInterp.remote.pairTooMany' => 'Thử quá nhiều lần. Đợi một lát rồi dùng mã mới trên máy tính.',
+			'frameInterp.remote.pairUnreachable' => 'Không kết nối được máy tính này',
+			'frameInterp.remote.pairError' => 'Ghép đôi thất bại',
+			'frameInterp.remote.hostTitle' => 'Dịch vụ nội suy qua LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Không khởi động được dịch vụ: ${error}',
+			'frameInterp.remote.pairingCode' => 'Mã ghép đôi',
+			'frameInterp.remote.firewallHint' => 'Nếu điện thoại không tìm thấy máy tính này, hãy kiểm tra tường lửa có cho phép ứng dụng không, hoặc nhập một địa chỉ ở trên vào điện thoại.',
+			'frameInterp.remote.pairedDevices' => 'Điện thoại đã ghép đôi',
+			'frameInterp.remote.revoke' => 'Thu hồi',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" sẽ không gửi tác vụ tới máy tính này được nữa cho tới khi ghép đôi lại.',
+			'frameInterp.remote.thisDevice' => 'Thiết bị này',
+			'frameInterp.remote.online' => 'Trực tuyến',
+			'frameInterp.remote.offline' => 'Không kết nối được',
+			'frameInterp.remote.troubleshoot' => 'Không tìm thấy máy tính?',
+			'frameInterp.remote.checkSameWifi' => 'Điện thoại và máy tính cùng một Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'Tắt VPN hoặc proxy trên điện thoại',
+			'frameInterp.remote.checkFirewall' => 'Tường lửa máy tính cho phép ứng dụng này',
+			'frameInterp.remote.checkRouter' => 'Router: không bật cách ly AP, không phải mạng khách',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Đã ghép nối ${time}',
+			'frameInterp.remote.copyAddress' => 'Sao chép địa chỉ',
+			'frameInterp.remote.firstUseHostTitle' => 'Cho điện thoại dùng máy tính này để nội suy?',
+			'frameInterp.remote.firstUseHostBody' => 'Khi bật Dịch vụ nội suy qua LAN, điện thoại cùng Wi-Fi có thể giao việc nội suy cho máy tính này, nhanh hơn nhiều so với làm trên điện thoại. Có thể tắt bất cứ lúc nào trong Cài đặt › Nội suy khung hình qua LAN.',
+			'frameInterp.remote.firstUseHostAction' => 'Bật',
+			'frameInterp.remote.firstUseNotNow' => 'Để sau',
+			'frameInterp.remote.firstUseClientTitle' => 'Dùng máy tính để nội suy?',
+			'frameInterp.remote.firstUseClientBody' => 'Nội suy trên điện thoại rất chậm, một video có thể mất nhiều thời gian. Nếu có máy tính cùng Wi-Fi cài ứng dụng này, máy tính có thể làm thay.',
+			'frameInterp.remote.firstUseClientLocal' => 'Dùng điện thoại này',
+			'frameInterp.remote.firstUseClientConnect' => 'Kết nối máy tính',
+			'frameInterp.remote.checkDesktopService' => 'Trên máy tính, mở ứng dụng này, vào Cài đặt › Nội suy khung hình qua LAN và bật Dịch vụ nội suy qua LAN',
+			'frameInterp.remote.hostHelpTitle' => 'Trang này dùng để làm gì?',
+			'frameInterp.remote.hostHelpWhat' => 'Cho phép điện thoại cùng Wi-Fi gửi việc nội suy khung hình sang máy tính này. Ở đây chạy nhanh hơn nhiều và điện thoại không bị nóng.',
+			'frameInterp.remote.hostHelpStep1' => 'Bật «Dịch vụ nội suy qua LAN» tại đây',
+			'frameInterp.remote.hostHelpStep2' => 'Trên điện thoại, vào Cài đặt › Nội suy khung hình qua LAN, chạm vào máy tính này và nhập mã ghép đôi hiển thị ở đây',
+			'frameInterp.remote.hostHelpStep3' => 'Từ đó, nội suy bắt đầu trên điện thoại sẽ chạy trên máy tính này và điện thoại tự lấy kết quả khi xong',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Giữ ứng dụng này chạy trong lúc xử lý. Điện thoại và máy tính phải cùng một Wi-Fi.',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Từ ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Đang gửi sang máy tính · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Đang chờ trên máy tính · còn ${count} phía trước',
+			'frameInterp.remote.remotePreparing' => 'Máy tính đang chuẩn bị…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Đang xử lý trên máy tính · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Đang nhận kết quả · ${percent}%',
+			'tagsPromo.line' => 'Ít thẻ quá? Quản lý thẻ phiền phức? Giới thiệu tiện ích web của chúng tôi cho tác giả',
+			'tagsPromo.title' => 'Gắn thẻ dễ hơn cho tác giả',
+			'tagsPromo.tagline' => 'Tiện ích web Iwara cho nhà sáng tạo · dùng trên trình duyệt máy tính',
+			'tagsPromo.intro' => 'Giới thiệu cho tác giả — chọn và sắp xếp thẻ sẽ dễ hơn nhiều.',
+			'tagsPromo.fTags' => 'Chọn thẻ đa ngôn ngữ',
+			'tagsPromo.fPublish' => 'Đăng theo từng bước',
+			'tagsPromo.fDrafts' => 'Bản nháp & mẫu',
+			'tagsPromo.fWall' => 'Tường quản lý tác phẩm',
+			'tagsPromo.open' => 'Xem tiện ích',
+			'userRole.user' => 'Người dùng',
+			'userRole.current' => 'Hiện tại',
+			'userRole.limitedCan' => 'Có thể bình luận, đăng bài và trả lời trên diễn đàn, tải tác phẩm lên',
+			'userRole.limitedReview' => 'Nội dung bạn đăng chờ kiểm duyệt: từ vài phút đến vài ngày',
+			'userRole.limitedPromote' => 'Việc lên cấp dựa vào bình luận và trả lời trên diễn đàn: được duyệt đủ nhiều thì tự động thành người dùng. Không phải nhờ tải video hay ảnh lên',
+			'userRole.limitedBanned' => 'Tài khoản từng bị cấm sẽ về đây và không tự động lên',
+			'userRole.restrictedBasic' => 'Chỉ các chức năng cơ bản nhất',
+			'userRole.restrictedNoInteract' => 'Không thể tương tác với người dùng khác',
+			'userRole.restrictedWho' => 'Dành cho tài khoản bị cấm hoặc trường hợp đặc biệt',
+			'userRole.admin' => 'Quản trị viên',
+			'userRole.adminDesc' => 'Dùng được mọi tính năng của trang.',
+			'userRole.officer' => 'Sĩ quan',
+			'userRole.officerDesc' => 'Quản lý trang, quy định và các chức năng quản trị khác, với quyền kiểm duyệt cao nhất.',
+			'userRole.moderator' => 'Kiểm duyệt viên',
+			'userRole.moderatorDesc' => 'Kiểm duyệt cơ bản: cấm người dùng, sửa hoặc xoá nội dung họ đăng.',
+			'userRole.janitor' => 'Trợ lý cộng đồng',
+			'userRole.janitorDesc' => 'Xem được các trang người khác không thấy (như video riêng tư và bảng quản trị) và có thể cảnh cáo. Cũng có mọi quyền lợi Premium.',
+			'userRole.limited' => 'Bị giới hạn',
+			'userRole.restricted' => 'Bị hạn chế',
+			'donate.button' => 'Tặng quà',
+			'donate.title' => ({required Object name}) => 'Ủng hộ ${name}',
+			'donate.lead' => 'Tặng quà trên Iwara dùng Wura, tiền tệ riêng của trang, và thực hiện trên trang web.',
+			'donate.step1Title' => 'Chuẩn bị Wura',
+			'donate.step1' => 'Mua phiếu Wura trong cửa hàng Iwara. Mã sẽ được gửi qua email.',
+			'donate.step2Title' => 'Đổi vào ví',
+			'donate.step2' => 'Đổi mã trên trang web, số dư sẽ hiện trong ví của bạn.',
+			'donate.step3Title' => 'Tặng trên trang cá nhân',
+			'donate.step3' => ({required Object name}) => 'Mở trang cá nhân của ${name}, nhấn «Quyên góp», nhập số lượng và lời nhắn.',
+			'donate.whatIsWura' => 'Wura là gì?',
+			'donate.loadFailed' => 'Không tải được phần giải thích. Bạn có thể xem trên trang web.',
+			'donate.openWeb' => 'Tặng quà trên trang web',
+			'donate.whyOnlySome' => ({required Object program}) => 'Vì sao chỉ một số tác giả có nút này? Chỉ tác giả tham gia ${program} của Iwara mới nhận được tiền tip, nên nút chỉ hiện ở video, thư viện ảnh và trang hồ sơ của họ.',
+			'donate.programName' => 'Chương trình Nhà sáng tạo',
+			'tagPicker.title' => 'Thẻ',
+			'tagPicker.searchHint' => 'Tìm thẻ',
+			'tagPicker.clearSearch' => 'Xóa tìm kiếm',
+			'tagPicker.translatedShort' => 'Dịch',
+			'tagPicker.originalShort' => 'Gốc',
+			'tagPicker.showTranslated' => 'Hiện tên đã dịch',
+			'tagPicker.showOriginal' => 'Hiện tên gốc',
+			'tagPicker.browseAll' => 'Xem tất cả thẻ',
+			'tagPicker.browseByGroup' => 'Xem theo nhóm',
+			'tagPicker.back' => 'Quay lại',
+			'tagPicker.close' => 'Đóng',
+			'tagPicker.recommended' => 'Gợi ý',
+			'tagPicker.allGroups' => 'Tất cả nhóm',
+			'tagPicker.searchTitle' => 'Tìm kiếm',
+			'tagPicker.noMatch' => 'Không có thẻ phù hợp',
+			'tagPicker.unknownTag' => 'Không có trong từ điển',
+			'tagPicker.exclude' => 'Loại trừ',
+			'tagPicker.toInclude' => 'Đổi thành bao gồm',
+			'tagPicker.toExclude' => 'Đổi thành loại trừ',
+			'tagPicker.select' => 'Chọn',
+			'tagPicker.deselect' => 'Bỏ chọn',
+			'tagPicker.removeTag' => ({required Object name}) => 'Bỏ ${name}',
+			'tagPicker.modeAll' => 'Tất cả',
+			'tagPicker.modeAny' => 'Bất kỳ',
+			'tagPicker.modeLabel' => 'Cách khớp nhiều thẻ',
+			'tagPicker.clear' => 'Xóa hết',
+			'tagPicker.cancel' => 'Hủy',
+			'tagPicker.apply' => 'Áp dụng',
+			'tagPicker.done' => 'Xong',
+			'tagPicker.selectedCount' => ({required Object n}) => 'Đã chọn ${n}',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => 'Đã dùng ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Tối đa ${limit}',
+			'tagPicker.alreadyListed' => 'Đã có trong danh sách',
+			'tagPicker.sameAs' => ({required Object name}) => 'giống ${name}',
+			'tagPicker.otherBlock' => 'Khác',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} thẻ thuộc ${name}',
+			'tagPicker.toc' => 'Mục lục trang này',
+			'tagPicker.needCategory' => 'Chọn một danh mục',
+			'tagPicker.home.pool' => 'Hay dùng',
+			'tagPicker.home.recent' => 'Gần đây',
+			'tagPicker.home.used' => 'Đã dùng',
+			'tagPicker.home.sens' => 'Nhạy cảm',
+			'tagPicker.home.folderTop' => 'Thẻ trong thư mục',
+			'tagPicker.home.hot' => 'Phổ biến',
+			'tagPicker.home.mine' => 'Thẻ hay dùng của tôi',
+			'tagPicker.work.characters' => 'Nhân vật',
+			'tagPicker.work.sequels' => 'Phần · Phần tiếp theo',
+			'tagPicker.work.others' => 'Khác',
+			'tagPicker.display.actions' => 'Thao tác với thẻ',
+			'tagPicker.display.watch' => 'Xem video',
+			'tagPicker.display.favorite' => 'Hay dùng',
+			'tagPicker.display.block' => 'Chặn',
+			'tagPicker.display.copy' => 'Sao chép',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Xem video có thẻ ${name}',
+			'tagPicker.display.addFavorite' => 'Thêm vào hay dùng',
+			'tagPicker.display.removeFavorite' => 'Bỏ khỏi hay dùng',
+			'tagPicker.display.blockTag' => 'Chặn thẻ này',
+			'tagPicker.display.copyId' => 'Sao chép tên gốc',
+			'tagPicker.display.copied' => ({required Object id}) => 'Đã sao chép ${id}',
+			'tagPicker.manage.blockTitle' => 'Chặn thẻ',
+			'tagPicker.manage.add' => 'Thêm',
+			'tagPicker.manage.replaceTitle' => 'Đổi thẻ',
+			'tagPicker.manage.replace' => 'Thay thế',
+			'tagPicker.manage.details' => 'Chi tiết',
+			'tagPicker.manage.unblockTag' => 'Bỏ chặn thẻ này',
+			'tagPicker.groups.work' => 'Tác phẩm',
+			'tagPicker.groups.character' => 'Nhân vật',
+			'tagPicker.groups.music' => 'Âm nhạc',
+			'tagPicker.groups.genre' => 'Thể loại',
+			'tagPicker.groups.appearance' => 'Ngoại hình',
+			'tagPicker.groups.outfit' => 'Trang phục',
+			'tagPicker.groups.adult' => 'Người lớn',
+			'tagPicker.groups.creator' => 'Tác giả',
+			'tagPicker.groups.format' => 'Định dạng',
+			'tagPicker.groups.category' => 'Danh mục',
+			'tagPicker.groups.other' => 'Khác',
+			'tagPicker.subs.work_game' => 'Trò chơi',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Ca sĩ ảo',
+			'tagPicker.subs.work_film_tv' => 'Phim · TV',
+			'tagPicker.subs.work_other' => 'Khác',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Trò chơi',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Ca sĩ ảo',
+			'tagPicker.subs.character_film_tv' => 'Phim · TV',
+			'tagPicker.subs.character_original' => 'Nguyên tác',
+			'tagPicker.subs.character_other' => 'Khác',
+			'tagPicker.subs.music_song' => 'Bài hát',
+			'tagPicker.subs.music_artist' => 'Ca sĩ · Nhóm nhạc',
+			'tagPicker.subs.appearance_hair_eyes' => 'Màu tóc · Màu mắt',
+			'tagPicker.subs.appearance_body' => 'Vóc dáng',
+			'tagPicker.subs.appearance_species' => 'Chủng tộc · Tai thú',
+			'tagPicker.subs.appearance_other' => 'Khác',
+			'tagPicker.subs.outfit_swimwear' => 'Đồ bơi',
+			'tagPicker.subs.outfit_underwear' => 'Đồ lót',
+			'tagPicker.subs.outfit_uniform' => 'Đồng phục',
+			'tagPicker.subs.outfit_traditional' => 'Trang phục truyền thống',
+			'tagPicker.subs.outfit_costume' => 'Trang phục hóa trang',
+			'tagPicker.subs.outfit_accessory' => 'Phụ kiện',
+			'tagPicker.subs.outfit_exposure' => 'Mức độ ăn mặc',
+			'tagPicker.subs.outfit_other' => 'Khác',
+			'tagPicker.subs.act_sex' => 'Quan hệ',
+			'tagPicker.subs.act_oral' => 'Bằng miệng',
+			'tagPicker.subs.act_anal' => 'Hậu môn',
+			'tagPicker.subs.act_masturbation' => 'Thủ dâm',
+			'tagPicker.subs.act_toy' => 'Đồ chơi',
+			'tagPicker.subs.act_group' => 'Nhiều người',
+			'tagPicker.subs.act_position' => 'Tư thế',
+			'tagPicker.subs.act_other' => 'Hành vi khác',
+			'tagPicker.subs.fetish_relationship' => 'Quan hệ',
+			'tagPicker.subs.fetish_domination' => 'Thống trị',
+			'tagPicker.subs.fetish_body' => 'Cơ thể',
+			'tagPicker.subs.fetish_fluid' => 'Dịch thể',
+			'tagPicker.subs.fetish_monster' => 'Quái vật',
+			'tagPicker.subs.fetish_other' => 'Sở thích khác',
+			'tagPicker.subs.genre_dance' => 'Nhảy',
+			'tagPicker.subs.genre_story' => 'Cốt truyện',
+			'tagPicker.subs.genre_music_video' => 'MV · Cover',
+			'tagPicker.subs.genre_animation' => 'Nét vẽ · Hoạt hình',
+			'tagPicker.subs.genre_parody' => 'Nhại',
+			'tagPicker.subs.genre_setting' => 'Bối cảnh · Lễ hội',
+			'tagPicker.subs.genre_other' => 'Khác',
+			'tagPicker.subs.format_quality' => 'Chất lượng',
+			'tagPicker.subs.format_orientation' => 'Tỷ lệ khung hình',
+			'tagPicker.subs.format_camera' => 'Máy quay · Góc nhìn',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Công cụ',
+			'tagPicker.subs.format_other' => 'Khác',
 			_ => null,
 		};
 	}

@@ -103,6 +103,10 @@ class TranslationsId extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchId pagedSearch = _TranslationsPagedSearchId._(_root);
 	@override late final _TranslationsPollId poll = _TranslationsPollId._(_root);
 	@override late final _TranslationsFrameInterpId frameInterp = _TranslationsFrameInterpId._(_root);
+	@override late final _TranslationsTagsPromoId tagsPromo = _TranslationsTagsPromoId._(_root);
+	@override late final _TranslationsUserRoleId userRole = _TranslationsUserRoleId._(_root);
+	@override late final _TranslationsDonateId donate = _TranslationsDonateId._(_root);
+	@override late final _TranslationsTagPickerId tagPicker = _TranslationsTagPickerId._(_root);
 }
 
 // Path: personalProfile
@@ -348,6 +352,10 @@ class _TranslationsCommonId extends TranslationsCommonEn {
 	@override String get publishedAt => 'Diterbitkan Pada';
 	@override String get externalVideo => 'Video Eksternal';
 	@override String get originalText => 'Teks Asli';
+	@override String get translatedTag => 'Diterjemahkan';
+	@override String get translationText => 'Terjemahan';
+	@override String get alreadyInTargetLanguage => 'Sudah dalam bahasa tujuan';
+	@override String get translatingShort => 'Menerjemahkan';
 	@override String get showOriginalText => 'Tampilkan Teks Asli';
 	@override String get showProcessedText => 'Tampilkan Teks Hasil Olahan';
 	@override String get preview => 'Pratinjau';
@@ -856,7 +864,7 @@ class _TranslationsSettingsId extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Nonaktifkan Kutipan Balasan Forum';
 	@override String get disableForumReplyQuoteDesc => 'Nonaktifkan membawa informasi lantai yang dibalas saat membalas di forum';
 	@override String get theaterMode => 'Mode Teater';
-	@override String get theaterModeDesc => 'Setelah dibuka, latar belakang pemutar akan diatur ke versi buram dari sampul video';
+	@override String get theaterModeDesc => 'Bilah hitam di sekitar video memancarkan cahaya lembut dari bingkai saat ini, mengikuti video';
 	@override String get appLinks => 'Tautan Aplikasi';
 	@override String get defaultBrowser => 'Peramban Bawaan';
 	@override String get defaultBrowserDesc => 'Silakan buka item konfigurasi tautan bawaan di pengaturan sistem dan tambahkan tautan situs iwara.tv';
@@ -866,18 +874,12 @@ class _TranslationsSettingsId extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownId extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Sintaks Markdown Khusus Iwara';
 	@override String get internalLink => 'Tautan Internal';
 	@override String get supportAutoConvertLinkBelow => 'Mendukung konversi otomatis tautan berikut:';
-	@override String get convertLinkExample => '🎬 Tautan Video\n🖼️ Tautan Gambar\n👤 Tautan Pengguna\n📌 Tautan Forum\n🎵 Tautan Daftar Putar\n💬 Tautan Topik';
 	@override String get mentionUser => 'Sebutkan Pengguna';
 	@override String get mentionUserDescription => 'Masukkan @ diikuti nama pengguna, akan otomatis diubah menjadi tautan pengguna';
 	@override String get markdownBasicSyntax => 'Sintaks Dasar Markdown';
@@ -2036,8 +2037,7 @@ class _TranslationsDisplaySettingsId extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping';
 	@override String get mediaCardSettings => 'Kartu media';
 	@override String get followingMarkTitle => 'Tandai kreator yang diikuti';
-	@override String get followingMarkDesc => 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)';
-	@override String get followingMarkTag => 'Mengikuti';
+	@override String get followingMarkDesc => 'Orang yang Anda ikuti mendapat tanda centang di avatar, ikuti khusus mendapat bintang. Halaman langganan hanya menampilkan bintang, dan halaman kreator tidak menandai kreator itu sendiri';
 }
 
 // Path: layoutSettings
@@ -3167,6 +3167,8 @@ class _TranslationsAiId extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Panjang konteks';
+	@override String get contextWindowUnknown => 'Tidak ada di katalog; lihat dokumentasi model';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpId extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorId error = _TranslationsFrameInterpErrorId._(_root);
 	@override late final _TranslationsFrameInterpNotificationId notification = _TranslationsFrameInterpNotificationId._(_root);
 	@override late final _TranslationsFrameInterpComponentId component = _TranslationsFrameInterpComponentId._(_root);
+	@override late final _TranslationsFrameInterpRemoteId remote = _TranslationsFrameInterpRemoteId._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoId extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Tag terlalu sedikit? Repot mengelola tag? Sarankan plugin web kami ke kreatornya';
+	@override String get title => 'Memberi tag jadi lebih mudah bagi kreator';
+	@override String get tagline => 'Peningkatan web Iwara untuk kreator · browser desktop';
+	@override String get intro => 'Sarankan ke kreator — memilih dan merapikan tag jadi jauh lebih mudah.';
+	@override String get fTags => 'Pilihan tag multibahasa';
+	@override String get fPublish => 'Publikasi bertahap';
+	@override String get fDrafts => 'Draf & templat';
+	@override String get fWall => 'Dinding karya';
+	@override String get open => 'Lihat plugin';
+}
+
+// Path: userRole
+class _TranslationsUserRoleId extends TranslationsUserRoleEn {
+	_TranslationsUserRoleId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Pengguna';
+	@override String get current => 'Saat ini';
+	@override String get limitedCan => 'Bisa berkomentar, posting dan membalas di forum, serta mengunggah karya';
+	@override String get limitedReview => 'Yang kamu kirim menunggu peninjauan moderator: beberapa menit hingga hari';
+	@override String get limitedPromote => 'Kenaikan dihitung dari komentar dan balasan forum: setelah cukup yang disetujui, kamu otomatis jadi pengguna. Bukan dengan mengunggah video atau gambar';
+	@override String get limitedBanned => 'Akun yang pernah diblokir turun ke sini dan tidak naik otomatis';
+	@override String get restrictedBasic => 'Hanya fitur paling dasar';
+	@override String get restrictedNoInteract => 'Tidak bisa berinteraksi dengan pengguna lain';
+	@override String get restrictedWho => 'Untuk akun yang diblokir atau kasus khusus';
+	@override String get admin => 'Admin';
+	@override String get adminDesc => 'Bisa memakai semua fitur situs.';
+	@override String get officer => 'Officer';
+	@override String get officerDesc => 'Mengelola halaman, aturan, dan fungsi admin lain, dengan wewenang moderasi tertinggi.';
+	@override String get moderator => 'Moderator';
+	@override String get moderatorDesc => 'Menangani moderasi dasar: memblokir pengguna serta mengedit atau menghapus kiriman mereka.';
+	@override String get janitor => 'Asisten Komunitas';
+	@override String get janitorDesc => 'Bisa melihat halaman yang tersembunyi bagi orang lain (seperti video privat dan panel admin) dan memberi peringatan. Juga mendapat semua keuntungan Premium.';
+	@override String get limited => 'Terbatas';
+	@override String get restricted => 'Dibatasi';
+}
+
+// Path: donate
+class _TranslationsDonateId extends TranslationsDonateEn {
+	_TranslationsDonateId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Tip';
+	@override String title({required Object name}) => 'Dukung ${name}';
+	@override String get lead => 'Tip di Iwara dibayar dengan Wura, mata uang situs, dan dikirim lewat situs web.';
+	@override String get step1Title => 'Siapkan Wura';
+	@override String get step1 => 'Beli voucher Wura di toko Iwara. Kodenya dikirim lewat email.';
+	@override String get step2Title => 'Tukarkan';
+	@override String get step2 => 'Tukarkan kode di situs web, lalu saldo muncul di dompet Anda.';
+	@override String get step3Title => 'Beri tip di profilnya';
+	@override String step3({required Object name}) => 'Buka profil ${name}, ketuk Donasi, lalu isi jumlah dan pesan.';
+	@override String get whatIsWura => 'Apa itu Wura?';
+	@override String get loadFailed => 'Penjelasan gagal dimuat. Anda bisa membacanya di situs web.';
+	@override String get openWeb => 'Beri tip di situs web';
+	@override String whyOnlySome({required Object program}) => 'Kenapa hanya sebagian kreator yang punya tombol ini? Hanya kreator yang ikut ${program} Iwara yang bisa menerima tip, jadi tombolnya hanya muncul di video, galeri, dan profil mereka.';
+	@override String get programName => 'Program Kreator';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerId extends TranslationsTagPickerEn {
+	_TranslationsTagPickerId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tag';
+	@override String get searchHint => 'Cari tag';
+	@override String get clearSearch => 'Hapus pencarian';
+	@override String get translatedShort => 'Tr';
+	@override String get originalShort => 'ID';
+	@override String get showTranslated => 'Tampilkan nama terjemahan';
+	@override String get showOriginal => 'Tampilkan nama asli';
+	@override String get browseAll => 'Jelajahi semua tag';
+	@override String get browseByGroup => 'Jelajahi per grup';
+	@override String get back => 'Kembali';
+	@override String get close => 'Tutup';
+	@override String get recommended => 'Rekomendasi';
+	@override String get allGroups => 'Semua grup';
+	@override String get searchTitle => 'Pencarian';
+	@override String get noMatch => 'Tidak ada tag yang cocok';
+	@override String get unknownTag => 'Tidak ada di kamus';
+	@override String get exclude => 'Kecualikan';
+	@override String get toInclude => 'Ubah jadi sertakan';
+	@override String get toExclude => 'Ubah jadi kecualikan';
+	@override String get select => 'Pilih';
+	@override String get deselect => 'Batal pilih';
+	@override String removeTag({required Object name}) => 'Hapus ${name}';
+	@override String get modeAll => 'Semua';
+	@override String get modeAny => 'Salah satu';
+	@override String get modeLabel => 'Cara mencocokkan beberapa tag';
+	@override String get clear => 'Kosongkan';
+	@override String get cancel => 'Batal';
+	@override String get apply => 'Terapkan';
+	@override String get done => 'Selesai';
+	@override String selectedCount({required Object n}) => '${n} dipilih';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} dari ${limit} terpakai';
+	@override String limitReached({required Object limit}) => 'Maksimal ${limit}';
+	@override String get alreadyListed => 'Sudah ada di daftar';
+	@override String sameAs({required Object name}) => 'sama dengan ${name}';
+	@override String get otherBlock => 'Lainnya';
+	@override String drillInto({required Object n, required Object name}) => '${n} tag di bawah ${name}';
+	@override String get toc => 'Di halaman ini';
+	@override String get needCategory => 'Pilih kategori';
+	@override late final _TranslationsTagPickerHomeId home = _TranslationsTagPickerHomeId._(_root);
+	@override late final _TranslationsTagPickerWorkId work = _TranslationsTagPickerWorkId._(_root);
+	@override late final _TranslationsTagPickerDisplayId display = _TranslationsTagPickerDisplayId._(_root);
+	@override late final _TranslationsTagPickerManageId manage = _TranslationsTagPickerManageId._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Karya',
+		'character': 'Karakter',
+		'music': 'Musik',
+		'genre': 'Genre',
+		'appearance': 'Penampilan',
+		'outfit': 'Pakaian',
+		'adult': 'Dewasa',
+		'creator': 'Kreator',
+		'format': 'Format',
+		'category': 'Kategori',
+		'other': 'Lainnya',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Game',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Penyanyi virtual',
+		'work_film_tv': 'Film · TV',
+		'work_other': 'Lainnya',
+		'character_game': 'Game',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Penyanyi virtual',
+		'character_film_tv': 'Film · TV',
+		'character_original': 'Orisinal',
+		'character_other': 'Lainnya',
+		'music_song': 'Lagu',
+		'music_artist': 'Penyanyi · Grup',
+		'appearance_hair_eyes': 'Rambut · Mata',
+		'appearance_body': 'Tubuh',
+		'appearance_species': 'Spesies · Telinga hewan',
+		'appearance_other': 'Lainnya',
+		'outfit_swimwear': 'Baju renang',
+		'outfit_underwear': 'Pakaian dalam',
+		'outfit_uniform': 'Seragam',
+		'outfit_traditional': 'Tradisional',
+		'outfit_costume': 'Kostum',
+		'outfit_accessory': 'Aksesori',
+		'outfit_exposure': 'Keadaan pakaian',
+		'outfit_other': 'Lainnya',
+		'act_sex': 'Seks',
+		'act_oral': 'Oral',
+		'act_anal': 'Anal',
+		'act_masturbation': 'Masturbasi',
+		'act_toy': 'Mainan',
+		'act_group': 'Beramai-ramai',
+		'act_position': 'Posisi',
+		'act_other': 'Tindakan lain',
+		'fetish_relationship': 'Hubungan',
+		'fetish_domination': 'Dominasi',
+		'fetish_body': 'Tubuh',
+		'fetish_fluid': 'Cairan',
+		'fetish_monster': 'Monster',
+		'fetish_other': 'Fetis lain',
+		'genre_dance': 'Tari',
+		'genre_story': 'Cerita',
+		'genre_music_video': 'MV · Cover',
+		'genre_animation': 'Gaya gambar · Animasi',
+		'genre_parody': 'Parodi',
+		'genre_setting': 'Latar · Hari raya',
+		'genre_other': 'Lainnya',
+		'format_quality': 'Kualitas',
+		'format_orientation': 'Rasio layar',
+		'format_camera': 'Kamera · Sudut pandang',
+		'format_vr': 'VR',
+		'format_tool': 'Alat',
+		'format_other': 'Lainnya',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorId extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Tidak dapat menyimpan berkas hasil';
 	@override String get sourceMissing => 'Berkas video sudah tidak ada';
 	@override String get backgrounded => 'Terhenti karena aplikasi masuk ke latar belakang; dimulai ulang saat kamu kembali';
+	@override String get remoteUnreachable => 'Tidak dapat terhubung ke komputer yang memproses';
+	@override String get remoteUnauthorized => 'Komputer mencabut pasangan. Pasangkan lagi.';
+	@override String get remoteRejected => 'Komputer tidak dapat memproses video ini';
+	@override String get remoteCancelled => 'Dibatalkan di komputer';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentId extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'Interpolasi frame tidak tersedia di perangkat ini';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteId extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Interpolasi di komputer';
+	@override String get title => 'Interpolasi frame lewat LAN';
+	@override String get preferRemote => 'Gunakan komputer';
+	@override String get unpair => 'Lepas pasangan';
+	@override String unpairConfirm({required Object name}) => 'Lepas pasangan dari "${name}"? Interpolasi akan berjalan di perangkat ini.';
+	@override String get myComputer => 'Komputer saya';
+	@override String get address => 'Alamat';
+	@override String get nearby => 'Komputer di sekitar';
+	@override String get manualAdd => 'Masukkan alamat';
+	@override String get addressHint => 'mis. 192.168.1.5:47821';
+	@override String get addressInvalid => 'Alamat tidak valid';
+	@override String get probeFailed => 'Tidak ada layanan interpolasi di alamat ini';
+	@override String get pairTooMany => 'Terlalu banyak percobaan. Tunggu sebentar dan gunakan kode baru di komputer.';
+	@override String get pairUnreachable => 'Tidak dapat terhubung ke komputer ini';
+	@override String get pairError => 'Gagal memasangkan';
+	@override String get hostTitle => 'Layanan interpolasi frame LAN';
+	@override String hostStartFailed({required Object error}) => 'Layanan gagal dimulai: ${error}';
+	@override String get pairingCode => 'Kode pasangan';
+	@override String get firewallHint => 'Jika ponsel tidak menemukan komputer ini, pastikan firewall mengizinkan aplikasi ini, atau masukkan salah satu alamat di atas di ponsel.';
+	@override String get pairedDevices => 'Ponsel terpasang';
+	@override String get revoke => 'Cabut';
+	@override String revokeConfirm({required Object name}) => '"${name}" tidak bisa lagi mengirim tugas ke komputer ini sampai dipasangkan ulang.';
+	@override String get thisDevice => 'Perangkat ini';
+	@override String get online => 'Online';
+	@override String get offline => 'Tidak terjangkau';
+	@override String get troubleshoot => 'Komputer tidak ditemukan?';
+	@override String get checkSameWifi => 'Ponsel dan komputer di Wi-Fi yang sama';
+	@override String get checkVpn => 'VPN atau proxy di ponsel mati';
+	@override String get checkFirewall => 'Firewall komputer mengizinkan aplikasi ini';
+	@override String get checkRouter => 'Router: tanpa isolasi AP, bukan jaringan tamu';
+	@override String pairedAt({required Object time}) => 'Dipasangkan ${time}';
+	@override String get copyAddress => 'Salin alamat';
+	@override String get firstUseHostTitle => 'Izinkan ponsel memakai komputer ini untuk interpolasi?';
+	@override String get firstUseHostBody => 'Dengan Layanan interpolasi frame LAN aktif, ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi ke komputer ini, jauh lebih cepat daripada di ponsel. Bisa dimatikan kapan saja di Pengaturan › Interpolasi frame lewat LAN.';
+	@override String get firstUseHostAction => 'Aktifkan';
+	@override String get firstUseNotNow => 'Nanti';
+	@override String get firstUseClientTitle => 'Pakai komputer untuk interpolasi?';
+	@override String get firstUseClientBody => 'Interpolasi di ponsel lambat, satu video bisa lama sekali. Jika ada komputer di Wi-Fi yang sama dengan aplikasi ini, komputer itu bisa mengerjakannya.';
+	@override String get firstUseClientLocal => 'Pakai ponsel ini';
+	@override String get firstUseClientConnect => 'Hubungkan komputer';
+	@override String get checkDesktopService => 'Di komputer, buka aplikasi ini, masuk ke Pengaturan › Interpolasi frame lewat LAN, lalu aktifkan Layanan interpolasi frame LAN';
+	@override String get hostHelpTitle => 'Halaman ini untuk apa?';
+	@override String get hostHelpWhat => 'Ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi frame ke komputer ini. Di sini jauh lebih cepat dan ponsel tidak panas.';
+	@override String get hostHelpStep1 => 'Nyalakan "Layanan interpolasi frame LAN" di sini';
+	@override String get hostHelpStep2 => 'Di ponsel, buka Pengaturan › Interpolasi frame lewat LAN, ketuk komputer ini, lalu masukkan kode pasangan yang tampil di sini';
+	@override String get hostHelpStep3 => 'Setelah itu, interpolasi yang dimulai di ponsel berjalan di komputer ini dan ponsel mengambil hasilnya saat selesai';
+	@override String get hostHelpKeepOpen => 'Biarkan aplikasi ini tetap berjalan selama proses. Ponsel dan komputer harus di Wi-Fi yang sama.';
+	@override String fromDevice({required Object name}) => 'Dari ${name}';
+	@override String uploading({required Object percent}) => 'Mengirim ke komputer · ${percent}%';
+	@override String queued({required Object count}) => 'Antre di komputer · ${count} di depan';
+	@override String get remotePreparing => 'Komputer sedang bersiap…';
+	@override String processing({required Object percent, required Object speed}) => 'Diproses di komputer · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'Mengambil hasil · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeId extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Favorit';
+	@override String get recent => 'Terbaru';
+	@override String get used => 'Pernah dipakai';
+	@override String get sens => 'Sensitif';
+	@override String get folderTop => 'Tag di folder ini';
+	@override String get hot => 'Populer';
+	@override String get mine => 'Favorit saya';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkId extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Karakter';
+	@override String get sequels => 'Bagian · Sekuel';
+	@override String get others => 'Lainnya';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayId extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Tindakan tag';
+	@override String get watch => 'Tonton';
+	@override String get favorite => 'Favorit';
+	@override String get block => 'Blokir';
+	@override String get copy => 'Salin';
+	@override String watchTag({required Object name}) => 'Tonton video ${name}';
+	@override String get addFavorite => 'Tambah ke favorit';
+	@override String get removeFavorite => 'Hapus dari favorit';
+	@override String get blockTag => 'Blokir tag ini';
+	@override String get copyId => 'Salin nama asli';
+	@override String copied({required Object id}) => '${id} disalin';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageId extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Blokir tag';
+	@override String get add => 'Tambahkan';
+	@override String get replaceTitle => 'Ganti tag';
+	@override String get replace => 'Ganti';
+	@override String get details => 'Detail';
+	@override String get unblockTag => 'Buka blokir tag ini';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5547,6 +5868,10 @@ extension on TranslationsId {
 			'common.publishedAt' => 'Diterbitkan Pada',
 			'common.externalVideo' => 'Video Eksternal',
 			'common.originalText' => 'Teks Asli',
+			'common.translatedTag' => 'Diterjemahkan',
+			'common.translationText' => 'Terjemahan',
+			'common.alreadyInTargetLanguage' => 'Sudah dalam bahasa tujuan',
+			'common.translatingShort' => 'Menerjemahkan',
 			'common.showOriginalText' => 'Tampilkan Teks Asli',
 			'common.showProcessedText' => 'Tampilkan Teks Hasil Olahan',
 			'common.preview' => 'Pratinjau',
@@ -5852,12 +6177,12 @@ extension on TranslationsId {
 			'settings.basicSettings' => 'Pengaturan Dasar',
 			'settings.personalizedSettings' => 'Pengaturan yang Dipersonalisasi',
 			'settings.otherSettings' => 'Pengaturan Lain',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Konfigurasi Pencarian',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Konfigurasi ini menentukan apakah konfigurasi sebelumnya akan digunakan saat memutar video lagi.',
 			'settings.playControl' => 'Kontrol Pemutaran',
 			'settings.playbackSpeedSettings' => 'Pemutaran & Kecepatan',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Perilaku Pemutaran',
 			'settings.enhancementSettings' => 'Teater & Peningkatan',
 			'settings.fastForwardTime' => 'Waktu Maju Cepat',
@@ -6010,7 +6335,7 @@ extension on TranslationsId {
 			'settings.disableForumReplyQuote' => 'Nonaktifkan Kutipan Balasan Forum',
 			'settings.disableForumReplyQuoteDesc' => 'Nonaktifkan membawa informasi lantai yang dibalas saat membalas di forum',
 			'settings.theaterMode' => 'Mode Teater',
-			'settings.theaterModeDesc' => 'Setelah dibuka, latar belakang pemutar akan diatur ke versi buram dari sampul video',
+			'settings.theaterModeDesc' => 'Bilah hitam di sekitar video memancarkan cahaya lembut dari bingkai saat ini, mengikuti video',
 			'settings.appLinks' => 'Tautan Aplikasi',
 			'settings.defaultBrowser' => 'Peramban Bawaan',
 			'settings.defaultBrowserDesc' => 'Silakan buka item konfigurasi tautan bawaan di pengaturan sistem dan tambahkan tautan situs iwara.tv',
@@ -6020,18 +6345,12 @@ extension on TranslationsId {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6370,10 +6689,10 @@ extension on TranslationsId {
 			'settings.keybinding.actionGalleryPlayPause' => 'Putar / Jeda',
 			'settings.keybinding.actionGallerySeekBackward' => 'Mundur',
 			'settings.keybinding.actionGallerySeekForward' => 'Maju Cepat',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Alihkan Bisu',
 			'settings.keybinding.actionPlayPause' => 'Putar / Jeda',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Tingkatkan Kecepatan',
 			'settings.keybinding.actionSpeedDown' => 'Kurangi Kecepatan',
 			'settings.keybinding.actionSeekForward' => 'Maju',
@@ -6884,10 +7203,10 @@ extension on TranslationsId {
 			'videoDetail.gestureGuide.quest.still' => 'Ilustrasi diam',
 			'videoDetail.gestureGuide.quest.done' => 'Mengerti, lanjutkan',
 			'videoDetail.gestureGuide.quest.leftController' => 'Tangan kiri',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Tangan kanan',
 			'videoDetail.gestureGuide.quest.trigger' => 'Pemicu telunjuk',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'Tombol pegangan',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'Kedua tombol pegangan',
 			'videoDetail.gestureGuide.quest.stick' => 'Stik analog',
@@ -7071,7 +7390,6 @@ extension on TranslationsId {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Sintaks Markdown Khusus Iwara',
 			'markdown.internalLink' => 'Tautan Internal',
 			'markdown.supportAutoConvertLinkBelow' => 'Mendukung konversi otomatis tautan berikut:',
-			'markdown.convertLinkExample' => '🎬 Tautan Video\n🖼️ Tautan Gambar\n👤 Tautan Pengguna\n📌 Tautan Forum\n🎵 Tautan Daftar Putar\n💬 Tautan Topik',
 			'markdown.mentionUser' => 'Sebutkan Pengguna',
 			'markdown.mentionUserDescription' => 'Masukkan @ diikuti nama pengguna, akan otomatis diubah menjadi tautan pengguna',
 			'markdown.markdownBasicSyntax' => 'Sintaks Dasar Markdown',
@@ -7398,11 +7716,11 @@ extension on TranslationsId {
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -7912,11 +8230,11 @@ extension on TranslationsId {
 			'translation.fallbackTranslationFailed' => 'Terjemahan cadangan ke terjemahan normal juga gagal',
 			'translation.translationSettings' => 'Pengaturan Terjemahan',
 			'translation.enableGoogleTranslation' => 'Aktifkan Terjemahan Google',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Berpikir...',
 			'translation.thoughtProcess' => 'Proses Pemikiran',
 			'translation.modelCompatibility' => 'Kompatibilitas Model',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => 'Sesuaikan parameter permintaan untuk model modern seperti model penalaran (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Model Penalaran',
 			'translation.reasoningModelDescription' => 'Untuk o1/o3, DeepSeek-R1, QwQ, dll. Melipat prompt ke dalam pesan pengguna, menghilangkan temperature, dan menggunakan max_completion_tokens',
@@ -7996,8 +8314,7 @@ extension on TranslationsId {
 			'displaySettings.customNavigationOrderDesc' => 'Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping',
 			'displaySettings.mediaCardSettings' => 'Kartu media',
 			'displaySettings.followingMarkTitle' => 'Tandai kreator yang diikuti',
-			'displaySettings.followingMarkDesc' => 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)',
-			'displaySettings.followingMarkTag' => 'Mengikuti',
+			'displaySettings.followingMarkDesc' => 'Orang yang Anda ikuti mendapat tanda centang di avatar, ikuti khusus mendapat bintang. Halaman langganan hanya menampilkan bintang, dan halaman kreator tidak menandai kreator itu sendiri',
 			'layoutSettings.title' => 'Pengaturan Tata Letak',
 			'layoutSettings.descriptionTitle' => 'Penjelasan Konfigurasi Tata Letak',
 			'layoutSettings.descriptionContent' => 'Konfigurasi di sini akan menentukan jumlah kolom yang ditampilkan pada halaman daftar video dan galeri. Anda dapat memilih mode otomatis agar sistem menyesuaikan secara otomatis berdasarkan lebar layar, atau memilih mode manual untuk menetapkan jumlah kolom.',
@@ -8426,12 +8743,12 @@ extension on TranslationsId {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Anda tidak dapat menggunakan aplikasi jika tidak setuju',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Pengaturan ini dapat diubah kapan saja di Pengaturan',
 			'firstTimeSetup.common.previousStep' => 'Langkah sebelumnya',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Langkah berikutnya',
 			'firstTimeSetup.common.finishSetup' => 'Selesaikan penyiapan',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Silakan setujui perjanjian pengguna dan aturan komunitas terlebih dahulu',
 			'proxyHelper.systemProxyDetected' => 'Proksi sistem terdeteksi',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'Disalin',
 			'proxyHelper.copy' => 'Salin',
 			'tagSelector.selectTags' => 'Pilih Tag',
@@ -8940,12 +9257,12 @@ extension on TranslationsId {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9123,6 +9440,8 @@ extension on TranslationsId {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Panjang konteks',
+			'ai.contextWindowUnknown' => 'Tidak ada di katalog; lihat dokumentasi model',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9271,10 +9590,241 @@ extension on TranslationsId {
 			'frameInterp.error.finalizeFailed' => 'Tidak dapat menyimpan berkas hasil',
 			'frameInterp.error.sourceMissing' => 'Berkas video sudah tidak ada',
 			'frameInterp.error.backgrounded' => 'Terhenti karena aplikasi masuk ke latar belakang; dimulai ulang saat kamu kembali',
+			'frameInterp.error.remoteUnreachable' => 'Tidak dapat terhubung ke komputer yang memproses',
+			'frameInterp.error.remoteUnauthorized' => 'Komputer mencabut pasangan. Pasangkan lagi.',
+			'frameInterp.error.remoteRejected' => 'Komputer tidak dapat memproses video ini',
+			'frameInterp.error.remoteCancelled' => 'Dibatalkan di komputer',
 			'frameInterp.notification.title' => 'Menginterpolasi frame',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Menginterpolasi frame · ${count} antre',
 			'frameInterp.notification.waiting' => 'Menunggu dimulai',
 			'frameInterp.component.unsupported' => 'Interpolasi frame tidak tersedia di perangkat ini',
+			'frameInterp.remote.entry' => 'Interpolasi di komputer',
+			'frameInterp.remote.title' => 'Interpolasi frame lewat LAN',
+			'frameInterp.remote.preferRemote' => 'Gunakan komputer',
+			'frameInterp.remote.unpair' => 'Lepas pasangan',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Lepas pasangan dari "${name}"? Interpolasi akan berjalan di perangkat ini.',
+			'frameInterp.remote.myComputer' => 'Komputer saya',
+			'frameInterp.remote.address' => 'Alamat',
+			'frameInterp.remote.nearby' => 'Komputer di sekitar',
+			'frameInterp.remote.manualAdd' => 'Masukkan alamat',
+			'frameInterp.remote.addressHint' => 'mis. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Alamat tidak valid',
+			'frameInterp.remote.probeFailed' => 'Tidak ada layanan interpolasi di alamat ini',
+			'frameInterp.remote.pairTooMany' => 'Terlalu banyak percobaan. Tunggu sebentar dan gunakan kode baru di komputer.',
+			'frameInterp.remote.pairUnreachable' => 'Tidak dapat terhubung ke komputer ini',
+			'frameInterp.remote.pairError' => 'Gagal memasangkan',
+			'frameInterp.remote.hostTitle' => 'Layanan interpolasi frame LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Layanan gagal dimulai: ${error}',
+			'frameInterp.remote.pairingCode' => 'Kode pasangan',
+			'frameInterp.remote.firewallHint' => 'Jika ponsel tidak menemukan komputer ini, pastikan firewall mengizinkan aplikasi ini, atau masukkan salah satu alamat di atas di ponsel.',
+			'frameInterp.remote.pairedDevices' => 'Ponsel terpasang',
+			'frameInterp.remote.revoke' => 'Cabut',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" tidak bisa lagi mengirim tugas ke komputer ini sampai dipasangkan ulang.',
+			'frameInterp.remote.thisDevice' => 'Perangkat ini',
+			'frameInterp.remote.online' => 'Online',
+			'frameInterp.remote.offline' => 'Tidak terjangkau',
+			'frameInterp.remote.troubleshoot' => 'Komputer tidak ditemukan?',
+			'frameInterp.remote.checkSameWifi' => 'Ponsel dan komputer di Wi-Fi yang sama',
+			'frameInterp.remote.checkVpn' => 'VPN atau proxy di ponsel mati',
+			'frameInterp.remote.checkFirewall' => 'Firewall komputer mengizinkan aplikasi ini',
+			'frameInterp.remote.checkRouter' => 'Router: tanpa isolasi AP, bukan jaringan tamu',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Dipasangkan ${time}',
+			'frameInterp.remote.copyAddress' => 'Salin alamat',
+			'frameInterp.remote.firstUseHostTitle' => 'Izinkan ponsel memakai komputer ini untuk interpolasi?',
+			'frameInterp.remote.firstUseHostBody' => 'Dengan Layanan interpolasi frame LAN aktif, ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi ke komputer ini, jauh lebih cepat daripada di ponsel. Bisa dimatikan kapan saja di Pengaturan › Interpolasi frame lewat LAN.',
+			'frameInterp.remote.firstUseHostAction' => 'Aktifkan',
+			'frameInterp.remote.firstUseNotNow' => 'Nanti',
+			'frameInterp.remote.firstUseClientTitle' => 'Pakai komputer untuk interpolasi?',
+			'frameInterp.remote.firstUseClientBody' => 'Interpolasi di ponsel lambat, satu video bisa lama sekali. Jika ada komputer di Wi-Fi yang sama dengan aplikasi ini, komputer itu bisa mengerjakannya.',
+			'frameInterp.remote.firstUseClientLocal' => 'Pakai ponsel ini',
+			'frameInterp.remote.firstUseClientConnect' => 'Hubungkan komputer',
+			'frameInterp.remote.checkDesktopService' => 'Di komputer, buka aplikasi ini, masuk ke Pengaturan › Interpolasi frame lewat LAN, lalu aktifkan Layanan interpolasi frame LAN',
+			'frameInterp.remote.hostHelpTitle' => 'Halaman ini untuk apa?',
+			'frameInterp.remote.hostHelpWhat' => 'Ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi frame ke komputer ini. Di sini jauh lebih cepat dan ponsel tidak panas.',
+			'frameInterp.remote.hostHelpStep1' => 'Nyalakan "Layanan interpolasi frame LAN" di sini',
+			'frameInterp.remote.hostHelpStep2' => 'Di ponsel, buka Pengaturan › Interpolasi frame lewat LAN, ketuk komputer ini, lalu masukkan kode pasangan yang tampil di sini',
+			'frameInterp.remote.hostHelpStep3' => 'Setelah itu, interpolasi yang dimulai di ponsel berjalan di komputer ini dan ponsel mengambil hasilnya saat selesai',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Biarkan aplikasi ini tetap berjalan selama proses. Ponsel dan komputer harus di Wi-Fi yang sama.',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Dari ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Mengirim ke komputer · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Antre di komputer · ${count} di depan',
+			'frameInterp.remote.remotePreparing' => 'Komputer sedang bersiap…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Diproses di komputer · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Mengambil hasil · ${percent}%',
+			'tagsPromo.line' => 'Tag terlalu sedikit? Repot mengelola tag? Sarankan plugin web kami ke kreatornya',
+			'tagsPromo.title' => 'Memberi tag jadi lebih mudah bagi kreator',
+			'tagsPromo.tagline' => 'Peningkatan web Iwara untuk kreator · browser desktop',
+			'tagsPromo.intro' => 'Sarankan ke kreator — memilih dan merapikan tag jadi jauh lebih mudah.',
+			'tagsPromo.fTags' => 'Pilihan tag multibahasa',
+			'tagsPromo.fPublish' => 'Publikasi bertahap',
+			'tagsPromo.fDrafts' => 'Draf & templat',
+			'tagsPromo.fWall' => 'Dinding karya',
+			'tagsPromo.open' => 'Lihat plugin',
+			'userRole.user' => 'Pengguna',
+			'userRole.current' => 'Saat ini',
+			'userRole.limitedCan' => 'Bisa berkomentar, posting dan membalas di forum, serta mengunggah karya',
+			'userRole.limitedReview' => 'Yang kamu kirim menunggu peninjauan moderator: beberapa menit hingga hari',
+			'userRole.limitedPromote' => 'Kenaikan dihitung dari komentar dan balasan forum: setelah cukup yang disetujui, kamu otomatis jadi pengguna. Bukan dengan mengunggah video atau gambar',
+			'userRole.limitedBanned' => 'Akun yang pernah diblokir turun ke sini dan tidak naik otomatis',
+			'userRole.restrictedBasic' => 'Hanya fitur paling dasar',
+			'userRole.restrictedNoInteract' => 'Tidak bisa berinteraksi dengan pengguna lain',
+			'userRole.restrictedWho' => 'Untuk akun yang diblokir atau kasus khusus',
+			'userRole.admin' => 'Admin',
+			'userRole.adminDesc' => 'Bisa memakai semua fitur situs.',
+			'userRole.officer' => 'Officer',
+			'userRole.officerDesc' => 'Mengelola halaman, aturan, dan fungsi admin lain, dengan wewenang moderasi tertinggi.',
+			'userRole.moderator' => 'Moderator',
+			'userRole.moderatorDesc' => 'Menangani moderasi dasar: memblokir pengguna serta mengedit atau menghapus kiriman mereka.',
+			'userRole.janitor' => 'Asisten Komunitas',
+			'userRole.janitorDesc' => 'Bisa melihat halaman yang tersembunyi bagi orang lain (seperti video privat dan panel admin) dan memberi peringatan. Juga mendapat semua keuntungan Premium.',
+			'userRole.limited' => 'Terbatas',
+			'userRole.restricted' => 'Dibatasi',
+			'donate.button' => 'Tip',
+			'donate.title' => ({required Object name}) => 'Dukung ${name}',
+			'donate.lead' => 'Tip di Iwara dibayar dengan Wura, mata uang situs, dan dikirim lewat situs web.',
+			'donate.step1Title' => 'Siapkan Wura',
+			'donate.step1' => 'Beli voucher Wura di toko Iwara. Kodenya dikirim lewat email.',
+			'donate.step2Title' => 'Tukarkan',
+			'donate.step2' => 'Tukarkan kode di situs web, lalu saldo muncul di dompet Anda.',
+			'donate.step3Title' => 'Beri tip di profilnya',
+			'donate.step3' => ({required Object name}) => 'Buka profil ${name}, ketuk Donasi, lalu isi jumlah dan pesan.',
+			'donate.whatIsWura' => 'Apa itu Wura?',
+			'donate.loadFailed' => 'Penjelasan gagal dimuat. Anda bisa membacanya di situs web.',
+			'donate.openWeb' => 'Beri tip di situs web',
+			'donate.whyOnlySome' => ({required Object program}) => 'Kenapa hanya sebagian kreator yang punya tombol ini? Hanya kreator yang ikut ${program} Iwara yang bisa menerima tip, jadi tombolnya hanya muncul di video, galeri, dan profil mereka.',
+			'donate.programName' => 'Program Kreator',
+			'tagPicker.title' => 'Tag',
+			'tagPicker.searchHint' => 'Cari tag',
+			'tagPicker.clearSearch' => 'Hapus pencarian',
+			'tagPicker.translatedShort' => 'Tr',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Tampilkan nama terjemahan',
+			'tagPicker.showOriginal' => 'Tampilkan nama asli',
+			'tagPicker.browseAll' => 'Jelajahi semua tag',
+			'tagPicker.browseByGroup' => 'Jelajahi per grup',
+			'tagPicker.back' => 'Kembali',
+			'tagPicker.close' => 'Tutup',
+			'tagPicker.recommended' => 'Rekomendasi',
+			'tagPicker.allGroups' => 'Semua grup',
+			'tagPicker.searchTitle' => 'Pencarian',
+			'tagPicker.noMatch' => 'Tidak ada tag yang cocok',
+			'tagPicker.unknownTag' => 'Tidak ada di kamus',
+			'tagPicker.exclude' => 'Kecualikan',
+			'tagPicker.toInclude' => 'Ubah jadi sertakan',
+			'tagPicker.toExclude' => 'Ubah jadi kecualikan',
+			'tagPicker.select' => 'Pilih',
+			'tagPicker.deselect' => 'Batal pilih',
+			'tagPicker.removeTag' => ({required Object name}) => 'Hapus ${name}',
+			'tagPicker.modeAll' => 'Semua',
+			'tagPicker.modeAny' => 'Salah satu',
+			'tagPicker.modeLabel' => 'Cara mencocokkan beberapa tag',
+			'tagPicker.clear' => 'Kosongkan',
+			'tagPicker.cancel' => 'Batal',
+			'tagPicker.apply' => 'Terapkan',
+			'tagPicker.done' => 'Selesai',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} dipilih',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} dari ${limit} terpakai',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Maksimal ${limit}',
+			'tagPicker.alreadyListed' => 'Sudah ada di daftar',
+			'tagPicker.sameAs' => ({required Object name}) => 'sama dengan ${name}',
+			'tagPicker.otherBlock' => 'Lainnya',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} tag di bawah ${name}',
+			'tagPicker.toc' => 'Di halaman ini',
+			'tagPicker.needCategory' => 'Pilih kategori',
+			'tagPicker.home.pool' => 'Favorit',
+			'tagPicker.home.recent' => 'Terbaru',
+			'tagPicker.home.used' => 'Pernah dipakai',
+			'tagPicker.home.sens' => 'Sensitif',
+			'tagPicker.home.folderTop' => 'Tag di folder ini',
+			'tagPicker.home.hot' => 'Populer',
+			'tagPicker.home.mine' => 'Favorit saya',
+			'tagPicker.work.characters' => 'Karakter',
+			'tagPicker.work.sequels' => 'Bagian · Sekuel',
+			'tagPicker.work.others' => 'Lainnya',
+			'tagPicker.display.actions' => 'Tindakan tag',
+			'tagPicker.display.watch' => 'Tonton',
+			'tagPicker.display.favorite' => 'Favorit',
+			'tagPicker.display.block' => 'Blokir',
+			'tagPicker.display.copy' => 'Salin',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Tonton video ${name}',
+			'tagPicker.display.addFavorite' => 'Tambah ke favorit',
+			'tagPicker.display.removeFavorite' => 'Hapus dari favorit',
+			'tagPicker.display.blockTag' => 'Blokir tag ini',
+			'tagPicker.display.copyId' => 'Salin nama asli',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} disalin',
+			'tagPicker.manage.blockTitle' => 'Blokir tag',
+			'tagPicker.manage.add' => 'Tambahkan',
+			'tagPicker.manage.replaceTitle' => 'Ganti tag',
+			'tagPicker.manage.replace' => 'Ganti',
+			'tagPicker.manage.details' => 'Detail',
+			'tagPicker.manage.unblockTag' => 'Buka blokir tag ini',
+			'tagPicker.groups.work' => 'Karya',
+			'tagPicker.groups.character' => 'Karakter',
+			'tagPicker.groups.music' => 'Musik',
+			'tagPicker.groups.genre' => 'Genre',
+			'tagPicker.groups.appearance' => 'Penampilan',
+			'tagPicker.groups.outfit' => 'Pakaian',
+			'tagPicker.groups.adult' => 'Dewasa',
+			'tagPicker.groups.creator' => 'Kreator',
+			'tagPicker.groups.format' => 'Format',
+			'tagPicker.groups.category' => 'Kategori',
+			'tagPicker.groups.other' => 'Lainnya',
+			'tagPicker.subs.work_game' => 'Game',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Penyanyi virtual',
+			'tagPicker.subs.work_film_tv' => 'Film · TV',
+			'tagPicker.subs.work_other' => 'Lainnya',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Game',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Penyanyi virtual',
+			'tagPicker.subs.character_film_tv' => 'Film · TV',
+			'tagPicker.subs.character_original' => 'Orisinal',
+			'tagPicker.subs.character_other' => 'Lainnya',
+			'tagPicker.subs.music_song' => 'Lagu',
+			'tagPicker.subs.music_artist' => 'Penyanyi · Grup',
+			'tagPicker.subs.appearance_hair_eyes' => 'Rambut · Mata',
+			'tagPicker.subs.appearance_body' => 'Tubuh',
+			'tagPicker.subs.appearance_species' => 'Spesies · Telinga hewan',
+			'tagPicker.subs.appearance_other' => 'Lainnya',
+			'tagPicker.subs.outfit_swimwear' => 'Baju renang',
+			'tagPicker.subs.outfit_underwear' => 'Pakaian dalam',
+			'tagPicker.subs.outfit_uniform' => 'Seragam',
+			'tagPicker.subs.outfit_traditional' => 'Tradisional',
+			'tagPicker.subs.outfit_costume' => 'Kostum',
+			'tagPicker.subs.outfit_accessory' => 'Aksesori',
+			'tagPicker.subs.outfit_exposure' => 'Keadaan pakaian',
+			'tagPicker.subs.outfit_other' => 'Lainnya',
+			'tagPicker.subs.act_sex' => 'Seks',
+			'tagPicker.subs.act_oral' => 'Oral',
+			'tagPicker.subs.act_anal' => 'Anal',
+			'tagPicker.subs.act_masturbation' => 'Masturbasi',
+			'tagPicker.subs.act_toy' => 'Mainan',
+			'tagPicker.subs.act_group' => 'Beramai-ramai',
+			'tagPicker.subs.act_position' => 'Posisi',
+			'tagPicker.subs.act_other' => 'Tindakan lain',
+			'tagPicker.subs.fetish_relationship' => 'Hubungan',
+			'tagPicker.subs.fetish_domination' => 'Dominasi',
+			'tagPicker.subs.fetish_body' => 'Tubuh',
+			'tagPicker.subs.fetish_fluid' => 'Cairan',
+			'tagPicker.subs.fetish_monster' => 'Monster',
+			'tagPicker.subs.fetish_other' => 'Fetis lain',
+			'tagPicker.subs.genre_dance' => 'Tari',
+			'tagPicker.subs.genre_story' => 'Cerita',
+			'tagPicker.subs.genre_music_video' => 'MV · Cover',
+			'tagPicker.subs.genre_animation' => 'Gaya gambar · Animasi',
+			'tagPicker.subs.genre_parody' => 'Parodi',
+			'tagPicker.subs.genre_setting' => 'Latar · Hari raya',
+			'tagPicker.subs.genre_other' => 'Lainnya',
+			'tagPicker.subs.format_quality' => 'Kualitas',
+			'tagPicker.subs.format_orientation' => 'Rasio layar',
+			'tagPicker.subs.format_camera' => 'Kamera · Sudut pandang',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Alat',
+			'tagPicker.subs.format_other' => 'Lainnya',
 			_ => null,
 		};
 	}

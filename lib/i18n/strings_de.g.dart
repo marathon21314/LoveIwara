@@ -103,6 +103,10 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchDe pagedSearch = _TranslationsPagedSearchDe._(_root);
 	@override late final _TranslationsPollDe poll = _TranslationsPollDe._(_root);
 	@override late final _TranslationsFrameInterpDe frameInterp = _TranslationsFrameInterpDe._(_root);
+	@override late final _TranslationsTagsPromoDe tagsPromo = _TranslationsTagsPromoDe._(_root);
+	@override late final _TranslationsUserRoleDe userRole = _TranslationsUserRoleDe._(_root);
+	@override late final _TranslationsDonateDe donate = _TranslationsDonateDe._(_root);
+	@override late final _TranslationsTagPickerDe tagPicker = _TranslationsTagPickerDe._(_root);
 }
 
 // Path: personalProfile
@@ -348,6 +352,10 @@ class _TranslationsCommonDe extends TranslationsCommonEn {
 	@override String get publishedAt => 'Veröffentlicht am';
 	@override String get externalVideo => 'Externes Video';
 	@override String get originalText => 'Originaltext';
+	@override String get translatedTag => 'Übersetzt';
+	@override String get translationText => 'Übersetzung';
+	@override String get alreadyInTargetLanguage => 'Bereits in der Zielsprache';
+	@override String get translatingShort => 'Wird übersetzt';
 	@override String get showOriginalText => 'Originaltext anzeigen';
 	@override String get showProcessedText => 'Verarbeiteten Text anzeigen';
 	@override String get preview => 'Vorschau';
@@ -856,7 +864,7 @@ class _TranslationsSettingsDe extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Zitat von Forumantworten deaktivieren';
 	@override String get disableForumReplyQuoteDesc => 'Das Mitführen von Informationen zum beantworteten Beitrag beim Antworten im Forum deaktivieren';
 	@override String get theaterMode => 'Kinomodus';
-	@override String get theaterModeDesc => 'Nach dem Öffnen wird der Player-Hintergrund auf die unscharfe Version des Videocovers gesetzt';
+	@override String get theaterModeDesc => 'Die schwarzen Ränder um das Video leuchten sanft in den Farben des aktuellen Bildes und folgen dem Video';
 	@override String get appLinks => 'App-Links';
 	@override String get defaultBrowser => 'Standardbrowser';
 	@override String get defaultBrowserDesc => 'Bitte öffnen Sie in den Systemeinstellungen den Eintrag für die Standard-Linkkonfiguration und fügen Sie den Link zur Website iwara.tv hinzu';
@@ -866,18 +874,12 @@ class _TranslationsSettingsDe extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownDe extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara-spezifische Markdown-Syntax';
 	@override String get internalLink => 'Interner Link';
 	@override String get supportAutoConvertLinkBelow => 'Automatische Umwandlung der folgenden Links wird unterstützt:';
-	@override String get convertLinkExample => '🎬 Videolink\n🖼️ Bildlink\n👤 Benutzerlink\n📌 Forum-Link\n🎵 Playlist-Link\n💬 Themenlink';
 	@override String get mentionUser => 'Benutzer erwähnen';
 	@override String get mentionUserDescription => 'Geben Sie @ gefolgt vom Benutzernamen ein; dies wird automatisch in einen Benutzerlink umgewandelt';
 	@override String get markdownBasicSyntax => 'Markdown-Grundsyntax';
@@ -2036,8 +2037,7 @@ class _TranslationsDisplaySettingsDe extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an';
 	@override String get mediaCardSettings => 'Medienkarten';
 	@override String get followingMarkTitle => 'Gefolgte Ersteller markieren';
-	@override String get followingMarkDesc => 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)';
-	@override String get followingMarkTag => 'Folge ich';
+	@override String get followingMarkDesc => 'Personen, denen du folgst, bekommen ein Häkchen am Avatar, Spezial-Follows einen Stern. Auf der Abo-Seite nur Sterne, auf Erstellerseiten nicht beim Ersteller selbst';
 }
 
 // Path: layoutSettings
@@ -3167,6 +3167,8 @@ class _TranslationsAiDe extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Kontextlänge';
+	@override String get contextWindowUnknown => 'Nicht im Katalog – siehe Modelldoku';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpDe extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorDe error = _TranslationsFrameInterpErrorDe._(_root);
 	@override late final _TranslationsFrameInterpNotificationDe notification = _TranslationsFrameInterpNotificationDe._(_root);
 	@override late final _TranslationsFrameInterpComponentDe component = _TranslationsFrameInterpComponentDe._(_root);
+	@override late final _TranslationsFrameInterpRemoteDe remote = _TranslationsFrameInterpRemoteDe._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoDe extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Zu wenige Tags? Tag-Verwaltung lästig? Empfiehl dem Creator unser Web-Plugin';
+	@override String get title => 'Einfacher taggen für Creator';
+	@override String get tagline => 'Iwara-Web-Erweiterung für Creator · im Desktop-Browser';
+	@override String get intro => 'Empfiehl es dem Creator – Tags auswählen und ordnen wird viel einfacher.';
+	@override String get fTags => 'Mehrsprachige Tag-Auswahl';
+	@override String get fPublish => 'Schrittweises Veröffentlichen';
+	@override String get fDrafts => 'Entwürfe & Vorlagen';
+	@override String get fWall => 'Werkübersicht';
+	@override String get open => 'Plugin ansehen';
+}
+
+// Path: userRole
+class _TranslationsUserRoleDe extends TranslationsUserRoleEn {
+	_TranslationsUserRoleDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Nutzer';
+	@override String get current => 'Aktuell';
+	@override String get limitedCan => 'Kann kommentieren, im Forum posten und antworten sowie Werke hochladen';
+	@override String get limitedReview => 'Was du postest, wartet auf Moderationsprüfung: Minuten bis Tage';
+	@override String get limitedPromote => 'Der Aufstieg hängt an Kommentaren und Forenantworten: Sind genug freigegeben, wirst du automatisch Nutzer. Videos oder Bilder hochzuladen bringt dich nicht dorthin';
+	@override String get limitedBanned => 'Früher gesperrte Konten landen hier und steigen nicht automatisch auf';
+	@override String get restrictedBasic => 'Nur die grundlegendsten Funktionen';
+	@override String get restrictedNoInteract => 'Keinerlei Interaktion mit anderen Nutzern';
+	@override String get restrictedWho => 'Für gesperrte Konten oder Sonderfälle';
+	@override String get admin => 'Admin';
+	@override String get adminDesc => 'Kann alle Funktionen der Seite nutzen.';
+	@override String get officer => 'Officer';
+	@override String get officerDesc => 'Verwaltet Seiten, Regeln und andere Admin-Funktionen und hat die stärksten Moderationsrechte.';
+	@override String get moderator => 'Moderator';
+	@override String get moderatorDesc => 'Übernimmt die grundlegende Moderation: Nutzer sperren, Beiträge bearbeiten oder entfernen.';
+	@override String get janitor => 'Community-Assistent';
+	@override String get janitorDesc => 'Sieht Seiten, die anderen verborgen sind (etwa private Videos und das Admin-Panel), und kann Verwarnungen aussprechen. Hat außerdem alle Premium-Vorteile.';
+	@override String get limited => 'Eingeschränkt';
+	@override String get restricted => 'Beschränkt';
+}
+
+// Path: donate
+class _TranslationsDonateDe extends TranslationsDonateEn {
+	_TranslationsDonateDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Trinkgeld';
+	@override String title({required Object name}) => '${name} unterstützen';
+	@override String get lead => 'Trinkgeld auf Iwara wird in Wura bezahlt, der Währung der Seite, und über die Website gesendet.';
+	@override String get step1Title => 'Wura besorgen';
+	@override String get step1 => 'Kaufe im Iwara-Shop einen Wura-Gutschein. Der Code kommt per E-Mail.';
+	@override String get step2Title => 'Einlösen';
+	@override String get step2 => 'Löse den Code auf der Website ein, dann erscheint das Guthaben in deiner Wallet.';
+	@override String get step3Title => 'Im Profil Trinkgeld geben';
+	@override String step3({required Object name}) => 'Öffne das Profil von ${name}, tippe auf „Spenden“ und gib Betrag und Nachricht ein.';
+	@override String get whatIsWura => 'Was ist Wura?';
+	@override String get loadFailed => 'Die Erklärung konnte nicht geladen werden. Du findest sie auf der Website.';
+	@override String get openWeb => 'Auf der Website Trinkgeld geben';
+	@override String whyOnlySome({required Object program}) => 'Warum haben nur manche Creator diesen Button? Trinkgeld können nur Creator bekommen, die am ${program} von Iwara teilnehmen. Deshalb erscheint er nur bei ihren Videos, Galerien und Profilen.';
+	@override String get programName => 'Creator-Programm';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerDe extends TranslationsTagPickerEn {
+	_TranslationsTagPickerDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tags';
+	@override String get searchHint => 'Tags suchen';
+	@override String get clearSearch => 'Suche leeren';
+	@override String get translatedShort => 'Üb';
+	@override String get originalShort => 'ID';
+	@override String get showTranslated => 'Übersetzte Namen anzeigen';
+	@override String get showOriginal => 'Originalnamen anzeigen';
+	@override String get browseAll => 'Alle Tags durchsuchen';
+	@override String get browseByGroup => 'Nach Gruppen durchsuchen';
+	@override String get back => 'Zurück';
+	@override String get close => 'Schließen';
+	@override String get recommended => 'Empfohlen';
+	@override String get allGroups => 'Alle Gruppen';
+	@override String get searchTitle => 'Suche';
+	@override String get noMatch => 'Keine passenden Tags';
+	@override String get unknownTag => 'Nicht im Wörterbuch';
+	@override String get exclude => 'Ausschließen';
+	@override String get toInclude => 'Zu „einschließen“ ändern';
+	@override String get toExclude => 'Zu „ausschließen“ ändern';
+	@override String get select => 'Auswählen';
+	@override String get deselect => 'Auswahl aufheben';
+	@override String removeTag({required Object name}) => '${name} entfernen';
+	@override String get modeAll => 'Alle';
+	@override String get modeAny => 'Beliebig';
+	@override String get modeLabel => 'Wie mehrere Tags zutreffen';
+	@override String get clear => 'Leeren';
+	@override String get cancel => 'Abbrechen';
+	@override String get apply => 'Anwenden';
+	@override String get done => 'Fertig';
+	@override String selectedCount({required Object n}) => '${n} ausgewählt';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} von ${limit} belegt';
+	@override String limitReached({required Object limit}) => 'Höchstens ${limit}';
+	@override String get alreadyListed => 'Steht bereits auf der Liste';
+	@override String sameAs({required Object name}) => 'wie ${name}';
+	@override String get otherBlock => 'Sonstige';
+	@override String drillInto({required Object n, required Object name}) => '${n} Tags unter ${name}';
+	@override String get toc => 'Auf dieser Seite';
+	@override String get needCategory => 'Kategorie wählen';
+	@override late final _TranslationsTagPickerHomeDe home = _TranslationsTagPickerHomeDe._(_root);
+	@override late final _TranslationsTagPickerWorkDe work = _TranslationsTagPickerWorkDe._(_root);
+	@override late final _TranslationsTagPickerDisplayDe display = _TranslationsTagPickerDisplayDe._(_root);
+	@override late final _TranslationsTagPickerManageDe manage = _TranslationsTagPickerManageDe._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Werke',
+		'character': 'Figuren',
+		'music': 'Musik',
+		'genre': 'Genres',
+		'appearance': 'Aussehen',
+		'outfit': 'Kleidung',
+		'adult': 'Erwachsene',
+		'creator': 'Ersteller',
+		'format': 'Format',
+		'category': 'Kategorien',
+		'other': 'Sonstige',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Spiele',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Virtuelle Sänger',
+		'work_film_tv': 'Film · TV',
+		'work_other': 'Sonstige',
+		'character_game': 'Spiele',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Virtuelle Sänger',
+		'character_film_tv': 'Film · TV',
+		'character_original': 'Eigene',
+		'character_other': 'Sonstige',
+		'music_song': 'Lieder',
+		'music_artist': 'Künstler · Gruppen',
+		'appearance_hair_eyes': 'Haare · Augen',
+		'appearance_body': 'Körper',
+		'appearance_species': 'Spezies · Tierohren',
+		'appearance_other': 'Sonstige',
+		'outfit_swimwear': 'Bademode',
+		'outfit_underwear': 'Unterwäsche',
+		'outfit_uniform': 'Uniformen',
+		'outfit_traditional': 'Traditionell',
+		'outfit_costume': 'Kostüme',
+		'outfit_accessory': 'Accessoires',
+		'outfit_exposure': 'Bekleidungszustand',
+		'outfit_other': 'Sonstige',
+		'act_sex': 'Sex',
+		'act_oral': 'Oral',
+		'act_anal': 'Anal',
+		'act_masturbation': 'Masturbation',
+		'act_toy': 'Spielzeug',
+		'act_group': 'Gruppe',
+		'act_position': 'Stellungen',
+		'act_other': 'Sonstige Handlungen',
+		'fetish_relationship': 'Beziehungen',
+		'fetish_domination': 'Dominanz',
+		'fetish_body': 'Körper',
+		'fetish_fluid': 'Flüssigkeiten',
+		'fetish_monster': 'Monster',
+		'fetish_other': 'Sonstige Fetische',
+		'genre_dance': 'Tanz',
+		'genre_story': 'Handlung',
+		'genre_music_video': 'MV · Covers',
+		'genre_animation': 'Stil · Animation',
+		'genre_parody': 'Parodie',
+		'genre_setting': 'Schauplätze · Feiertage',
+		'genre_other': 'Sonstige',
+		'format_quality': 'Qualität',
+		'format_orientation': 'Seitenverhältnis',
+		'format_camera': 'Kamera · Perspektive',
+		'format_vr': 'VR',
+		'format_tool': 'Werkzeuge',
+		'format_other': 'Sonstige',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorDe extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Die fertige Datei konnte nicht gespeichert werden';
 	@override String get sourceMissing => 'Die Videodatei existiert nicht mehr';
 	@override String get backgrounded => 'Unterbrochen, weil die App im Hintergrund war – startet neu, sobald du zurückkehrst';
+	@override String get remoteUnreachable => 'Der interpolierende Computer ist nicht erreichbar';
+	@override String get remoteUnauthorized => 'Der Computer hat die Kopplung widerrufen. Bitte neu koppeln.';
+	@override String get remoteRejected => 'Der Computer konnte dieses Video nicht verarbeiten';
+	@override String get remoteCancelled => 'Auf dem Computer abgebrochen';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentDe extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'Die Frame-Interpolation ist auf diesem Gerät nicht verfügbar';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteDe extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Auf dem Computer interpolieren';
+	@override String get title => 'Frame-Interpolation im LAN';
+	@override String get preferRemote => 'Computer verwenden';
+	@override String get unpair => 'Entkoppeln';
+	@override String unpairConfirm({required Object name}) => 'Von „${name}" entkoppeln? Die Interpolation läuft dann auf diesem Gerät.';
+	@override String get myComputer => 'Mein Computer';
+	@override String get address => 'Adresse';
+	@override String get nearby => 'Computer in der Nähe';
+	@override String get manualAdd => 'Adresse eingeben';
+	@override String get addressHint => 'z. B. 192.168.1.5:47821';
+	@override String get addressInvalid => 'Ungültige Adresse';
+	@override String get probeFailed => 'Unter dieser Adresse wurde kein Interpolationsdienst gefunden';
+	@override String get pairTooMany => 'Zu viele Versuche. Warte kurz und nutze den neuen Code auf dem Computer.';
+	@override String get pairUnreachable => 'Dieser Computer ist nicht erreichbar';
+	@override String get pairError => 'Kopplung fehlgeschlagen';
+	@override String get hostTitle => 'Frame-Interpolationsdienst im LAN';
+	@override String hostStartFailed({required Object error}) => 'Der Dienst konnte nicht starten: ${error}';
+	@override String get pairingCode => 'Kopplungscode';
+	@override String get firewallHint => 'Wenn Handys diesen Computer nicht finden, prüfe, ob die Firewall diese App zulässt, oder gib eine der Adressen oben am Handy ein.';
+	@override String get pairedDevices => 'Gekoppelte Handys';
+	@override String get revoke => 'Widerrufen';
+	@override String revokeConfirm({required Object name}) => '„${name}" kann diesem Computer dann keine Aufgaben mehr senden, bis es erneut gekoppelt wird.';
+	@override String get thisDevice => 'Dieses Gerät';
+	@override String get online => 'Online';
+	@override String get offline => 'Nicht erreichbar';
+	@override String get troubleshoot => 'Computer nicht gefunden?';
+	@override String get checkSameWifi => 'Handy und Computer im selben WLAN';
+	@override String get checkVpn => 'VPN oder Proxy auf dem Handy aus';
+	@override String get checkFirewall => 'Computer-Firewall erlaubt diese App';
+	@override String get checkRouter => 'Router: keine AP-Isolation, kein Gastnetz';
+	@override String pairedAt({required Object time}) => 'Gekoppelt am ${time}';
+	@override String get copyAddress => 'Adresse kopieren';
+	@override String get firstUseHostTitle => 'Telefone diesen Computer zur Interpolation nutzen lassen?';
+	@override String get firstUseHostBody => 'Mit dem Frame-Interpolationsdienst im LAN können Telefone im selben WLAN die Interpolation an diesen Computer abgeben – viel schneller als auf dem Telefon. Du kannst ihn jederzeit unter Einstellungen › Frame-Interpolation im LAN ausschalten.';
+	@override String get firstUseHostAction => 'Einschalten';
+	@override String get firstUseNotNow => 'Nicht jetzt';
+	@override String get firstUseClientTitle => 'Computer für die Interpolation nutzen?';
+	@override String get firstUseClientBody => 'Interpolation auf dem Telefon ist langsam, ein Video kann lange dauern. Hat ein Computer im selben WLAN diese App, kann er die Arbeit übernehmen.';
+	@override String get firstUseClientLocal => 'Auf dem Telefon';
+	@override String get firstUseClientConnect => 'Computer verbinden';
+	@override String get checkDesktopService => 'Öffne diese App auf dem Computer, gehe zu Einstellungen › Frame-Interpolation im LAN und schalte den Frame-Interpolationsdienst im LAN ein';
+	@override String get hostHelpTitle => 'Wozu ist diese Seite?';
+	@override String get hostHelpWhat => 'Handys im selben WLAN können die Frame-Interpolation an diesen Computer abgeben. Hier geht es viel schneller, und das Handy bleibt kühl.';
+	@override String get hostHelpStep1 => 'Schalte hier den „Frame-Interpolationsdienst im LAN“ ein';
+	@override String get hostHelpStep2 => 'Öffne am Handy Einstellungen › Frame-Interpolation im LAN, tippe auf diesen Computer und gib den hier angezeigten Kopplungscode ein';
+	@override String get hostHelpStep3 => 'Danach läuft jede am Handy gestartete Interpolation auf diesem Computer, und das Handy holt das Ergebnis automatisch ab';
+	@override String get hostHelpKeepOpen => 'Lass die App währenddessen laufen. Handy und Computer müssen im selben WLAN sein.';
+	@override String fromDevice({required Object name}) => 'Von ${name}';
+	@override String uploading({required Object percent}) => 'Wird an Computer gesendet · ${percent}%';
+	@override String queued({required Object count}) => 'Auf Computer in Warteschlange · ${count} davor';
+	@override String get remotePreparing => 'Computer bereitet vor…';
+	@override String processing({required Object percent, required Object speed}) => 'Wird auf Computer verarbeitet · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'Ergebnis wird abgerufen · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeDe extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Favoriten';
+	@override String get recent => 'Zuletzt';
+	@override String get used => 'Schon verwendet';
+	@override String get sens => 'Sensibel';
+	@override String get folderTop => 'Tags in diesem Ordner';
+	@override String get hot => 'Beliebt';
+	@override String get mine => 'Meine Favoriten';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkDe extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Figuren';
+	@override String get sequels => 'Teile · Fortsetzungen';
+	@override String get others => 'Sonstige';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayDe extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Tag-Aktionen';
+	@override String get watch => 'Ansehen';
+	@override String get favorite => 'Favorit';
+	@override String get block => 'Sperren';
+	@override String get copy => 'Kopieren';
+	@override String watchTag({required Object name}) => 'Videos mit ${name} ansehen';
+	@override String get addFavorite => 'Zu Favoriten hinzufügen';
+	@override String get removeFavorite => 'Aus Favoriten entfernen';
+	@override String get blockTag => 'Diesen Tag sperren';
+	@override String get copyId => 'Originalnamen kopieren';
+	@override String copied({required Object id}) => '${id} kopiert';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageDe extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Tags sperren';
+	@override String get add => 'Hinzufügen';
+	@override String get replaceTitle => 'Tag ersetzen';
+	@override String get replace => 'Ersetzen';
+	@override String get details => 'Details';
+	@override String get unblockTag => 'Diesen Tag entsperren';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5547,6 +5868,10 @@ extension on TranslationsDe {
 			'common.publishedAt' => 'Veröffentlicht am',
 			'common.externalVideo' => 'Externes Video',
 			'common.originalText' => 'Originaltext',
+			'common.translatedTag' => 'Übersetzt',
+			'common.translationText' => 'Übersetzung',
+			'common.alreadyInTargetLanguage' => 'Bereits in der Zielsprache',
+			'common.translatingShort' => 'Wird übersetzt',
 			'common.showOriginalText' => 'Originaltext anzeigen',
 			'common.showProcessedText' => 'Verarbeiteten Text anzeigen',
 			'common.preview' => 'Vorschau',
@@ -5852,12 +6177,12 @@ extension on TranslationsDe {
 			'settings.basicSettings' => 'Grundeinstellungen',
 			'settings.personalizedSettings' => 'Personalisierte Einstellungen',
 			'settings.otherSettings' => 'Weitere Einstellungen',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Suchkonfiguration',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Diese Konfiguration legt fest, ob beim erneuten Abspielen von Videos die vorherige Konfiguration verwendet wird.',
 			'settings.playControl' => 'Wiedergabesteuerung',
 			'settings.playbackSpeedSettings' => 'Wiedergabe & Geschwindigkeit',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Wiedergabeverhalten',
 			'settings.enhancementSettings' => 'Kino & Verbesserungen',
 			'settings.fastForwardTime' => 'Vorspulzeit',
@@ -6010,7 +6335,7 @@ extension on TranslationsDe {
 			'settings.disableForumReplyQuote' => 'Zitat von Forumantworten deaktivieren',
 			'settings.disableForumReplyQuoteDesc' => 'Das Mitführen von Informationen zum beantworteten Beitrag beim Antworten im Forum deaktivieren',
 			'settings.theaterMode' => 'Kinomodus',
-			'settings.theaterModeDesc' => 'Nach dem Öffnen wird der Player-Hintergrund auf die unscharfe Version des Videocovers gesetzt',
+			'settings.theaterModeDesc' => 'Die schwarzen Ränder um das Video leuchten sanft in den Farben des aktuellen Bildes und folgen dem Video',
 			'settings.appLinks' => 'App-Links',
 			'settings.defaultBrowser' => 'Standardbrowser',
 			'settings.defaultBrowserDesc' => 'Bitte öffnen Sie in den Systemeinstellungen den Eintrag für die Standard-Linkkonfiguration und fügen Sie den Link zur Website iwara.tv hinzu',
@@ -6020,18 +6345,12 @@ extension on TranslationsDe {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6370,10 +6689,10 @@ extension on TranslationsDe {
 			'settings.keybinding.actionGalleryPlayPause' => 'Wiedergabe / Pause',
 			'settings.keybinding.actionGallerySeekBackward' => 'Zurückspulen',
 			'settings.keybinding.actionGallerySeekForward' => 'Vorspulen',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Stummschaltung umschalten',
 			'settings.keybinding.actionPlayPause' => 'Wiedergabe / Pause',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Geschwindigkeit erhöhen',
 			'settings.keybinding.actionSpeedDown' => 'Geschwindigkeit verringern',
 			'settings.keybinding.actionSeekForward' => 'Vorspulen',
@@ -6884,10 +7203,10 @@ extension on TranslationsDe {
 			'videoDetail.gestureGuide.quest.still' => 'Stehende Illustration',
 			'videoDetail.gestureGuide.quest.done' => 'Verstanden, weiter',
 			'videoDetail.gestureGuide.quest.leftController' => 'Linke Hand',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Rechte Hand',
 			'videoDetail.gestureGuide.quest.trigger' => 'Zeigefinger-Auslöser',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'Greiftaste',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'Beide Greiftasten',
 			'videoDetail.gestureGuide.quest.stick' => 'Daumenstick',
@@ -7071,7 +7390,6 @@ extension on TranslationsDe {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara-spezifische Markdown-Syntax',
 			'markdown.internalLink' => 'Interner Link',
 			'markdown.supportAutoConvertLinkBelow' => 'Automatische Umwandlung der folgenden Links wird unterstützt:',
-			'markdown.convertLinkExample' => '🎬 Videolink\n🖼️ Bildlink\n👤 Benutzerlink\n📌 Forum-Link\n🎵 Playlist-Link\n💬 Themenlink',
 			'markdown.mentionUser' => 'Benutzer erwähnen',
 			'markdown.mentionUserDescription' => 'Geben Sie @ gefolgt vom Benutzernamen ein; dies wird automatisch in einen Benutzerlink umgewandelt',
 			'markdown.markdownBasicSyntax' => 'Markdown-Grundsyntax',
@@ -7398,11 +7716,11 @@ extension on TranslationsDe {
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -7912,11 +8230,11 @@ extension on TranslationsDe {
 			'translation.fallbackTranslationFailed' => 'Rückfall auf die normale Übersetzung ist ebenfalls fehlgeschlagen',
 			'translation.translationSettings' => 'Übersetzungseinstellungen',
 			'translation.enableGoogleTranslation' => 'Google-Übersetzung aktivieren',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Denkt nach...',
 			'translation.thoughtProcess' => 'Denkprozess',
 			'translation.modelCompatibility' => 'Modellkompatibilität',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => 'Anfrageparameter für moderne Modelle wie Reasoning-Modelle (o1/o3, DeepSeek-R1, QwQ) anpassen',
 			'translation.reasoningModel' => 'Reasoning-Modell',
 			'translation.reasoningModelDescription' => 'Für o1/o3, DeepSeek-R1, QwQ usw. Faltet den Prompt in die Benutzernachricht, lässt temperature weg und verwendet max_completion_tokens',
@@ -7996,8 +8314,7 @@ extension on TranslationsDe {
 			'displaySettings.customNavigationOrderDesc' => 'Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an',
 			'displaySettings.mediaCardSettings' => 'Medienkarten',
 			'displaySettings.followingMarkTitle' => 'Gefolgte Ersteller markieren',
-			'displaySettings.followingMarkDesc' => 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)',
-			'displaySettings.followingMarkTag' => 'Folge ich',
+			'displaySettings.followingMarkDesc' => 'Personen, denen du folgst, bekommen ein Häkchen am Avatar, Spezial-Follows einen Stern. Auf der Abo-Seite nur Sterne, auf Erstellerseiten nicht beim Ersteller selbst',
 			'layoutSettings.title' => 'Layout-Einstellungen',
 			'layoutSettings.descriptionTitle' => 'Beschreibung der Layout-Konfiguration',
 			'layoutSettings.descriptionContent' => 'Die Konfiguration hier bestimmt die Anzahl der Spalten, die in den Video- und Galerielisten angezeigt werden. Sie können den automatischen Modus wählen, damit das System anhand der Bildschirmbreite automatisch anpasst, oder den manuellen Modus, um die Spaltenzahl festzulegen.',
@@ -8426,12 +8743,12 @@ extension on TranslationsDe {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Wenn Sie nicht zustimmen, können Sie die App nicht verwenden',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Diese Einstellungen können jederzeit in den Einstellungen geändert werden',
 			'firstTimeSetup.common.previousStep' => 'Vorheriger Schritt',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Nächster Schritt',
 			'firstTimeSetup.common.finishSetup' => 'Einrichtung abschließen',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Bitte stimmen Sie zuerst der Nutzungsvereinbarung und den Community-Regeln zu',
 			'proxyHelper.systemProxyDetected' => 'Systemproxy erkannt',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'Kopiert',
 			'proxyHelper.copy' => 'Kopieren',
 			'tagSelector.selectTags' => 'Tags auswählen',
@@ -8940,12 +9257,12 @@ extension on TranslationsDe {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9123,6 +9440,8 @@ extension on TranslationsDe {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Kontextlänge',
+			'ai.contextWindowUnknown' => 'Nicht im Katalog – siehe Modelldoku',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9271,10 +9590,241 @@ extension on TranslationsDe {
 			'frameInterp.error.finalizeFailed' => 'Die fertige Datei konnte nicht gespeichert werden',
 			'frameInterp.error.sourceMissing' => 'Die Videodatei existiert nicht mehr',
 			'frameInterp.error.backgrounded' => 'Unterbrochen, weil die App im Hintergrund war – startet neu, sobald du zurückkehrst',
+			'frameInterp.error.remoteUnreachable' => 'Der interpolierende Computer ist nicht erreichbar',
+			'frameInterp.error.remoteUnauthorized' => 'Der Computer hat die Kopplung widerrufen. Bitte neu koppeln.',
+			'frameInterp.error.remoteRejected' => 'Der Computer konnte dieses Video nicht verarbeiten',
+			'frameInterp.error.remoteCancelled' => 'Auf dem Computer abgebrochen',
 			'frameInterp.notification.title' => 'Frame-Interpolation läuft',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Frame-Interpolation läuft · ${count} in der Warteschlange',
 			'frameInterp.notification.waiting' => 'Wartet auf Start',
 			'frameInterp.component.unsupported' => 'Die Frame-Interpolation ist auf diesem Gerät nicht verfügbar',
+			'frameInterp.remote.entry' => 'Auf dem Computer interpolieren',
+			'frameInterp.remote.title' => 'Frame-Interpolation im LAN',
+			'frameInterp.remote.preferRemote' => 'Computer verwenden',
+			'frameInterp.remote.unpair' => 'Entkoppeln',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Von „${name}" entkoppeln? Die Interpolation läuft dann auf diesem Gerät.',
+			'frameInterp.remote.myComputer' => 'Mein Computer',
+			'frameInterp.remote.address' => 'Adresse',
+			'frameInterp.remote.nearby' => 'Computer in der Nähe',
+			'frameInterp.remote.manualAdd' => 'Adresse eingeben',
+			'frameInterp.remote.addressHint' => 'z. B. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Ungültige Adresse',
+			'frameInterp.remote.probeFailed' => 'Unter dieser Adresse wurde kein Interpolationsdienst gefunden',
+			'frameInterp.remote.pairTooMany' => 'Zu viele Versuche. Warte kurz und nutze den neuen Code auf dem Computer.',
+			'frameInterp.remote.pairUnreachable' => 'Dieser Computer ist nicht erreichbar',
+			'frameInterp.remote.pairError' => 'Kopplung fehlgeschlagen',
+			'frameInterp.remote.hostTitle' => 'Frame-Interpolationsdienst im LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Der Dienst konnte nicht starten: ${error}',
+			'frameInterp.remote.pairingCode' => 'Kopplungscode',
+			'frameInterp.remote.firewallHint' => 'Wenn Handys diesen Computer nicht finden, prüfe, ob die Firewall diese App zulässt, oder gib eine der Adressen oben am Handy ein.',
+			'frameInterp.remote.pairedDevices' => 'Gekoppelte Handys',
+			'frameInterp.remote.revoke' => 'Widerrufen',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '„${name}" kann diesem Computer dann keine Aufgaben mehr senden, bis es erneut gekoppelt wird.',
+			'frameInterp.remote.thisDevice' => 'Dieses Gerät',
+			'frameInterp.remote.online' => 'Online',
+			'frameInterp.remote.offline' => 'Nicht erreichbar',
+			'frameInterp.remote.troubleshoot' => 'Computer nicht gefunden?',
+			'frameInterp.remote.checkSameWifi' => 'Handy und Computer im selben WLAN',
+			'frameInterp.remote.checkVpn' => 'VPN oder Proxy auf dem Handy aus',
+			'frameInterp.remote.checkFirewall' => 'Computer-Firewall erlaubt diese App',
+			'frameInterp.remote.checkRouter' => 'Router: keine AP-Isolation, kein Gastnetz',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Gekoppelt am ${time}',
+			'frameInterp.remote.copyAddress' => 'Adresse kopieren',
+			'frameInterp.remote.firstUseHostTitle' => 'Telefone diesen Computer zur Interpolation nutzen lassen?',
+			'frameInterp.remote.firstUseHostBody' => 'Mit dem Frame-Interpolationsdienst im LAN können Telefone im selben WLAN die Interpolation an diesen Computer abgeben – viel schneller als auf dem Telefon. Du kannst ihn jederzeit unter Einstellungen › Frame-Interpolation im LAN ausschalten.',
+			'frameInterp.remote.firstUseHostAction' => 'Einschalten',
+			'frameInterp.remote.firstUseNotNow' => 'Nicht jetzt',
+			'frameInterp.remote.firstUseClientTitle' => 'Computer für die Interpolation nutzen?',
+			'frameInterp.remote.firstUseClientBody' => 'Interpolation auf dem Telefon ist langsam, ein Video kann lange dauern. Hat ein Computer im selben WLAN diese App, kann er die Arbeit übernehmen.',
+			'frameInterp.remote.firstUseClientLocal' => 'Auf dem Telefon',
+			'frameInterp.remote.firstUseClientConnect' => 'Computer verbinden',
+			'frameInterp.remote.checkDesktopService' => 'Öffne diese App auf dem Computer, gehe zu Einstellungen › Frame-Interpolation im LAN und schalte den Frame-Interpolationsdienst im LAN ein',
+			'frameInterp.remote.hostHelpTitle' => 'Wozu ist diese Seite?',
+			'frameInterp.remote.hostHelpWhat' => 'Handys im selben WLAN können die Frame-Interpolation an diesen Computer abgeben. Hier geht es viel schneller, und das Handy bleibt kühl.',
+			'frameInterp.remote.hostHelpStep1' => 'Schalte hier den „Frame-Interpolationsdienst im LAN“ ein',
+			'frameInterp.remote.hostHelpStep2' => 'Öffne am Handy Einstellungen › Frame-Interpolation im LAN, tippe auf diesen Computer und gib den hier angezeigten Kopplungscode ein',
+			'frameInterp.remote.hostHelpStep3' => 'Danach läuft jede am Handy gestartete Interpolation auf diesem Computer, und das Handy holt das Ergebnis automatisch ab',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Lass die App währenddessen laufen. Handy und Computer müssen im selben WLAN sein.',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Von ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Wird an Computer gesendet · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Auf Computer in Warteschlange · ${count} davor',
+			'frameInterp.remote.remotePreparing' => 'Computer bereitet vor…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Wird auf Computer verarbeitet · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Ergebnis wird abgerufen · ${percent}%',
+			'tagsPromo.line' => 'Zu wenige Tags? Tag-Verwaltung lästig? Empfiehl dem Creator unser Web-Plugin',
+			'tagsPromo.title' => 'Einfacher taggen für Creator',
+			'tagsPromo.tagline' => 'Iwara-Web-Erweiterung für Creator · im Desktop-Browser',
+			'tagsPromo.intro' => 'Empfiehl es dem Creator – Tags auswählen und ordnen wird viel einfacher.',
+			'tagsPromo.fTags' => 'Mehrsprachige Tag-Auswahl',
+			'tagsPromo.fPublish' => 'Schrittweises Veröffentlichen',
+			'tagsPromo.fDrafts' => 'Entwürfe & Vorlagen',
+			'tagsPromo.fWall' => 'Werkübersicht',
+			'tagsPromo.open' => 'Plugin ansehen',
+			'userRole.user' => 'Nutzer',
+			'userRole.current' => 'Aktuell',
+			'userRole.limitedCan' => 'Kann kommentieren, im Forum posten und antworten sowie Werke hochladen',
+			'userRole.limitedReview' => 'Was du postest, wartet auf Moderationsprüfung: Minuten bis Tage',
+			'userRole.limitedPromote' => 'Der Aufstieg hängt an Kommentaren und Forenantworten: Sind genug freigegeben, wirst du automatisch Nutzer. Videos oder Bilder hochzuladen bringt dich nicht dorthin',
+			'userRole.limitedBanned' => 'Früher gesperrte Konten landen hier und steigen nicht automatisch auf',
+			'userRole.restrictedBasic' => 'Nur die grundlegendsten Funktionen',
+			'userRole.restrictedNoInteract' => 'Keinerlei Interaktion mit anderen Nutzern',
+			'userRole.restrictedWho' => 'Für gesperrte Konten oder Sonderfälle',
+			'userRole.admin' => 'Admin',
+			'userRole.adminDesc' => 'Kann alle Funktionen der Seite nutzen.',
+			'userRole.officer' => 'Officer',
+			'userRole.officerDesc' => 'Verwaltet Seiten, Regeln und andere Admin-Funktionen und hat die stärksten Moderationsrechte.',
+			'userRole.moderator' => 'Moderator',
+			'userRole.moderatorDesc' => 'Übernimmt die grundlegende Moderation: Nutzer sperren, Beiträge bearbeiten oder entfernen.',
+			'userRole.janitor' => 'Community-Assistent',
+			'userRole.janitorDesc' => 'Sieht Seiten, die anderen verborgen sind (etwa private Videos und das Admin-Panel), und kann Verwarnungen aussprechen. Hat außerdem alle Premium-Vorteile.',
+			'userRole.limited' => 'Eingeschränkt',
+			'userRole.restricted' => 'Beschränkt',
+			'donate.button' => 'Trinkgeld',
+			'donate.title' => ({required Object name}) => '${name} unterstützen',
+			'donate.lead' => 'Trinkgeld auf Iwara wird in Wura bezahlt, der Währung der Seite, und über die Website gesendet.',
+			'donate.step1Title' => 'Wura besorgen',
+			'donate.step1' => 'Kaufe im Iwara-Shop einen Wura-Gutschein. Der Code kommt per E-Mail.',
+			'donate.step2Title' => 'Einlösen',
+			'donate.step2' => 'Löse den Code auf der Website ein, dann erscheint das Guthaben in deiner Wallet.',
+			'donate.step3Title' => 'Im Profil Trinkgeld geben',
+			'donate.step3' => ({required Object name}) => 'Öffne das Profil von ${name}, tippe auf „Spenden“ und gib Betrag und Nachricht ein.',
+			'donate.whatIsWura' => 'Was ist Wura?',
+			'donate.loadFailed' => 'Die Erklärung konnte nicht geladen werden. Du findest sie auf der Website.',
+			'donate.openWeb' => 'Auf der Website Trinkgeld geben',
+			'donate.whyOnlySome' => ({required Object program}) => 'Warum haben nur manche Creator diesen Button? Trinkgeld können nur Creator bekommen, die am ${program} von Iwara teilnehmen. Deshalb erscheint er nur bei ihren Videos, Galerien und Profilen.',
+			'donate.programName' => 'Creator-Programm',
+			'tagPicker.title' => 'Tags',
+			'tagPicker.searchHint' => 'Tags suchen',
+			'tagPicker.clearSearch' => 'Suche leeren',
+			'tagPicker.translatedShort' => 'Üb',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Übersetzte Namen anzeigen',
+			'tagPicker.showOriginal' => 'Originalnamen anzeigen',
+			'tagPicker.browseAll' => 'Alle Tags durchsuchen',
+			'tagPicker.browseByGroup' => 'Nach Gruppen durchsuchen',
+			'tagPicker.back' => 'Zurück',
+			'tagPicker.close' => 'Schließen',
+			'tagPicker.recommended' => 'Empfohlen',
+			'tagPicker.allGroups' => 'Alle Gruppen',
+			'tagPicker.searchTitle' => 'Suche',
+			'tagPicker.noMatch' => 'Keine passenden Tags',
+			'tagPicker.unknownTag' => 'Nicht im Wörterbuch',
+			'tagPicker.exclude' => 'Ausschließen',
+			'tagPicker.toInclude' => 'Zu „einschließen“ ändern',
+			'tagPicker.toExclude' => 'Zu „ausschließen“ ändern',
+			'tagPicker.select' => 'Auswählen',
+			'tagPicker.deselect' => 'Auswahl aufheben',
+			'tagPicker.removeTag' => ({required Object name}) => '${name} entfernen',
+			'tagPicker.modeAll' => 'Alle',
+			'tagPicker.modeAny' => 'Beliebig',
+			'tagPicker.modeLabel' => 'Wie mehrere Tags zutreffen',
+			'tagPicker.clear' => 'Leeren',
+			'tagPicker.cancel' => 'Abbrechen',
+			'tagPicker.apply' => 'Anwenden',
+			'tagPicker.done' => 'Fertig',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} ausgewählt',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} von ${limit} belegt',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Höchstens ${limit}',
+			'tagPicker.alreadyListed' => 'Steht bereits auf der Liste',
+			'tagPicker.sameAs' => ({required Object name}) => 'wie ${name}',
+			'tagPicker.otherBlock' => 'Sonstige',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} Tags unter ${name}',
+			'tagPicker.toc' => 'Auf dieser Seite',
+			'tagPicker.needCategory' => 'Kategorie wählen',
+			'tagPicker.home.pool' => 'Favoriten',
+			'tagPicker.home.recent' => 'Zuletzt',
+			'tagPicker.home.used' => 'Schon verwendet',
+			'tagPicker.home.sens' => 'Sensibel',
+			'tagPicker.home.folderTop' => 'Tags in diesem Ordner',
+			'tagPicker.home.hot' => 'Beliebt',
+			'tagPicker.home.mine' => 'Meine Favoriten',
+			'tagPicker.work.characters' => 'Figuren',
+			'tagPicker.work.sequels' => 'Teile · Fortsetzungen',
+			'tagPicker.work.others' => 'Sonstige',
+			'tagPicker.display.actions' => 'Tag-Aktionen',
+			'tagPicker.display.watch' => 'Ansehen',
+			'tagPicker.display.favorite' => 'Favorit',
+			'tagPicker.display.block' => 'Sperren',
+			'tagPicker.display.copy' => 'Kopieren',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Videos mit ${name} ansehen',
+			'tagPicker.display.addFavorite' => 'Zu Favoriten hinzufügen',
+			'tagPicker.display.removeFavorite' => 'Aus Favoriten entfernen',
+			'tagPicker.display.blockTag' => 'Diesen Tag sperren',
+			'tagPicker.display.copyId' => 'Originalnamen kopieren',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} kopiert',
+			'tagPicker.manage.blockTitle' => 'Tags sperren',
+			'tagPicker.manage.add' => 'Hinzufügen',
+			'tagPicker.manage.replaceTitle' => 'Tag ersetzen',
+			'tagPicker.manage.replace' => 'Ersetzen',
+			'tagPicker.manage.details' => 'Details',
+			'tagPicker.manage.unblockTag' => 'Diesen Tag entsperren',
+			'tagPicker.groups.work' => 'Werke',
+			'tagPicker.groups.character' => 'Figuren',
+			'tagPicker.groups.music' => 'Musik',
+			'tagPicker.groups.genre' => 'Genres',
+			'tagPicker.groups.appearance' => 'Aussehen',
+			'tagPicker.groups.outfit' => 'Kleidung',
+			'tagPicker.groups.adult' => 'Erwachsene',
+			'tagPicker.groups.creator' => 'Ersteller',
+			'tagPicker.groups.format' => 'Format',
+			'tagPicker.groups.category' => 'Kategorien',
+			'tagPicker.groups.other' => 'Sonstige',
+			'tagPicker.subs.work_game' => 'Spiele',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Virtuelle Sänger',
+			'tagPicker.subs.work_film_tv' => 'Film · TV',
+			'tagPicker.subs.work_other' => 'Sonstige',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Spiele',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Virtuelle Sänger',
+			'tagPicker.subs.character_film_tv' => 'Film · TV',
+			'tagPicker.subs.character_original' => 'Eigene',
+			'tagPicker.subs.character_other' => 'Sonstige',
+			'tagPicker.subs.music_song' => 'Lieder',
+			'tagPicker.subs.music_artist' => 'Künstler · Gruppen',
+			'tagPicker.subs.appearance_hair_eyes' => 'Haare · Augen',
+			'tagPicker.subs.appearance_body' => 'Körper',
+			'tagPicker.subs.appearance_species' => 'Spezies · Tierohren',
+			'tagPicker.subs.appearance_other' => 'Sonstige',
+			'tagPicker.subs.outfit_swimwear' => 'Bademode',
+			'tagPicker.subs.outfit_underwear' => 'Unterwäsche',
+			'tagPicker.subs.outfit_uniform' => 'Uniformen',
+			'tagPicker.subs.outfit_traditional' => 'Traditionell',
+			'tagPicker.subs.outfit_costume' => 'Kostüme',
+			'tagPicker.subs.outfit_accessory' => 'Accessoires',
+			'tagPicker.subs.outfit_exposure' => 'Bekleidungszustand',
+			'tagPicker.subs.outfit_other' => 'Sonstige',
+			'tagPicker.subs.act_sex' => 'Sex',
+			'tagPicker.subs.act_oral' => 'Oral',
+			'tagPicker.subs.act_anal' => 'Anal',
+			'tagPicker.subs.act_masturbation' => 'Masturbation',
+			'tagPicker.subs.act_toy' => 'Spielzeug',
+			'tagPicker.subs.act_group' => 'Gruppe',
+			'tagPicker.subs.act_position' => 'Stellungen',
+			'tagPicker.subs.act_other' => 'Sonstige Handlungen',
+			'tagPicker.subs.fetish_relationship' => 'Beziehungen',
+			'tagPicker.subs.fetish_domination' => 'Dominanz',
+			'tagPicker.subs.fetish_body' => 'Körper',
+			'tagPicker.subs.fetish_fluid' => 'Flüssigkeiten',
+			'tagPicker.subs.fetish_monster' => 'Monster',
+			'tagPicker.subs.fetish_other' => 'Sonstige Fetische',
+			'tagPicker.subs.genre_dance' => 'Tanz',
+			'tagPicker.subs.genre_story' => 'Handlung',
+			'tagPicker.subs.genre_music_video' => 'MV · Covers',
+			'tagPicker.subs.genre_animation' => 'Stil · Animation',
+			'tagPicker.subs.genre_parody' => 'Parodie',
+			'tagPicker.subs.genre_setting' => 'Schauplätze · Feiertage',
+			'tagPicker.subs.genre_other' => 'Sonstige',
+			'tagPicker.subs.format_quality' => 'Qualität',
+			'tagPicker.subs.format_orientation' => 'Seitenverhältnis',
+			'tagPicker.subs.format_camera' => 'Kamera · Perspektive',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Werkzeuge',
+			'tagPicker.subs.format_other' => 'Sonstige',
 			_ => null,
 		};
 	}

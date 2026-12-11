@@ -103,6 +103,10 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override late final _TranslationsPagedSearchZhTw pagedSearch = _TranslationsPagedSearchZhTw._(_root);
 	@override late final _TranslationsPollZhTw poll = _TranslationsPollZhTw._(_root);
 	@override late final _TranslationsFrameInterpZhTw frameInterp = _TranslationsFrameInterpZhTw._(_root);
+	@override late final _TranslationsTagsPromoZhTw tagsPromo = _TranslationsTagsPromoZhTw._(_root);
+	@override late final _TranslationsUserRoleZhTw userRole = _TranslationsUserRoleZhTw._(_root);
+	@override late final _TranslationsDonateZhTw donate = _TranslationsDonateZhTw._(_root);
+	@override late final _TranslationsTagPickerZhTw tagPicker = _TranslationsTagPickerZhTw._(_root);
 }
 
 // Path: personalProfile
@@ -354,6 +358,10 @@ class _TranslationsCommonZhTw extends TranslationsCommonEn {
 	@override String get imageQualityOriginal => '原畫';
 	@override String get externalVideo => '站外影片';
 	@override String get originalText => '原文';
+	@override String get translatedTag => '已翻譯';
+	@override String get translationText => '譯文';
+	@override String get alreadyInTargetLanguage => '已經是目標語言，無需翻譯';
+	@override String get translatingShort => '翻譯中';
 	@override String get showOriginalText => '顯示原始文字';
 	@override String get showProcessedText => '顯示處理後文字';
 	@override String get preview => '預覽';
@@ -856,7 +864,7 @@ class _TranslationsSettingsZhTw extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => '停用論壇回覆引用';
 	@override String get disableForumReplyQuoteDesc => '停用論壇回覆時攜帶被回覆樓層資訊';
 	@override String get theaterMode => '劇院模式';
-	@override String get theaterModeDesc => '開啟後，播放器背景會被設定為影片封面的模糊版本';
+	@override String get theaterModeDesc => '畫面四周的黑邊會透出目前畫面的柔光，隨影片變化';
 	@override String get appLinks => '應用連結';
 	@override String get defaultBrowser => '預設瀏覽';
 	@override String get defaultBrowserDesc => '請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結';
@@ -866,18 +874,12 @@ class _TranslationsSettingsZhTw extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => '自動';
 	@override String get glassQualityAutoDesc => '依據影格耗時調整畫質，折射效果可能隨之變化';
 	@override String get glassQualityStandard => '流暢';
-	@override String get glassQualityStandardDesc => '輕量玻璃，保留高光並優先保持流暢';
 	@override String get glassQualityPremium => '完整折射';
-	@override String get glassQualityPremiumDesc => '固定使用完整透鏡，GPU 開銷較高；桌面平台使用輕量效果';
-	@override String get glassQualityCurrent => '目前生效';
-	@override String get glassChromeParametersDesc => '導覽玻璃參數即時套用至頂部膠囊、按鈕與底欄';
 	@override String get glassPreview => '預覽';
-	@override String get glassPremiumOnly => '僅在「完整折射」畫質下生效';
-	@override String get glassSaturationNeedsBlur => '「流暢」畫質下需背景模糊大於 0 才生效';
 	@override String get glassOpacity => '不透明度';
 	@override String get glassBlur => '背景模糊（sigma）';
-	@override String get glassBlurDesc => '0 保持背景清晰；模糊會增加一次渲染，可能降低流暢度';
-	@override String get glassAdvancedParameters => '導覽玻璃進階參數';
+	@override String get glassTargetNav => '導航';
+	@override String get glassTargetMenu => '選單';
 	@override String get glassThickness => '透鏡厚度';
 	@override String get glassRefractiveIndex => '折射率';
 	@override String get glassLightIntensity => '高光強度';
@@ -1475,7 +1477,6 @@ class _TranslationsMarkdownZhTw extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 專用語法';
 	@override String get internalLink => '站內連結';
 	@override String get supportAutoConvertLinkBelow => '支援自動轉換以下類型的連結：';
-	@override String get convertLinkExample => '🎬 影片連結\n🖼️ 圖片連結\n👤 使用者連結\n📌 論壇連結\n🎵 播放列錶連結\n💬 帖子連結';
 	@override String get mentionUser => '提及使用者';
 	@override String get mentionUserDescription => '輸入@後跟使用者名稱，將自動轉換為使用者連結';
 	@override String get markdownBasicSyntax => 'Markdown 基本語法';
@@ -2320,8 +2321,7 @@ class _TranslationsDisplaySettingsZhTw extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => '調整底部導航欄和側邊欄中頁面的顯示順序';
 	@override String get mediaCardSettings => '媒體卡片';
 	@override String get followingMarkTitle => '標記已關注的作者';
-	@override String get followingMarkDesc => '作品列表中，已關注作者的名稱變色並附上「已關注」小標籤（訂閱頁與作者頁內不顯示）';
-	@override String get followingMarkTag => '已關注';
+	@override String get followingMarkDesc => '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人';
 }
 
 // Path: layoutSettings
@@ -3073,7 +3073,7 @@ class _TranslationsAiZhTw extends TranslationsAiEn {
 	@override String get structuredOutput => '結構化輸出';
 	@override String get structuredOutputHint => 'AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。';
 	@override String get temperature => '溫度';
-	@override String get maxTokens => '最大 token';
+	@override String get maxTokens => '輸出上限（token）';
 	@override String get maxTokensAuto => '自動（模型上限）';
 	@override String get test => '測試';
 	@override String get testOk => '連線正常';
@@ -3167,6 +3167,8 @@ class _TranslationsAiZhTw extends TranslationsAiEn {
 	@override String get sendTemperature => '下發 temperature';
 	@override String get sendTemperatureHint => '有的端點收到這個參數會直接拒絕請求。';
 	@override String maxTokensFromCatalog({required Object tokens}) => '目錄裡寫的是 ${tokens}';
+	@override String get contextWindowLabel => '上下文長度';
+	@override String get contextWindowUnknown => '目錄裡沒記，照模型文件填';
 	@override String get maxTokensHint => '留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。';
 	@override String catalogVersion({required Object version}) => '供應商目錄 ${version}';
 	@override String get catalogMissing => '供應商目錄還沒就緒。';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpZhTw extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorZhTw error = _TranslationsFrameInterpErrorZhTw._(_root);
 	@override late final _TranslationsFrameInterpNotificationZhTw notification = _TranslationsFrameInterpNotificationZhTw._(_root);
 	@override late final _TranslationsFrameInterpComponentZhTw component = _TranslationsFrameInterpComponentZhTw._(_root);
+	@override late final _TranslationsFrameInterpRemoteZhTw remote = _TranslationsFrameInterpRemoteZhTw._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoZhTw extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能';
+	@override String get title => '讓作者更方便地打標籤';
+	@override String get tagline => '給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用';
+	@override String get intro => '把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。';
+	@override String get fTags => '多語言標籤選擇';
+	@override String get fPublish => '分步發布';
+	@override String get fDrafts => '草稿與範本';
+	@override String get fWall => '作品管理牆';
+	@override String get open => '查看擴充功能';
+}
+
+// Path: userRole
+class _TranslationsUserRoleZhTw extends TranslationsUserRoleEn {
+	_TranslationsUserRoleZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '一般使用者';
+	@override String get current => '目前身分';
+	@override String get limitedCan => '可以留言、發論壇文章和回覆，也能上傳作品';
+	@override String get limitedReview => '發出的內容要先經版主審核：幾分鐘到幾天不等';
+	@override String get limitedPromote => '升級看的是留言和論壇回覆：通過審核的夠多後自動升為一般使用者，不是靠上傳影片或圖庫';
+	@override String get limitedBanned => '曾被封鎖的帳號會降到這裡，且不會自動升級';
+	@override String get restrictedBasic => '只能使用網站最基礎的功能';
+	@override String get restrictedNoInteract => '不能與其他使用者有任何互動';
+	@override String get restrictedWho => '用於被封鎖的帳號或特殊情況';
+	@override String get admin => '管理員';
+	@override String get adminDesc => '可以使用網站的全部功能。';
+	@override String get officer => '管理官';
+	@override String get officerDesc => '可以管理網站頁面和規則等後台功能，並擁有最高級別的處理權限。';
+	@override String get moderator => '版主';
+	@override String get moderatorDesc => '負責基礎的社群管理：封鎖使用者、編輯或刪除使用者發布的內容。';
+	@override String get janitor => '社群助理';
+	@override String get janitorDesc => '可以存取一般人看不到的頁面（如私人影片、管理面板），並能發出警告；同時享有進階會員的全部權益。';
+	@override String get limited => '受限使用者';
+	@override String get restricted => '限制使用者';
+}
+
+// Path: donate
+class _TranslationsDonateZhTw extends TranslationsDonateEn {
+	_TranslationsDonateZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '打賞';
+	@override String title({required Object name}) => '支持 ${name}';
+	@override String get lead => 'Iwara 上的打賞使用站內貨幣 Wura 完成，需要到網頁版操作。';
+	@override String get step1Title => '準備 Wura';
+	@override String get step1 => '在 Iwara 商店購買 Wura 兌換券，兌換碼會寄到信箱';
+	@override String get step2Title => '兌換到錢包';
+	@override String get step2 => '在網頁版兌換兌換碼，餘額會出現在你的錢包裡';
+	@override String get step3Title => '在主頁上打賞';
+	@override String step3({required Object name}) => '打開 ${name} 的主頁，點「捐」，填好數量和留言即可';
+	@override String get whatIsWura => '什麼是 Wura？';
+	@override String get loadFailed => '說明沒有載入，可以先到網頁版看看';
+	@override String get openWeb => '前往網頁版打賞';
+	@override String whyOnlySome({required Object program}) => '為什麼有的作者有這個按鈕，有的沒有？只有加入 Iwara「${program}」的作者才能收打賞，所以按鈕只會出現在他們的影片、圖庫和主頁上。';
+	@override String get programName => '創作者計畫';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerZhTw extends TranslationsTagPickerEn {
+	_TranslationsTagPickerZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '標籤';
+	@override String get searchHint => '搜尋標籤';
+	@override String get clearSearch => '清除搜尋';
+	@override String get translatedShort => '譯';
+	@override String get originalShort => '原';
+	@override String get showTranslated => '顯示譯名';
+	@override String get showOriginal => '顯示原名';
+	@override String get browseAll => '瀏覽全部標籤';
+	@override String get browseByGroup => '按分組瀏覽';
+	@override String get back => '返回';
+	@override String get close => '關閉';
+	@override String get recommended => '推薦';
+	@override String get allGroups => '全部分組';
+	@override String get searchTitle => '搜尋';
+	@override String get noMatch => '沒有符合的標籤';
+	@override String get unknownTag => '未收錄';
+	@override String get exclude => '排除';
+	@override String get toInclude => '改為包含';
+	@override String get toExclude => '改為排除';
+	@override String get select => '選取';
+	@override String get deselect => '取消選取';
+	@override String removeTag({required Object name}) => '移除 ${name}';
+	@override String get modeAll => '全部';
+	@override String get modeAny => '任一';
+	@override String get modeLabel => '多個標籤的比對方式';
+	@override String get clear => '清空';
+	@override String get cancel => '取消';
+	@override String get apply => '套用';
+	@override String get done => '完成';
+	@override String selectedCount({required Object n}) => '已選 ${n} 個';
+	@override String limitUsed({required Object used, required Object limit}) => '已用 ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => '最多 ${limit} 個';
+	@override String get alreadyListed => '已在名單裡';
+	@override String sameAs({required Object name}) => '同 ${name}';
+	@override String get otherBlock => '其他';
+	@override String drillInto({required Object name, required Object n}) => '${name} 底下的 ${n} 個標籤';
+	@override String get toc => '本頁目錄';
+	@override String get needCategory => '選一個分類';
+	@override late final _TranslationsTagPickerHomeZhTw home = _TranslationsTagPickerHomeZhTw._(_root);
+	@override late final _TranslationsTagPickerWorkZhTw work = _TranslationsTagPickerWorkZhTw._(_root);
+	@override late final _TranslationsTagPickerDisplayZhTw display = _TranslationsTagPickerDisplayZhTw._(_root);
+	@override late final _TranslationsTagPickerManageZhTw manage = _TranslationsTagPickerManageZhTw._(_root);
+	@override Map<String, String> get groups => {
+		'work': '作品',
+		'character': '角色',
+		'music': '音樂',
+		'genre': '題材',
+		'appearance': '外觀',
+		'outfit': '服裝',
+		'adult': '成人',
+		'creator': '作者',
+		'format': '規格',
+		'category': '分類',
+		'other': '其他',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': '遊戲',
+		'work_anime_manga': '動漫',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': '虛擬歌手',
+		'work_film_tv': '影視',
+		'work_other': '其他',
+		'character_game': '遊戲',
+		'character_anime_manga': '動漫',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': '虛擬歌手',
+		'character_film_tv': '影視',
+		'character_original': '原創',
+		'character_other': '其他',
+		'music_song': '歌曲',
+		'music_artist': '歌手 · 團體',
+		'appearance_hair_eyes': '髮色 · 瞳色',
+		'appearance_body': '身材',
+		'appearance_species': '種族 · 獸耳',
+		'appearance_other': '其他',
+		'outfit_swimwear': '泳裝',
+		'outfit_underwear': '內衣',
+		'outfit_uniform': '制服',
+		'outfit_traditional': '傳統服飾',
+		'outfit_costume': '角色服',
+		'outfit_accessory': '配飾',
+		'outfit_exposure': '穿著狀態',
+		'outfit_other': '其他',
+		'act_sex': '性愛',
+		'act_oral': '口',
+		'act_anal': '後庭',
+		'act_masturbation': '自慰',
+		'act_toy': '道具',
+		'act_group': '多人',
+		'act_position': '體位',
+		'act_other': '其他行為',
+		'fetish_relationship': '關係',
+		'fetish_domination': '支配',
+		'fetish_body': '身體',
+		'fetish_fluid': '體液',
+		'fetish_monster': '異種',
+		'fetish_other': '其他癖好',
+		'genre_dance': '舞蹈',
+		'genre_story': '劇情',
+		'genre_music_video': 'MV · 翻跳',
+		'genre_animation': '畫風 · 動畫',
+		'genre_parody': '惡搞',
+		'genre_setting': '場景 · 節日',
+		'genre_other': '其他',
+		'format_quality': '畫質',
+		'format_orientation': '畫幅',
+		'format_camera': '鏡頭 · 視角',
+		'format_vr': 'VR',
+		'format_tool': '工具',
+		'format_other': '其他',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorZhTw extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '成品檔案儲存失敗';
 	@override String get sourceMissing => '影片檔案已不存在';
 	@override String get backgrounded => '應用程式切到了背景，回到前景後會自動重新開始';
+	@override String get remoteUnreachable => '連不上處理補幀的電腦';
+	@override String get remoteUnauthorized => '電腦已撤銷配對，請重新配對';
+	@override String get remoteRejected => '電腦沒能處理這部影片';
+	@override String get remoteCancelled => '在電腦上被取消了';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentZhTw extends TranslationsFrameInterpCompo
 
 	// Translations
 	@override String get unsupported => '此裝置暫不支援補幀';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteZhTw extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => '交給電腦補幀';
+	@override String get title => '區域網路補幀';
+	@override String get preferRemote => '補幀交給電腦';
+	@override String get unpair => '取消配對';
+	@override String unpairConfirm({required Object name}) => '取消與「${name}」的配對？之後的補幀會在本機處理。';
+	@override String get myComputer => '我的電腦';
+	@override String get address => '位址';
+	@override String get nearby => '附近的電腦';
+	@override String get manualAdd => '手動輸入位址';
+	@override String get addressHint => '例如 192.168.1.5:47821';
+	@override String get addressInvalid => '位址格式不對';
+	@override String get probeFailed => '這個位址上沒有找到補幀服務';
+	@override String get pairTooMany => '嘗試次數太多，請稍等片刻，用電腦上新的配對碼再試';
+	@override String get pairUnreachable => '連不上這台電腦';
+	@override String get pairError => '配對失敗';
+	@override String get hostTitle => '區域網路補幀服務';
+	@override String hostStartFailed({required Object error}) => '服務沒能啟動：${error}';
+	@override String get pairingCode => '配對碼';
+	@override String get firewallHint => '手機搜不到這台電腦時，檢查系統防火牆是否放行了本應用，或在手機上手動輸入上面的位址。';
+	@override String get pairedDevices => '已配對的手機';
+	@override String get revoke => '撤銷';
+	@override String revokeConfirm({required Object name}) => '撤銷後「${name}」不能再把補幀交給這台電腦，需要重新配對。';
+	@override String get thisDevice => '本機';
+	@override String get online => '線上';
+	@override String get offline => '連不上';
+	@override String get troubleshoot => '搜不到電腦？';
+	@override String get checkSameWifi => '手機和電腦連同一個 Wi-Fi';
+	@override String get checkVpn => '關掉手機上的 VPN 或代理';
+	@override String get checkFirewall => '電腦防火牆放行本應用';
+	@override String get checkRouter => '路由器沒開 AP 隔離，不是訪客網路';
+	@override String pairedAt({required Object time}) => '配對於 ${time}';
+	@override String get copyAddress => '複製位址';
+	@override String get firstUseHostTitle => '讓手機也能用這台電腦補幀？';
+	@override String get firstUseHostBody => '開啟「區域網路補幀服務」後，同一 Wi-Fi 下的手機可以把補幀交給這台電腦來算，比在手機上快得多。之後可以在「設定 › 區域網路補幀」裡隨時關閉。';
+	@override String get firstUseHostAction => '開啟服務';
+	@override String get firstUseNotNow => '暫不';
+	@override String get firstUseClientTitle => '交給電腦補幀？';
+	@override String get firstUseClientBody => '在手機上補幀很慢，一段影片可能要算很久。如果同一 Wi-Fi 下有一台裝了本應用的電腦，可以讓它來算。';
+	@override String get firstUseClientLocal => '在手機上補幀';
+	@override String get firstUseClientConnect => '連接電腦';
+	@override String get checkDesktopService => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」';
+	@override String get hostHelpTitle => '這個頁面是做什麼的？';
+	@override String get hostHelpWhat => '讓同一個 Wi-Fi 下的手機把補幀任務交給這台電腦：電腦算得快，手機不發燙也不耗電。';
+	@override String get hostHelpStep1 => '在這裡開啟「區域網路補幀服務」';
+	@override String get hostHelpStep2 => '在手機上進入「設定 › 區域網路補幀」，點這台電腦，輸入這裡顯示的配對碼';
+	@override String get hostHelpStep3 => '之後手機發起的補幀會在這台電腦上執行，完成後手機自動取回成品';
+	@override String get hostHelpKeepOpen => '處理期間讓本應用保持執行；手機和電腦要連同一個 Wi-Fi';
+	@override String fromDevice({required Object name}) => '來自 ${name}';
+	@override String uploading({required Object percent}) => '正在傳到電腦 · ${percent}%';
+	@override String queued({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個';
+	@override String get remotePreparing => '電腦準備中…';
+	@override String processing({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒';
+	@override String downloading({required Object percent}) => '正在取回 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeZhTw extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => '常用';
+	@override String get recent => '最近';
+	@override String get used => '用過';
+	@override String get sens => '敏感';
+	@override String get folderTop => '夾內標籤';
+	@override String get hot => '熱門';
+	@override String get mine => '我的常用';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkZhTw extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => '角色';
+	@override String get sequels => '分部 · 續作';
+	@override String get others => '其他';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayZhTw extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => '標籤操作';
+	@override String get watch => '看影片';
+	@override String get favorite => '常用';
+	@override String get block => '封鎖';
+	@override String get copy => '複製';
+	@override String watchTag({required Object name}) => '看「${name}」的影片';
+	@override String get addFavorite => '加入常用';
+	@override String get removeFavorite => '移出常用';
+	@override String get blockTag => '封鎖這個標籤';
+	@override String get copyId => '複製原名';
+	@override String copied({required Object id}) => '已複製 ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageZhTw extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => '封鎖標籤';
+	@override String get add => '加入';
+	@override String get replaceTitle => '換一個標籤';
+	@override String get replace => '替換';
+	@override String get details => '詳情';
+	@override String get unblockTag => '取消封鎖這個標籤';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5553,6 +5874,10 @@ extension on TranslationsZhTw {
 			'common.imageQualityOriginal' => '原畫',
 			'common.externalVideo' => '站外影片',
 			'common.originalText' => '原文',
+			'common.translatedTag' => '已翻譯',
+			'common.translationText' => '譯文',
+			'common.alreadyInTargetLanguage' => '已經是目標語言，無需翻譯',
+			'common.translatingShort' => '翻譯中',
 			'common.showOriginalText' => '顯示原始文字',
 			'common.showProcessedText' => '顯示處理後文字',
 			'common.preview' => '預覽',
@@ -5852,12 +6177,12 @@ extension on TranslationsZhTw {
 			'settings.basicSettings' => '基礎設定',
 			'settings.personalizedSettings' => '個性化設定',
 			'settings.otherSettings' => '其他設定',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '搜尋設定',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => '此設定將決定您之後播放影片時是否會沿用之前的設定。',
 			'settings.playControl' => '播放控制',
 			'settings.playbackSpeedSettings' => '播放與倍速',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '播放行為',
 			'settings.enhancementSettings' => '劇院與畫質增強',
 			'settings.fastForwardTime' => '快進時間',
@@ -6010,7 +6335,7 @@ extension on TranslationsZhTw {
 			'settings.disableForumReplyQuote' => '停用論壇回覆引用',
 			'settings.disableForumReplyQuoteDesc' => '停用論壇回覆時攜帶被回覆樓層資訊',
 			'settings.theaterMode' => '劇院模式',
-			'settings.theaterModeDesc' => '開啟後，播放器背景會被設定為影片封面的模糊版本',
+			'settings.theaterModeDesc' => '畫面四周的黑邊會透出目前畫面的柔光，隨影片變化',
 			'settings.appLinks' => '應用連結',
 			'settings.defaultBrowser' => '預設瀏覽',
 			'settings.defaultBrowserDesc' => '請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結',
@@ -6020,18 +6345,12 @@ extension on TranslationsZhTw {
 			'settings.glassQualityAuto' => '自動',
 			'settings.glassQualityAutoDesc' => '依據影格耗時調整畫質，折射效果可能隨之變化',
 			'settings.glassQualityStandard' => '流暢',
-			'settings.glassQualityStandardDesc' => '輕量玻璃，保留高光並優先保持流暢',
 			'settings.glassQualityPremium' => '完整折射',
-			'settings.glassQualityPremiumDesc' => '固定使用完整透鏡，GPU 開銷較高；桌面平台使用輕量效果',
-			'settings.glassQualityCurrent' => '目前生效',
-			'settings.glassChromeParametersDesc' => '導覽玻璃參數即時套用至頂部膠囊、按鈕與底欄',
 			'settings.glassPreview' => '預覽',
-			'settings.glassPremiumOnly' => '僅在「完整折射」畫質下生效',
-			'settings.glassSaturationNeedsBlur' => '「流暢」畫質下需背景模糊大於 0 才生效',
 			'settings.glassOpacity' => '不透明度',
 			'settings.glassBlur' => '背景模糊（sigma）',
-			'settings.glassBlurDesc' => '0 保持背景清晰；模糊會增加一次渲染，可能降低流暢度',
-			'settings.glassAdvancedParameters' => '導覽玻璃進階參數',
+			'settings.glassTargetNav' => '導航',
+			'settings.glassTargetMenu' => '選單',
 			'settings.glassThickness' => '透鏡厚度',
 			'settings.glassRefractiveIndex' => '折射率',
 			'settings.glassLightIntensity' => '高光強度',
@@ -6370,10 +6689,10 @@ extension on TranslationsZhTw {
 			'settings.keybinding.actionGalleryPlayPause' => '播放 / 暫停',
 			'settings.keybinding.actionGallerySeekBackward' => '快退',
 			'settings.keybinding.actionGallerySeekForward' => '快進',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => '靜音切換',
 			'settings.keybinding.actionPlayPause' => '播放 / 暫停',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '加快倍速',
 			'settings.keybinding.actionSpeedDown' => '減慢倍速',
 			'settings.keybinding.actionSeekForward' => '快進',
@@ -6884,10 +7203,10 @@ extension on TranslationsZhTw {
 			'videoDetail.gestureGuide.title' => '手勢與互動指引',
 			'videoDetail.gestureGuide.viewGuide' => '檢視手勢與互動指引',
 			'videoDetail.gestureGuide.firstTimeIntro' => '花幾秒了解播放器手勢，之後可隨時在播放器設定裡再次檢視。',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.startWatching' => '知道了，開始觀看',
 			'videoDetail.gestureGuide.basicTitle' => '基礎操作',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.zoomTitle' => '縮放 / 旋轉 / 平移',
 			'videoDetail.gestureGuide.restoreTip' => '點擊右下角「還原」按鈕可復位縮放、旋轉與位置。',
 			'videoDetail.gestureGuide.mTap' => '單擊：顯示 / 隱藏控制列',
@@ -7105,7 +7424,6 @@ extension on TranslationsZhTw {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 專用語法',
 			'markdown.internalLink' => '站內連結',
 			'markdown.supportAutoConvertLinkBelow' => '支援自動轉換以下類型的連結：',
-			'markdown.convertLinkExample' => '🎬 影片連結\n🖼️ 圖片連結\n👤 使用者連結\n📌 論壇連結\n🎵 播放列錶連結\n💬 帖子連結',
 			'markdown.mentionUser' => '提及使用者',
 			'markdown.mentionUserDescription' => '輸入@後跟使用者名稱，將自動轉換為使用者連結',
 			'markdown.markdownBasicSyntax' => 'Markdown 基本語法',
@@ -7398,11 +7716,11 @@ extension on TranslationsZhTw {
 			'download.downloadingOnlyDownloaded' => ({required Object downloaded}) => '下載中 ${downloaded}',
 			'download.galleryDownloadCompletedWithName' => ({required Object galleryName}) => '圖庫下載完成: ${galleryName}',
 			'download.downloadCompletedWithName' => ({required Object fileName}) => '下載完成: ${fileName}',
-			_ => null,
-		} ?? switch (path) {
 			'download.searchTasks' => '搜尋下載任務...',
 			'download.statusLabel' => ({required Object label}) => '狀態: ${label}',
 			'download.allStatus' => '所有狀態',
+			_ => null,
+		} ?? switch (path) {
 			'download.typeLabel' => ({required Object label}) => '類型: ${label}',
 			'download.allTypes' => '所有類型',
 			'download.taskType' => '類型',
@@ -7912,11 +8230,11 @@ extension on TranslationsZhTw {
 			'translation.serverAddressHint' => 'https://api.deeplx.org',
 			'translation.serverAddressHelperText' => 'DeepLX 伺服器的基礎地址',
 			'translation.endpointType' => '端點類型',
-			_ => null,
-		} ?? switch (path) {
 			'translation.freeEndpoint' => 'Free - 免費端點，可能有頻率限制',
 			'translation.proEndpoint' => 'Pro - 需要 dl_session，更穩定',
 			'translation.officialEndpoint' => 'Official - 官方 API 格式',
+			_ => null,
+		} ?? switch (path) {
 			'translation.finalRequestUrl' => '最終請求URL',
 			'translation.apiKeyOptional' => 'API Key (可選)',
 			'translation.apiKeyOptionalHint' => '用於訪問受保護的 DeepLX 服務',
@@ -8273,8 +8591,7 @@ extension on TranslationsZhTw {
 			'displaySettings.customNavigationOrderDesc' => '調整底部導航欄和側邊欄中頁面的顯示順序',
 			'displaySettings.mediaCardSettings' => '媒體卡片',
 			'displaySettings.followingMarkTitle' => '標記已關注的作者',
-			'displaySettings.followingMarkDesc' => '作品列表中，已關注作者的名稱變色並附上「已關注」小標籤（訂閱頁與作者頁內不顯示）',
-			'displaySettings.followingMarkTag' => '已關注',
+			'displaySettings.followingMarkDesc' => '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人',
 			'layoutSettings.title' => '版面配置設定',
 			'layoutSettings.descriptionTitle' => '版面配置說明',
 			'layoutSettings.descriptionContent' => '這裡的配置將決定影片、圖庫列表頁面中顯示的欄數。您可以選擇自動模式讓系統根據螢幕寬度自動調整，或選擇手動模式固定欄數。',
@@ -8426,12 +8743,12 @@ extension on TranslationsZhTw {
 			'searchFilter.posts' => '貼文',
 			'searchFilter.forumThreads' => '論壇主題',
 			'searchFilter.forumPosts' => '論壇貼文',
-			_ => null,
-		} ?? switch (path) {
 			'searchFilter.playlists' => '播放清單',
 			'searchFilter.sortTypes.relevance' => '相關性',
 			'searchFilter.sortTypes.latest' => '最新',
 			'searchFilter.sortTypes.views' => '觀看次數',
+			_ => null,
+		} ?? switch (path) {
 			'searchFilter.sortTypes.likes' => '按讚數',
 			'searchFilter.drawerSubtitle' => '變更即時生效',
 			'tagSelector.selectTags' => '選擇標籤',
@@ -8940,12 +9257,12 @@ extension on TranslationsZhTw {
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '使用者名稱',
 			'localMedia.webdav.password' => '密碼',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名稱（可選）',
 			'localMedia.webdav.connect' => '連接',
 			'localMedia.webdav.invalidAddress' => '位址格式不對',
 			'localMedia.webdav.errorAuth' => '使用者名稱或密碼不對',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => '連不上伺服器：檢查位址和連接埠，以及裝置和 NAS 是否在同一網路',
 			'localMedia.webdav.errorNotWebdav' => '這個位址不是 WebDAV 服務',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '連接失敗（${code}）',
@@ -9029,7 +9346,7 @@ extension on TranslationsZhTw {
 			'ai.structuredOutput' => '結構化輸出',
 			'ai.structuredOutputHint' => 'AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。',
 			'ai.temperature' => '溫度',
-			'ai.maxTokens' => '最大 token',
+			'ai.maxTokens' => '輸出上限（token）',
 			'ai.maxTokensAuto' => '自動（模型上限）',
 			'ai.test' => '測試',
 			'ai.testOk' => '連線正常',
@@ -9123,6 +9440,8 @@ extension on TranslationsZhTw {
 			'ai.sendTemperature' => '下發 temperature',
 			'ai.sendTemperatureHint' => '有的端點收到這個參數會直接拒絕請求。',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => '目錄裡寫的是 ${tokens}',
+			'ai.contextWindowLabel' => '上下文長度',
+			'ai.contextWindowUnknown' => '目錄裡沒記，照模型文件填',
 			'ai.maxTokensHint' => '留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。',
 			'ai.catalogVersion' => ({required Object version}) => '供應商目錄 ${version}',
 			'ai.catalogMissing' => '供應商目錄還沒就緒。',
@@ -9271,10 +9590,241 @@ extension on TranslationsZhTw {
 			'frameInterp.error.finalizeFailed' => '成品檔案儲存失敗',
 			'frameInterp.error.sourceMissing' => '影片檔案已不存在',
 			'frameInterp.error.backgrounded' => '應用程式切到了背景，回到前景後會自動重新開始',
+			'frameInterp.error.remoteUnreachable' => '連不上處理補幀的電腦',
+			'frameInterp.error.remoteUnauthorized' => '電腦已撤銷配對，請重新配對',
+			'frameInterp.error.remoteRejected' => '電腦沒能處理這部影片',
+			'frameInterp.error.remoteCancelled' => '在電腦上被取消了',
 			'frameInterp.notification.title' => '正在補幀',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => '正在補幀 · ${count} 個排隊',
 			'frameInterp.notification.waiting' => '等待開始',
 			'frameInterp.component.unsupported' => '此裝置暫不支援補幀',
+			'frameInterp.remote.entry' => '交給電腦補幀',
+			'frameInterp.remote.title' => '區域網路補幀',
+			'frameInterp.remote.preferRemote' => '補幀交給電腦',
+			'frameInterp.remote.unpair' => '取消配對',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '取消與「${name}」的配對？之後的補幀會在本機處理。',
+			'frameInterp.remote.myComputer' => '我的電腦',
+			'frameInterp.remote.address' => '位址',
+			'frameInterp.remote.nearby' => '附近的電腦',
+			'frameInterp.remote.manualAdd' => '手動輸入位址',
+			'frameInterp.remote.addressHint' => '例如 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => '位址格式不對',
+			'frameInterp.remote.probeFailed' => '這個位址上沒有找到補幀服務',
+			'frameInterp.remote.pairTooMany' => '嘗試次數太多，請稍等片刻，用電腦上新的配對碼再試',
+			'frameInterp.remote.pairUnreachable' => '連不上這台電腦',
+			'frameInterp.remote.pairError' => '配對失敗',
+			'frameInterp.remote.hostTitle' => '區域網路補幀服務',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => '服務沒能啟動：${error}',
+			'frameInterp.remote.pairingCode' => '配對碼',
+			'frameInterp.remote.firewallHint' => '手機搜不到這台電腦時，檢查系統防火牆是否放行了本應用，或在手機上手動輸入上面的位址。',
+			'frameInterp.remote.pairedDevices' => '已配對的手機',
+			'frameInterp.remote.revoke' => '撤銷',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '撤銷後「${name}」不能再把補幀交給這台電腦，需要重新配對。',
+			'frameInterp.remote.thisDevice' => '本機',
+			'frameInterp.remote.online' => '線上',
+			'frameInterp.remote.offline' => '連不上',
+			'frameInterp.remote.troubleshoot' => '搜不到電腦？',
+			'frameInterp.remote.checkSameWifi' => '手機和電腦連同一個 Wi-Fi',
+			'frameInterp.remote.checkVpn' => '關掉手機上的 VPN 或代理',
+			'frameInterp.remote.checkFirewall' => '電腦防火牆放行本應用',
+			'frameInterp.remote.checkRouter' => '路由器沒開 AP 隔離，不是訪客網路',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '配對於 ${time}',
+			'frameInterp.remote.copyAddress' => '複製位址',
+			'frameInterp.remote.firstUseHostTitle' => '讓手機也能用這台電腦補幀？',
+			'frameInterp.remote.firstUseHostBody' => '開啟「區域網路補幀服務」後，同一 Wi-Fi 下的手機可以把補幀交給這台電腦來算，比在手機上快得多。之後可以在「設定 › 區域網路補幀」裡隨時關閉。',
+			'frameInterp.remote.firstUseHostAction' => '開啟服務',
+			'frameInterp.remote.firstUseNotNow' => '暫不',
+			'frameInterp.remote.firstUseClientTitle' => '交給電腦補幀？',
+			'frameInterp.remote.firstUseClientBody' => '在手機上補幀很慢，一段影片可能要算很久。如果同一 Wi-Fi 下有一台裝了本應用的電腦，可以讓它來算。',
+			'frameInterp.remote.firstUseClientLocal' => '在手機上補幀',
+			'frameInterp.remote.firstUseClientConnect' => '連接電腦',
+			'frameInterp.remote.checkDesktopService' => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」',
+			'frameInterp.remote.hostHelpTitle' => '這個頁面是做什麼的？',
+			'frameInterp.remote.hostHelpWhat' => '讓同一個 Wi-Fi 下的手機把補幀任務交給這台電腦：電腦算得快，手機不發燙也不耗電。',
+			'frameInterp.remote.hostHelpStep1' => '在這裡開啟「區域網路補幀服務」',
+			'frameInterp.remote.hostHelpStep2' => '在手機上進入「設定 › 區域網路補幀」，點這台電腦，輸入這裡顯示的配對碼',
+			'frameInterp.remote.hostHelpStep3' => '之後手機發起的補幀會在這台電腦上執行，完成後手機自動取回成品',
+			'frameInterp.remote.hostHelpKeepOpen' => '處理期間讓本應用保持執行；手機和電腦要連同一個 Wi-Fi',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '來自 ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => '正在傳到電腦 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個',
+			'frameInterp.remote.remotePreparing' => '電腦準備中…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
+			'tagsPromo.line' => '標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能',
+			'tagsPromo.title' => '讓作者更方便地打標籤',
+			'tagsPromo.tagline' => '給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用',
+			'tagsPromo.intro' => '把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。',
+			'tagsPromo.fTags' => '多語言標籤選擇',
+			'tagsPromo.fPublish' => '分步發布',
+			'tagsPromo.fDrafts' => '草稿與範本',
+			'tagsPromo.fWall' => '作品管理牆',
+			'tagsPromo.open' => '查看擴充功能',
+			'userRole.user' => '一般使用者',
+			'userRole.current' => '目前身分',
+			'userRole.limitedCan' => '可以留言、發論壇文章和回覆，也能上傳作品',
+			'userRole.limitedReview' => '發出的內容要先經版主審核：幾分鐘到幾天不等',
+			'userRole.limitedPromote' => '升級看的是留言和論壇回覆：通過審核的夠多後自動升為一般使用者，不是靠上傳影片或圖庫',
+			'userRole.limitedBanned' => '曾被封鎖的帳號會降到這裡，且不會自動升級',
+			'userRole.restrictedBasic' => '只能使用網站最基礎的功能',
+			'userRole.restrictedNoInteract' => '不能與其他使用者有任何互動',
+			'userRole.restrictedWho' => '用於被封鎖的帳號或特殊情況',
+			'userRole.admin' => '管理員',
+			'userRole.adminDesc' => '可以使用網站的全部功能。',
+			'userRole.officer' => '管理官',
+			'userRole.officerDesc' => '可以管理網站頁面和規則等後台功能，並擁有最高級別的處理權限。',
+			'userRole.moderator' => '版主',
+			'userRole.moderatorDesc' => '負責基礎的社群管理：封鎖使用者、編輯或刪除使用者發布的內容。',
+			'userRole.janitor' => '社群助理',
+			'userRole.janitorDesc' => '可以存取一般人看不到的頁面（如私人影片、管理面板），並能發出警告；同時享有進階會員的全部權益。',
+			'userRole.limited' => '受限使用者',
+			'userRole.restricted' => '限制使用者',
+			'donate.button' => '打賞',
+			'donate.title' => ({required Object name}) => '支持 ${name}',
+			'donate.lead' => 'Iwara 上的打賞使用站內貨幣 Wura 完成，需要到網頁版操作。',
+			'donate.step1Title' => '準備 Wura',
+			'donate.step1' => '在 Iwara 商店購買 Wura 兌換券，兌換碼會寄到信箱',
+			'donate.step2Title' => '兌換到錢包',
+			'donate.step2' => '在網頁版兌換兌換碼，餘額會出現在你的錢包裡',
+			'donate.step3Title' => '在主頁上打賞',
+			'donate.step3' => ({required Object name}) => '打開 ${name} 的主頁，點「捐」，填好數量和留言即可',
+			'donate.whatIsWura' => '什麼是 Wura？',
+			'donate.loadFailed' => '說明沒有載入，可以先到網頁版看看',
+			'donate.openWeb' => '前往網頁版打賞',
+			'donate.whyOnlySome' => ({required Object program}) => '為什麼有的作者有這個按鈕，有的沒有？只有加入 Iwara「${program}」的作者才能收打賞，所以按鈕只會出現在他們的影片、圖庫和主頁上。',
+			'donate.programName' => '創作者計畫',
+			'tagPicker.title' => '標籤',
+			'tagPicker.searchHint' => '搜尋標籤',
+			'tagPicker.clearSearch' => '清除搜尋',
+			'tagPicker.translatedShort' => '譯',
+			'tagPicker.originalShort' => '原',
+			'tagPicker.showTranslated' => '顯示譯名',
+			'tagPicker.showOriginal' => '顯示原名',
+			'tagPicker.browseAll' => '瀏覽全部標籤',
+			'tagPicker.browseByGroup' => '按分組瀏覽',
+			'tagPicker.back' => '返回',
+			'tagPicker.close' => '關閉',
+			'tagPicker.recommended' => '推薦',
+			'tagPicker.allGroups' => '全部分組',
+			'tagPicker.searchTitle' => '搜尋',
+			'tagPicker.noMatch' => '沒有符合的標籤',
+			'tagPicker.unknownTag' => '未收錄',
+			'tagPicker.exclude' => '排除',
+			'tagPicker.toInclude' => '改為包含',
+			'tagPicker.toExclude' => '改為排除',
+			'tagPicker.select' => '選取',
+			'tagPicker.deselect' => '取消選取',
+			'tagPicker.removeTag' => ({required Object name}) => '移除 ${name}',
+			'tagPicker.modeAll' => '全部',
+			'tagPicker.modeAny' => '任一',
+			'tagPicker.modeLabel' => '多個標籤的比對方式',
+			'tagPicker.clear' => '清空',
+			'tagPicker.cancel' => '取消',
+			'tagPicker.apply' => '套用',
+			'tagPicker.done' => '完成',
+			'tagPicker.selectedCount' => ({required Object n}) => '已選 ${n} 個',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '已用 ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => '最多 ${limit} 個',
+			'tagPicker.alreadyListed' => '已在名單裡',
+			'tagPicker.sameAs' => ({required Object name}) => '同 ${name}',
+			'tagPicker.otherBlock' => '其他',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} 底下的 ${n} 個標籤',
+			'tagPicker.toc' => '本頁目錄',
+			'tagPicker.needCategory' => '選一個分類',
+			'tagPicker.home.pool' => '常用',
+			'tagPicker.home.recent' => '最近',
+			'tagPicker.home.used' => '用過',
+			'tagPicker.home.sens' => '敏感',
+			'tagPicker.home.folderTop' => '夾內標籤',
+			'tagPicker.home.hot' => '熱門',
+			'tagPicker.home.mine' => '我的常用',
+			'tagPicker.work.characters' => '角色',
+			'tagPicker.work.sequels' => '分部 · 續作',
+			'tagPicker.work.others' => '其他',
+			'tagPicker.display.actions' => '標籤操作',
+			'tagPicker.display.watch' => '看影片',
+			'tagPicker.display.favorite' => '常用',
+			'tagPicker.display.block' => '封鎖',
+			'tagPicker.display.copy' => '複製',
+			'tagPicker.display.watchTag' => ({required Object name}) => '看「${name}」的影片',
+			'tagPicker.display.addFavorite' => '加入常用',
+			'tagPicker.display.removeFavorite' => '移出常用',
+			'tagPicker.display.blockTag' => '封鎖這個標籤',
+			'tagPicker.display.copyId' => '複製原名',
+			'tagPicker.display.copied' => ({required Object id}) => '已複製 ${id}',
+			'tagPicker.manage.blockTitle' => '封鎖標籤',
+			'tagPicker.manage.add' => '加入',
+			'tagPicker.manage.replaceTitle' => '換一個標籤',
+			'tagPicker.manage.replace' => '替換',
+			'tagPicker.manage.details' => '詳情',
+			'tagPicker.manage.unblockTag' => '取消封鎖這個標籤',
+			'tagPicker.groups.work' => '作品',
+			'tagPicker.groups.character' => '角色',
+			'tagPicker.groups.music' => '音樂',
+			'tagPicker.groups.genre' => '題材',
+			'tagPicker.groups.appearance' => '外觀',
+			'tagPicker.groups.outfit' => '服裝',
+			'tagPicker.groups.adult' => '成人',
+			'tagPicker.groups.creator' => '作者',
+			'tagPicker.groups.format' => '規格',
+			'tagPicker.groups.category' => '分類',
+			'tagPicker.groups.other' => '其他',
+			'tagPicker.subs.work_game' => '遊戲',
+			'tagPicker.subs.work_anime_manga' => '動漫',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => '虛擬歌手',
+			'tagPicker.subs.work_film_tv' => '影視',
+			'tagPicker.subs.work_other' => '其他',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => '遊戲',
+			'tagPicker.subs.character_anime_manga' => '動漫',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => '虛擬歌手',
+			'tagPicker.subs.character_film_tv' => '影視',
+			'tagPicker.subs.character_original' => '原創',
+			'tagPicker.subs.character_other' => '其他',
+			'tagPicker.subs.music_song' => '歌曲',
+			'tagPicker.subs.music_artist' => '歌手 · 團體',
+			'tagPicker.subs.appearance_hair_eyes' => '髮色 · 瞳色',
+			'tagPicker.subs.appearance_body' => '身材',
+			'tagPicker.subs.appearance_species' => '種族 · 獸耳',
+			'tagPicker.subs.appearance_other' => '其他',
+			'tagPicker.subs.outfit_swimwear' => '泳裝',
+			'tagPicker.subs.outfit_underwear' => '內衣',
+			'tagPicker.subs.outfit_uniform' => '制服',
+			'tagPicker.subs.outfit_traditional' => '傳統服飾',
+			'tagPicker.subs.outfit_costume' => '角色服',
+			'tagPicker.subs.outfit_accessory' => '配飾',
+			'tagPicker.subs.outfit_exposure' => '穿著狀態',
+			'tagPicker.subs.outfit_other' => '其他',
+			'tagPicker.subs.act_sex' => '性愛',
+			'tagPicker.subs.act_oral' => '口',
+			'tagPicker.subs.act_anal' => '後庭',
+			'tagPicker.subs.act_masturbation' => '自慰',
+			'tagPicker.subs.act_toy' => '道具',
+			'tagPicker.subs.act_group' => '多人',
+			'tagPicker.subs.act_position' => '體位',
+			'tagPicker.subs.act_other' => '其他行為',
+			'tagPicker.subs.fetish_relationship' => '關係',
+			'tagPicker.subs.fetish_domination' => '支配',
+			'tagPicker.subs.fetish_body' => '身體',
+			'tagPicker.subs.fetish_fluid' => '體液',
+			'tagPicker.subs.fetish_monster' => '異種',
+			'tagPicker.subs.fetish_other' => '其他癖好',
+			'tagPicker.subs.genre_dance' => '舞蹈',
+			'tagPicker.subs.genre_story' => '劇情',
+			'tagPicker.subs.genre_music_video' => 'MV · 翻跳',
+			'tagPicker.subs.genre_animation' => '畫風 · 動畫',
+			'tagPicker.subs.genre_parody' => '惡搞',
+			'tagPicker.subs.genre_setting' => '場景 · 節日',
+			'tagPicker.subs.genre_other' => '其他',
+			'tagPicker.subs.format_quality' => '畫質',
+			'tagPicker.subs.format_orientation' => '畫幅',
+			'tagPicker.subs.format_camera' => '鏡頭 · 視角',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => '工具',
+			'tagPicker.subs.format_other' => '其他',
 			_ => null,
 		};
 	}

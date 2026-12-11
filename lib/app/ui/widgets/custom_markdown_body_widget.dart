@@ -10,8 +10,10 @@ import 'package:i_iwara/app/services/translation_service.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/horizontial_image_list.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/photo_view_wrapper_overlay.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/ui/widgets/markdown_link_chip.dart';
 import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
 import 'package:i_iwara/app/ui/widgets/poll/poll_embed_card.dart';
+import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
 import 'package:i_iwara/app/ui/widgets/translation_language_selector.dart';
 import 'package:i_iwara/app/ui/widgets/translation_powered_by_widget.dart';
 import 'package:i_iwara/app/utils/url_utils.dart';
@@ -44,6 +46,8 @@ class CustomMarkdownBody extends StatefulWidget {
   final String Function(String url)? urlPreprocessor; // 页面级 markdown url 预处理
   // 点击文本中的时间节点（如 1:01）时的跳转回调；为 null 时不解析时间节点
   final void Function(Duration position)? onTimestampSeek;
+  // 即将跳去站内别的页面（作者、视频、图库、帖子…）之前先等宿主收尾；弹窗里用它先退场
+  final Future<void> Function()? onBeforeInternalNavigation;
   // 点击正文纯文本 / 段落空白处的回调（如评论区「点按任意处回复」）。
   // SelectionArea 自带 tap 识别器且在手势竞技场里赢过外层 InkWell（更深者
   // 胜），外面包点击层接不到；必须由这里在 SelectionArea 内侧接住再透传。
@@ -97,6 +101,7 @@ class CustomMarkdownBody extends StatefulWidget {
     this.showHorizontalRules = true,
     this.urlPreprocessor,
     this.onTimestampSeek,
+    this.onBeforeInternalNavigation,
     this.onTap,
     this.onLongPress,
     this.onProcessedContentChanged,
@@ -108,6 +113,26 @@ class CustomMarkdownBody extends StatefulWidget {
   State<CustomMarkdownBody> createState() => _CustomMarkdownBodyState();
 }
 
+/// 处理结果的全应用缓存（键 = 是否高亮时间点 + 原文）。
+///
+/// 列表滚回来、同一段文字在多处出现时，直接拿到格式化后的结果：
+/// 不再先闪一帧纯文本再跳成格式化样子，也不再把正则和链接标题请求重跑一遍。
+final Map<String, ({String text, bool changed})> _processedCache = {};
+const int _processedCacheCap = 400;
+
+({String text, bool changed})? _readProcessed(String key) {
+  final hit = _processedCache.remove(key);
+  if (hit != null) _processedCache[key] = hit; // 挪到最新
+  return hit;
+}
+
+void _writeProcessed(String key, ({String text, bool changed}) v) {
+  _processedCache[key] = v;
+  if (_processedCache.length > _processedCacheCap) {
+    _processedCache.remove(_processedCache.keys.first);
+  }
+}
+
 class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
   static const _normalImageFadeInDuration = Duration(milliseconds: 120);
   static const _normalImageResizeDuration = Duration(milliseconds: 180);
@@ -115,9 +140,6 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
   bool _showOriginal = false;
   bool _hasProcessedContent = false;
   late final ConfigService _configService;
-  final _markdownGenerator = MarkdownGenerator(
-    linesMargin: const EdgeInsets.symmetric(vertical: 4),
-  );
   final _markdownFormatter = MarkdownFormatter();
 
   // Records the current markdown's *rendered* non-emoji images, in order.
@@ -164,9 +186,21 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         _configService[ConfigKey.SHOW_UNPROCESSED_MARKDOWN_TEXT_KEY];
     if (widget.skipMarkdownProcessing) {
       _hasProcessedContent = false;
-    } else {
+    } else if (!_applyCachedProcessing(widget.data)) {
       _processMarkdown(widget.data);
     }
+  }
+
+  String _processKey(String data) =>
+      '${widget.onTimestampSeek != null ? 1 : 0}|$data';
+
+  /// 命中缓存就同步用上（首帧即是格式化后的样子），返回是否命中。
+  bool _applyCachedProcessing(String data) {
+    final hit = _readProcessed(_processKey(data));
+    if (hit == null) return false;
+    _displayData = hit.text;
+    _hasProcessedContent = hit.changed;
+    return true;
   }
 
   @override
@@ -191,6 +225,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       _translationProcessToken++;
       _translationStreamSubscription?.cancel();
       _translationStreamSubscription = null;
+      var cached = false;
       if (mounted) {
         setState(() {
           _displayData = widget.data;
@@ -200,9 +235,12 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
           _isTranslationComplete = false;
           _isTranslationFailed = false;
           _hasProcessedContent = false;
+          if (!widget.skipMarkdownProcessing) {
+            cached = _applyCachedProcessing(widget.data);
+          }
         });
       }
-      if (!widget.skipMarkdownProcessing) {
+      if (!widget.skipMarkdownProcessing && !cached) {
         _processMarkdown(widget.data);
       }
 
@@ -255,7 +293,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     }
 
     try {
-      final newProcessed = _markdownFormatter.formatMentions(processed);
+      final newProcessed = await _markdownFormatter.formatMentions(processed);
       if (newProcessed != processed) hasChanges = true;
       processed = newProcessed;
       if (!_isCurrentMarkdownTask(token)) return;
@@ -267,8 +305,11 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       // 换行符 -> 硬换行（`  \n`）属于纯渲染层面的调整，原文与渲染结果
       // 视觉上基本一致，不应被视为“加工痕迹”，否则任何含换行的纯文本都会
       // 误触发“显示原始文本”按钮。因此这里不把它计入 hasChanges。
-      final newProcessed = _markdownFormatter.replaceNewlines(processed);
-      processed = newProcessed;
+      // 同理，把紧跟文字的 `---` / `===` 扶正（不让上一行变成大标题）也只是
+      // 让写的人的本意显示出来，不算加工。必须在补硬换行之前。
+      processed = _markdownFormatter.replaceNewlines(
+        _markdownFormatter.normalizeLooseBlocks(processed),
+      );
       if (!_isCurrentMarkdownTask(token)) return;
     } catch (e) {
       LogUtils.e('替换换行符时发生错误', error: e, tag: 'CustomMarkdownBody');
@@ -286,6 +327,20 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       }
     }
 
+    // 紧挨中文的 `**加粗**` 修正：排在所有加链接的步骤之后，同样不算加工。
+    try {
+      processed = _markdownFormatter.repairEmphasis(processed);
+    } catch (e) {
+      LogUtils.e('修正强调记号时发生错误', error: e, tag: 'CustomMarkdownBody');
+    }
+
+    // 只缓存走完全程的结果（中途被新任务顶掉的上面已经 return）
+    if (_isCurrentMarkdownTask(token)) {
+      _writeProcessed(_processKey(data), (
+        text: processed,
+        changed: hasChanges,
+      ));
+    }
     if (_isCurrentMarkdownTask(token) &&
         (_displayData != processed || _hasProcessedContent != hasChanges)) {
       setState(() {
@@ -729,12 +784,16 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
 
       if (!widget.clickInternalLinkByUrlLaunch &&
           DeepLinkService.canHandleLink(resolvedUrl)) {
+        await widget.onBeforeInternalNavigation?.call();
         Get.find<DeepLinkService>().processLink(resolvedUri);
         return;
       }
 
       final urlInfo = UrlUtils.parseUrl(resolvedUrl);
 
+      if (!widget.clickInternalLinkByUrlLaunch && urlInfo.isIwaraUrl) {
+        await widget.onBeforeInternalNavigation?.call();
+      }
       if (!widget.clickInternalLinkByUrlLaunch &&
           urlInfo.isIwaraUrl &&
           _handleInternalIwaraLink(urlInfo)) {
@@ -806,137 +865,6 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
   }
 
   // 构建翻译结果内容
-  Widget _buildTranslatedContent(
-    BuildContext context, {
-    String? customText,
-    bool? isTranslating,
-    bool? isTranslationComplete,
-    bool? isTranslationFailed,
-  }) {
-    final translatedText = customText ?? _translatedText;
-    if (translatedText == null) return const SizedBox.shrink();
-    final effectiveIsTranslating = isTranslating ?? _isTranslating;
-    final effectiveIsTranslationComplete =
-        isTranslationComplete ?? _isTranslationComplete;
-    final effectiveIsTranslationFailed =
-        isTranslationFailed ?? _isTranslationFailed;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(
-          context,
-        ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.translate, size: 14),
-              const SizedBox(width: 4),
-              Text(
-                t.common.translationResult,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const Spacer(),
-              if (effectiveIsTranslating && effectiveIsTranslationComplete)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      width: 12,
-                      height: 12,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      t.common.loading,
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                ),
-              translationPoweredByWidget(context, fontSize: 10),
-            ],
-          ),
-          const SizedBox(height: 8),
-          if (effectiveIsTranslationFailed)
-            // 失败时把服务给出的具体原因原样显示出来（可选中复制，方便反馈）
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.error_outline,
-                  size: 14,
-                  color: Theme.of(context).colorScheme.error,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: SelectableText(
-                    translatedText,
-                    onTap: widget.onTap,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                      fontSize: 13,
-                    ),
-                  ),
-                ),
-              ],
-            )
-          else if (!effectiveIsTranslationComplete && effectiveIsTranslating)
-            // 翻译中显示纯文本，不使用Markdown渲染
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (effectiveIsTranslating)
-                  LinearProgressIndicator(
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.surfaceContainerHighest,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                const SizedBox(height: 8),
-                SelectableText(
-                  translatedText,
-                  onTap: widget.onTap,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            )
-          else
-            // 翻译完成后使用Markdown渲染
-            CustomMarkdownBody(
-              data: translatedText,
-              showTranslationButton: false,
-              skipMarkdownProcessing: true,
-              clickInternalLinkByUrlLaunch: widget.clickInternalLinkByUrlLaunch,
-              maxImageHeight: widget.maxImageHeight,
-              onTap: widget.onTap,
-              onLongPress: widget.onLongPress,
-            ),
-        ],
-      ),
-    );
-  }
-
   ImageItem _buildImageItem(String normalizedUrl, {required String id}) {
     return ImageItem(
       url: normalizedUrl,
@@ -956,11 +884,12 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         icon: Icons.copy,
         onTap: () => ImageUtils.copyLink(item),
       ),
-      MenuItem(
-        title: t.galleryDetail.copyImage,
-        icon: Icons.copy,
-        onTap: () => ImageUtils.copyImage(item),
-      ),
+      if (ImageUtils.canCopyImage)
+        MenuItem(
+          title: t.galleryDetail.copyImage,
+          icon: Icons.copy,
+          onTap: () => ImageUtils.copyImage(item),
+        ),
       if (GetPlatform.isDesktop)
         MenuItem(
           title: t.galleryDetail.saveAs,
@@ -1207,18 +1136,119 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
 
     final baseTable = baseConfig.table;
     final base = widget.baseTextStyle;
+    final cs = Theme.of(context).colorScheme;
+    const mono = ['JetBrains Mono', 'Menlo', 'Consolas', 'monospace'];
 
     return baseConfig.copy(
       configs: [
+        // 正文排版（调用方没给基准字样时）：包里默认 H1 32px、正文不设行高，
+        // 放进评论 / 简介里标题比正文大一倍、中文行距挤成一团。按 1.15 左右的
+        // 比例收标题，正文给 1.6 行高，颜色跟主题走。
+        if (base == null) ...[
+          PConfig(
+            textStyle: TextStyle(
+              fontSize: 15,
+              height: 1.6,
+              color: cs.onSurface,
+            ),
+          ),
+          _H1NoRule(
+            style: TextStyle(
+              fontSize: 22,
+              height: 1.35,
+              fontWeight: FontWeight.w700,
+              color: cs.onSurface,
+            ),
+          ),
+          _H2NoRule(
+            style: TextStyle(
+              fontSize: 19,
+              height: 1.4,
+              fontWeight: FontWeight.w700,
+              color: cs.onSurface,
+            ),
+          ),
+          _H3NoRule(
+            style: TextStyle(
+              fontSize: 17,
+              height: 1.4,
+              fontWeight: FontWeight.w600,
+              color: cs.onSurface,
+            ),
+          ),
+          for (final h in [H4Config.new, H5Config.new, H6Config.new])
+            h(
+              style: TextStyle(
+                fontSize: 15.5,
+                height: 1.45,
+                fontWeight: FontWeight.w600,
+                color: cs.onSurface,
+              ),
+            ),
+          BlockquoteConfig(
+            sideColor: cs.primary.withValues(alpha: 0.45),
+            textColor: cs.onSurfaceVariant,
+            sideWith: 3,
+            padding: const EdgeInsets.fromLTRB(12, 2, 0, 2),
+            margin: const EdgeInsets.symmetric(vertical: 6),
+          ),
+          CodeConfig(
+            style: TextStyle(
+              fontSize: 13.5,
+              fontFamilyFallback: mono,
+              backgroundColor: cs.surfaceContainerHighest.withValues(
+                alpha: 0.8,
+              ),
+            ),
+          ),
+          PreConfig(
+            padding: const EdgeInsets.all(12),
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            decoration: BoxDecoration(
+              color: cs.surfaceContainerHighest.withValues(alpha: 0.7),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            textStyle: const TextStyle(
+              fontSize: 13.5,
+              height: 1.5,
+              fontFamilyFallback: mono,
+            ),
+            theme: baseConfig.pre.theme,
+            language: baseConfig.pre.language,
+          ),
+          // 28：再窄的话有序列表的「1.」和复选框会顶到正文上
+          ListConfig(
+            marginLeft: 28,
+            // 包里的有序序号紧贴着正文（「1.」和字之间只留 1px），这里自己画，
+            // 留出间距；无序的圆点返回 null，仍用包里的。
+            marker: (isOrdered, depth, index) => isOrdered
+                ? Align(
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Text(
+                        '${index + 1}.',
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: 1.6,
+                          color: cs.onSurface,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  )
+                : null,
+          ),
+        ],
         if (base != null) ...[
           PConfig(textStyle: base),
           // ⛔ 标题也要压下来。降级渲染的地方（脚注）本来不该出现标题，但
           // **setext 语法会凭空造出一个**：`一句话↵---` 里那句话就是 H2。
           // 已经发出去的评论改不了，所以渲染端必须扛得住——不压的话那句话会
           // 以 24px 粗体杵在 11px 的脚注里（2026-09-21 用户截图那条就是）。
-          H1Config(style: base.copyWith(fontWeight: FontWeight.w700)),
-          H2Config(style: base.copyWith(fontWeight: FontWeight.w700)),
-          H3Config(style: base.copyWith(fontWeight: FontWeight.w700)),
+          _H1NoRule(style: base.copyWith(fontWeight: FontWeight.w700)),
+          _H2NoRule(style: base.copyWith(fontWeight: FontWeight.w700)),
+          _H3NoRule(style: base.copyWith(fontWeight: FontWeight.w700)),
           H4Config(style: base.copyWith(fontWeight: FontWeight.w600)),
           H5Config(style: base.copyWith(fontWeight: FontWeight.w600)),
           H6Config(style: base.copyWith(fontWeight: FontWeight.w600)),
@@ -1258,7 +1288,9 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
           onTap: _onTapLink,
           style: TextStyle(
             decoration: TextDecoration.none, // 移除下划线
-            color: isDark ? Colors.blue[300] : Colors.blue, // 保持链接颜色
+            // 链接保持蓝色系（与站点一致），深色下提亮避免发闷
+            color: isDark ? const Color(0xFF8AB4F8) : const Color(0xFF1A73E8),
+            fontWeight: FontWeight.w500,
           ),
         ),
         ImgConfig(
@@ -1275,14 +1307,49 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     );
   }
 
-  Widget _buildMarkdownContent(MarkdownConfig config) {
+  /// 上次解析的结果。markdown 解析（含语法高亮）是这个组件最贵的一步，
+  /// 以前每次 build 都整段重来——翻译流式出字、父级 Obx 刷新、主题动画的每一帧
+  /// 都会把整段重新解析。现在只在「文本 / 明暗 / 配色 / 样式参数」变了才重解析。
+  List<Widget>? _parsedWidgets;
+  List<_MarkdownNormalImageRecord> _parsedImages = const [];
+  Object? _parsedKey;
+
+  List<Widget> _parse(
+    String source,
+    MarkdownConfig Function(List<_MarkdownNormalImageRecord>) configFor,
+    Object key,
+  ) {
+    if (_parsedWidgets != null && _parsedKey == key) {
+      _lastRenderedNormalImages = _parsedImages;
+      return _parsedWidgets!;
+    }
+    final images = <_MarkdownNormalImageRecord>[];
+    final theme = Theme.of(context);
+    final widgets = MarkdownGenerator(
+      linesMargin: const EdgeInsets.symmetric(vertical: 4),
+      // 链接画成带类型色的胶囊（类型从地址认，文本里不拼前缀）。生成器和
+      // richTextBuilder 是配套的：前者产出带记号的行内文字，后者在文字底下
+      // 逐行画圆角底，见 markdown_link_chip.dart。
+      generators: [
+        markdownLinkChipGenerator(
+          dark: theme.brightness == Brightness.dark,
+          primary: theme.colorScheme.primary,
+        ),
+      ],
+      richTextBuilder: MarkdownChipText.new,
+    ).buildWidgets(source, config: configFor(images));
+    _parsedWidgets = widgets;
+    _parsedImages = images;
+    _parsedKey = key;
+    _lastRenderedNormalImages = images;
+    return widgets;
+  }
+
+  Widget _buildMarkdownContent(List<Widget> children) {
     Widget content = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: _markdownGenerator.buildWidgets(
-        _showOriginal ? widget.data : _displayData,
-        config: config,
-      ),
+      children: children,
     );
     if (widget.onTap != null || widget.onLongPress != null) {
       // 必须挂在 SelectionArea 内侧（见 onTap / onLongPress 字段注释）
@@ -1310,7 +1377,9 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       duration: const Duration(milliseconds: 250),
       switchInCurve: Curves.easeOutCubic,
       switchOutCurve: Curves.easeInCubic,
-      transitionBuilder: (child, animation) => FadeTransition(
+      // 不用 FadeTransition：它停在 1.0 也留一个合成层，而这一段在每条评论 /
+      // 简介里常驻（没有译文时包着一个空盒子也照留）。
+      transitionBuilder: (child, animation) => SettledFadeTransition(
         opacity: animation,
         child: SizeTransition(
           sizeFactor: animation,
@@ -1334,40 +1403,230 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     );
   }
 
-  Widget _buildTranslationSection(BuildContext context) {
-    if (widget.translationController != null) {
+  /// 用户在译文上点了「原文」时，记下当时那份译文：同一份译文期间显示原文，
+  /// 重新翻译（换语言等）出了新译文就自动回到译文。
+  String? _originalPinnedFor;
+
+  /// 译文**原地替换**正文（不在下面另起一块）：
+  /// - 译文流式到达时就在正文位置逐字出现；
+  /// - 完成后渲染成 markdown，下方一行小字可在「原文 / 译文」之间来回切；
+  /// - 失败时正文保持原文，下方一行红字给出原因。
+  Widget _buildContentWithTranslation(BuildContext context, Widget original) {
+    final controller = widget.translationController;
+    if (controller != null) {
       return Obx(() {
-        final controller = widget.translationController!;
-        final Widget? content = !controller.hasTranslation
-            ? null
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 8),
-                  _buildTranslatedContent(
-                    context,
-                    customText: controller.translatedText.value,
-                    isTranslating: controller.isTranslating.value,
-                    isTranslationComplete:
-                        controller.isTranslationComplete.value,
-                    isTranslationFailed: controller.isTranslationFailed.value,
-                  ),
-                ],
-              );
-        return _animatedTranslationReveal(content);
+        // ⛔ 先把要用的 Rx 全读一遍再分支：Obx 里第一次读不能被短路掉
+        final text = controller.translatedText.value;
+        final translating = controller.isTranslating.value;
+        final complete = controller.isTranslationComplete.value;
+        final failed = controller.isTranslationFailed.value;
+        final showingOriginal = controller.showingOriginal.value;
+        return _composeTranslated(
+          context,
+          original,
+          text: text,
+          translating: translating,
+          complete: complete,
+          failed: failed,
+          externalShowingOriginal: showingOriginal,
+        );
       });
     }
+    return _composeTranslated(
+      context,
+      original,
+      text: _translatedText,
+      translating: _isTranslating,
+      complete: _isTranslationComplete,
+      failed: _isTranslationFailed,
+    );
+  }
 
-    final Widget? content =
-        widget.showTranslationButton && _translatedText != null
-        ? Column(
-            children: [
-              const SizedBox(height: 8),
-              _buildTranslatedContent(context),
-            ],
-          )
-        : null;
-    return _animatedTranslationReveal(content);
+  Widget _composeTranslated(
+    BuildContext context,
+    Widget original, {
+    required String? text,
+    required bool translating,
+    required bool complete,
+    required bool failed,
+    bool? externalShowingOriginal,
+  }) {
+    final cs = Theme.of(context).colorScheme;
+    final hasText = text != null && text.trim().isNotEmpty;
+    Widget body;
+    Widget? footer;
+
+    if (failed && hasText) {
+      body = KeyedSubtree(key: const ValueKey('tr-original'), child: original);
+      footer = Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.error_outline, size: 14, color: cs.error),
+            const SizedBox(width: 6),
+            Expanded(
+              child: SelectableText(
+                text,
+                style: TextStyle(color: cs.error, fontSize: 12.5),
+              ),
+            ),
+          ],
+        ),
+      );
+    } else if (!hasText) {
+      // 还没吐出字（或没在翻译）：原文。翻译中的动静交给翻译胶囊。
+      body = KeyedSubtree(key: const ValueKey('tr-original'), child: original);
+    } else if (!complete) {
+      // 流式：译文直接占住正文的位置
+      body = KeyedSubtree(
+        key: const ValueKey('tr-streaming'),
+        child: SelectableText(
+          text,
+          onTap: widget.onTap,
+          style: TextStyle(fontSize: 14, height: 1.5, color: cs.onSurface),
+        ),
+      );
+      footer = _translationFooter(context, showingOriginal: false);
+    } else {
+      // 有外部控制器时由它（也就是翻译胶囊）说了算；内置按钮那条路自己记
+      final showingOriginal =
+          externalShowingOriginal ?? (_originalPinnedFor == text);
+      body = showingOriginal
+          ? KeyedSubtree(key: const ValueKey('tr-original'), child: original)
+          : KeyedSubtree(
+              key: ValueKey('tr-done-${text.hashCode}'),
+              child: CustomMarkdownBody(
+                data: text,
+                showTranslationButton: false,
+                skipMarkdownProcessing: true,
+                clickInternalLinkByUrlLaunch:
+                    widget.clickInternalLinkByUrlLaunch,
+                maxImageHeight: widget.maxImageHeight,
+                selectable: widget.selectable,
+                onTap: widget.onTap,
+                onLongPress: widget.onLongPress,
+                // 译文只是换了字，原文有的行为和样式它都得有：少传一项，
+                // 翻译之后那一项就悄悄失效（时间点点了不跳、脚注字号变回正文）。
+                showHorizontalRules: widget.showHorizontalRules,
+                baseTextStyle: widget.baseTextStyle,
+                urlPreprocessor: widget.urlPreprocessor,
+                onTimestampSeek: widget.onTimestampSeek,
+                onBeforeInternalNavigation: widget.onBeforeInternalNavigation,
+              ),
+            );
+      footer = showingOriginal && externalShowingOriginal != null
+          ? null
+          : _translationFooter(
+              context,
+              showingOriginal: showingOriginal,
+              // 外部胶囊本身就是「原文 / 译文」钮，这里不再重复放
+              onToggle: externalShowingOriginal != null
+                  ? null
+                  : () => setState(() {
+                      _originalPinnedFor = showingOriginal ? null : text;
+                    }),
+            );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 原文 ↔ 译文的高度、宽度都可能差很多（宽屏上一段英文占满一行，译成中文
+        // 只剩半行）。这里只让**高度**有过渡，三条规矩缺一不可：
+        //
+        // 1. 旧内容不参与定高（`heightFactor: 0`），高度只跟新内容走，由
+        //    AnimatedSize 平滑过渡——否则交叉期间高度先跳到两者较大值，旧内容
+        //    退场那一帧再猛地跳回去。
+        // 2. 旧内容**保持自己原来的宽度**（`widthFactor: 1`）。以前把它钉成新
+        //    内容的宽度（`Positioned(left: 0, right: 0)`），译文一窄，原文就在
+        //    淡出的 200ms 里被当场重排成一窄条。
+        // 3. 宽度不做动画、不裁剪，左上角锚定。以前 AnimatedSize 连宽度一起动
+        //    又按顶部**居中**对齐，宽屏上整段文字先横移几百像素再被裁掉
+        //    （2026-12-11 用户报障「宽屏上动画太夸张」）。
+        ClipRect(
+          clipper: const _VerticalOnlyClipper(),
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topLeft,
+            clipBehavior: Clip.none,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              // 旧的先退、新的后进：两段不同的文字不会叠在一起成一团重影
+              switchInCurve: const Interval(0.35, 1, curve: Curves.easeOut),
+              switchOutCurve: const Interval(0.45, 1, curve: Curves.easeIn),
+              // 默认的过渡是 FadeTransition，停在 1.0 也留一个合成层；正文绝大
+              // 多数时间都停在那里。key 的写法与默认实现一致。
+              transitionBuilder: (child, animation) => SettledFadeTransition(
+                key: ValueKey<Key?>(child.key),
+                opacity: animation,
+                child: child,
+              ),
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topLeft,
+                clipBehavior: Clip.none,
+                children: [
+                  for (final p in previous)
+                    Align(
+                      alignment: Alignment.topLeft,
+                      widthFactor: 1,
+                      heightFactor: 0,
+                      child: IgnorePointer(child: p),
+                    ),
+                  ?current,
+                ],
+              ),
+              child: body,
+            ),
+          ),
+        ),
+        _animatedTranslationReveal(footer),
+      ],
+    );
+  }
+
+  /// 译文下方那一行：[译] 已翻译 · 原文/译文 切换 ……… 由谁提供
+  Widget _translationFooter(
+    BuildContext context, {
+    required bool showingOriginal,
+    VoidCallback? onToggle,
+  }) {
+    final cs = Theme.of(context).colorScheme;
+    final muted = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        children: [
+          Icon(Icons.translate, size: 13, color: cs.onSurfaceVariant),
+          const SizedBox(width: 4),
+          Text(t.common.translatedTag, style: muted),
+          if (onToggle != null) ...[
+            Text('  ·  ', style: muted),
+            InkWell(
+              borderRadius: BorderRadius.circular(4),
+              onTap: onToggle,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                child: Text(
+                  showingOriginal
+                      ? t.common.translationText
+                      : t.common.originalText,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: cs.primary,
+                  ),
+                ),
+              ),
+            ),
+          ],
+          const Spacer(),
+          translationPoweredByWidget(context, fontSize: 10),
+        ],
+      ),
+    );
   }
 
   Widget _buildTranslationControls(BuildContext context) {
@@ -1409,18 +1668,28 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         ? maxImageHeight.clamp(120.0, 260.0).toDouble()
         : 200.0;
 
-    // Collect the images rendered during this build (in order).
-    final normalImageRecords = <_MarkdownNormalImageRecord>[];
-    final config = _buildMarkdownConfig(
-      context,
-      isDark,
-      maxImageHeight,
-      normalImagePlaceholderHeight,
-      normalImageRecords,
+    final source = _showOriginal ? widget.data : _displayData;
+    final theme = Theme.of(context);
+    final parsed = _parse(
+      source,
+      (images) => _buildMarkdownConfig(
+        context,
+        isDark,
+        maxImageHeight,
+        normalImagePlaceholderHeight,
+        images,
+      ),
+      Object.hash(
+        source,
+        theme.colorScheme,
+        theme.textTheme.bodyMedium?.fontFamily,
+        MediaQuery.textScalerOf(context),
+        maxImageHeight,
+        widget.baseTextStyle,
+        widget.showHorizontalRules,
+      ),
     );
-
-    final markdownContent = _buildMarkdownContent(config);
-    _lastRenderedNormalImages = normalImageRecords;
+    final markdownContent = _buildMarkdownContent(parsed);
 
     return Padding(
       padding: widget.padding,
@@ -1429,14 +1698,49 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (widget.translationButtonAtTop) _buildTranslationControls(context),
-          markdownContent,
+          _buildContentWithTranslation(context, markdownContent),
           if (!widget.translationButtonAtTop)
             _buildTranslationControls(context),
-          _buildTranslationSection(context),
         ],
       ),
     );
   }
+}
+
+// 包里一到三级标题自带一条下划线（`HeadingConfig.divider`）。放在评论 / 简介这种
+// 短正文里，它看起来像一条分隔线，把标题和它下面的内容隔开了；这里一律不要。
+class _H1NoRule extends H1Config {
+  const _H1NoRule({required super.style});
+
+  @override
+  HeadingDivider? get divider => null;
+}
+
+class _H2NoRule extends H2Config {
+  const _H2NoRule({required super.style});
+
+  @override
+  HeadingDivider? get divider => null;
+}
+
+class _H3NoRule extends H3Config {
+  const _H3NoRule({required super.style});
+
+  @override
+  HeadingDivider? get divider => null;
+}
+
+/// 只裁上下、不裁左右：译文切换时高度在过渡（多出来的部分要裁掉），
+/// 宽度不参与过渡，不能把还没淡出的那段文字从右边切掉。
+class _VerticalOnlyClipper extends CustomClipper<Rect> {
+  const _VerticalOnlyClipper();
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(-1e5, 0, size.width + 1e5, size.height);
+
+  @override
+  bool shouldReclip(_VerticalOnlyClipper oldClipper) => false;
 }
 
 class _MarkdownNormalImageRecord {

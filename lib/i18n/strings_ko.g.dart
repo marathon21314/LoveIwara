@@ -103,6 +103,10 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchKo pagedSearch = _TranslationsPagedSearchKo._(_root);
 	@override late final _TranslationsPollKo poll = _TranslationsPollKo._(_root);
 	@override late final _TranslationsFrameInterpKo frameInterp = _TranslationsFrameInterpKo._(_root);
+	@override late final _TranslationsTagsPromoKo tagsPromo = _TranslationsTagsPromoKo._(_root);
+	@override late final _TranslationsUserRoleKo userRole = _TranslationsUserRoleKo._(_root);
+	@override late final _TranslationsDonateKo donate = _TranslationsDonateKo._(_root);
+	@override late final _TranslationsTagPickerKo tagPicker = _TranslationsTagPickerKo._(_root);
 }
 
 // Path: personalProfile
@@ -348,6 +352,10 @@ class _TranslationsCommonKo extends TranslationsCommonEn {
 	@override String get publishedAt => '게시일';
 	@override String get externalVideo => '외부 동영상';
 	@override String get originalText => '원문';
+	@override String get translatedTag => '번역됨';
+	@override String get translationText => '번역문';
+	@override String get alreadyInTargetLanguage => '이미 번역할 언어로 되어 있습니다';
+	@override String get translatingShort => '번역 중';
 	@override String get showOriginalText => '원문 표시';
 	@override String get showProcessedText => '처리된 텍스트 표시';
 	@override String get preview => '미리보기';
@@ -856,7 +864,7 @@ class _TranslationsSettingsKo extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => '포럼 답글 인용 비활성화';
 	@override String get disableForumReplyQuoteDesc => '포럼에서 답글을 작성할 때 답글 대상 층 정보를 함께 전송하지 않습니다';
 	@override String get theaterMode => '극장 모드';
-	@override String get theaterModeDesc => '켜면 플레이어 배경이 동영상 커버의 블러 처리된 버전으로 설정됩니다';
+	@override String get theaterModeDesc => '영상 주변의 검은 여백에 현재 화면의 은은한 빛이 번지며 영상에 따라 바뀝니다';
 	@override String get appLinks => '앱 링크';
 	@override String get defaultBrowser => '기본 브라우저';
 	@override String get defaultBrowserDesc => '시스템 설정에서 기본 링크 설정 항목을 열고 iwara.tv 웹사이트 링크를 추가해 주세요';
@@ -866,18 +874,12 @@ class _TranslationsSettingsKo extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownKo extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 전용 Markdown 문법';
 	@override String get internalLink => '내부 링크';
 	@override String get supportAutoConvertLinkBelow => '다음 링크의 자동 변환을 지원합니다:';
-	@override String get convertLinkExample => '🎬 동영상 링크\n🖼️ 이미지 링크\n👤 사용자 링크\n📌 포럼 링크\n🎵 재생목록 링크\n💬 스레드 링크';
 	@override String get mentionUser => '사용자 멘션';
 	@override String get mentionUserDescription => '@ 뒤에 사용자 이름을 입력하면 자동으로 사용자 링크로 변환됩니다';
 	@override String get markdownBasicSyntax => 'Markdown 기본 문법';
@@ -2036,8 +2037,7 @@ class _TranslationsDisplaySettingsKo extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => '하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다';
 	@override String get mediaCardSettings => '미디어 카드';
 	@override String get followingMarkTitle => '팔로우한 작성자 표시';
-	@override String get followingMarkDesc => '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)';
-	@override String get followingMarkTag => '팔로잉';
+	@override String get followingMarkDesc => '팔로우한 사람의 아바타 오른쪽 아래에 체크, 특별 팔로우에는 별을 표시합니다. 구독 페이지에서는 별만, 작성자 페이지에서는 작성자 본인에게 표시하지 않습니다';
 }
 
 // Path: layoutSettings
@@ -3167,6 +3167,8 @@ class _TranslationsAiKo extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => '컨텍스트 길이';
+	@override String get contextWindowUnknown => '카탈로그에 없음. 모델 문서를 참고하세요';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpKo extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorKo error = _TranslationsFrameInterpErrorKo._(_root);
 	@override late final _TranslationsFrameInterpNotificationKo notification = _TranslationsFrameInterpNotificationKo._(_root);
 	@override late final _TranslationsFrameInterpComponentKo component = _TranslationsFrameInterpComponentKo._(_root);
+	@override late final _TranslationsFrameInterpRemoteKo remote = _TranslationsFrameInterpRemoteKo._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoKo extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '태그가 너무 적나요? 태그 관리가 번거롭나요? 작가에게 웹 확장 프로그램을 추천해 보세요';
+	@override String get title => '작가가 더 쉽게 태그를 달 수 있도록';
+	@override String get tagline => '크리에이터용 Iwara 웹 확장 · 데스크톱 브라우저에서 사용';
+	@override String get intro => '작가에게 추천하면 태그를 고르고 정리하기가 훨씬 쉬워집니다.';
+	@override String get fTags => '다국어 태그 선택';
+	@override String get fPublish => '단계별 게시';
+	@override String get fDrafts => '초안과 템플릿';
+	@override String get fWall => '작품 관리 월';
+	@override String get open => '확장 프로그램 보기';
+}
+
+// Path: userRole
+class _TranslationsUserRoleKo extends TranslationsUserRoleEn {
+	_TranslationsUserRoleKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '일반 사용자';
+	@override String get current => '현재';
+	@override String get limitedCan => '댓글, 포럼 글·답글 작성과 작품 업로드가 가능합니다';
+	@override String get limitedReview => '올린 내용은 모더레이터 검토를 거칩니다: 몇 분~며칠';
+	@override String get limitedPromote => '승급 기준은 댓글과 포럼 답글입니다: 승인된 것이 충분히 쌓이면 자동으로 일반 사용자가 됩니다. 영상·이미지 업로드로 올라가는 것이 아닙니다';
+	@override String get limitedBanned => '차단 이력이 있는 계정은 여기로 내려오고 자동 승급되지 않습니다';
+	@override String get restrictedBasic => '사이트의 가장 기본적인 기능만';
+	@override String get restrictedNoInteract => '다른 사용자와 전혀 상호작용할 수 없음';
+	@override String get restrictedWho => '차단된 계정이나 특수한 경우';
+	@override String get admin => '관리자';
+	@override String get adminDesc => '사이트의 모든 기능을 사용할 수 있습니다.';
+	@override String get officer => '오피서';
+	@override String get officerDesc => '페이지·규칙 등 관리 기능을 다루며 가장 강한 처리 권한을 가집니다.';
+	@override String get moderator => '모더레이터';
+	@override String get moderatorDesc => '기본 관리 담당: 사용자 차단, 게시물 수정·삭제.';
+	@override String get janitor => '커뮤니티 어시스턴트';
+	@override String get janitorDesc => '일반 사용자가 볼 수 없는 페이지(비공개 영상, 관리 패널 등)에 접근하고 경고를 줄 수 있습니다. 프리미엄 혜택도 모두 받습니다.';
+	@override String get limited => '제한 사용자';
+	@override String get restricted => '제약 사용자';
+}
+
+// Path: donate
+class _TranslationsDonateKo extends TranslationsDonateEn {
+	_TranslationsDonateKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '후원';
+	@override String title({required Object name}) => '${name} 후원하기';
+	@override String get lead => 'Iwara 후원은 사이트 전용 화폐 Wura로 진행되며, 웹사이트에서 진행합니다.';
+	@override String get step1Title => 'Wura 준비';
+	@override String get step1 => 'Iwara 숍에서 Wura 바우처를 구매하면 코드가 이메일로 옵니다';
+	@override String get step2Title => '지갑에 충전';
+	@override String get step2 => '웹사이트에서 코드를 등록하면 잔액이 지갑에 표시됩니다';
+	@override String get step3Title => '프로필에서 후원';
+	@override String step3({required Object name}) => '${name}의 프로필에서 「후원」을 누르고 금액과 메시지를 입력하세요';
+	@override String get whatIsWura => 'Wura란?';
+	@override String get loadFailed => '설명을 불러오지 못했습니다. 웹사이트에서 확인해 주세요';
+	@override String get openWeb => '웹사이트에서 후원하기';
+	@override String whyOnlySome({required Object program}) => '왜 어떤 작가에게만 이 버튼이 있나요? 후원은 Iwara \'${program}\'에 가입한 작가만 받을 수 있어서, 그 작가의 영상·갤러리·프로필에만 버튼이 보입니다.';
+	@override String get programName => '크리에이터 프로그램';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerKo extends TranslationsTagPickerEn {
+	_TranslationsTagPickerKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '태그';
+	@override String get searchHint => '태그 검색';
+	@override String get clearSearch => '검색 지우기';
+	@override String get translatedShort => '번역';
+	@override String get originalShort => '원문';
+	@override String get showTranslated => '번역 이름 표시';
+	@override String get showOriginal => '원래 이름 표시';
+	@override String get browseAll => '전체 태그 둘러보기';
+	@override String get browseByGroup => '그룹별로 둘러보기';
+	@override String get back => '뒤로';
+	@override String get close => '닫기';
+	@override String get recommended => '추천';
+	@override String get allGroups => '전체 그룹';
+	@override String get searchTitle => '검색';
+	@override String get noMatch => '일치하는 태그가 없습니다';
+	@override String get unknownTag => '사전에 없음';
+	@override String get exclude => '제외';
+	@override String get toInclude => '포함으로 변경';
+	@override String get toExclude => '제외로 변경';
+	@override String get select => '선택';
+	@override String get deselect => '선택 해제';
+	@override String removeTag({required Object name}) => '${name} 빼기';
+	@override String get modeAll => '모두';
+	@override String get modeAny => '하나라도';
+	@override String get modeLabel => '여러 태그 일치 방식';
+	@override String get clear => '비우기';
+	@override String get cancel => '취소';
+	@override String get apply => '적용';
+	@override String get done => '완료';
+	@override String selectedCount({required Object n}) => '${n}개 선택됨';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} / ${limit} 사용 중';
+	@override String limitReached({required Object limit}) => '최대 ${limit}개';
+	@override String get alreadyListed => '이미 목록에 있습니다';
+	@override String sameAs({required Object name}) => '${name}와 같음';
+	@override String get otherBlock => '기타';
+	@override String drillInto({required Object name, required Object n}) => '${name} 아래 태그 ${n}개';
+	@override String get toc => '이 페이지 목차';
+	@override String get needCategory => '카테고리 선택';
+	@override late final _TranslationsTagPickerHomeKo home = _TranslationsTagPickerHomeKo._(_root);
+	@override late final _TranslationsTagPickerWorkKo work = _TranslationsTagPickerWorkKo._(_root);
+	@override late final _TranslationsTagPickerDisplayKo display = _TranslationsTagPickerDisplayKo._(_root);
+	@override late final _TranslationsTagPickerManageKo manage = _TranslationsTagPickerManageKo._(_root);
+	@override Map<String, String> get groups => {
+		'work': '작품',
+		'character': '캐릭터',
+		'music': '음악',
+		'genre': '장르',
+		'appearance': '외모',
+		'outfit': '의상',
+		'adult': '성인',
+		'creator': '제작자',
+		'format': '사양',
+		'category': '카테고리',
+		'other': '기타',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': '게임',
+		'work_anime_manga': '애니 · 만화',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': '버추얼 싱어',
+		'work_film_tv': '영화 · 드라마',
+		'work_other': '기타',
+		'character_game': '게임',
+		'character_anime_manga': '애니 · 만화',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': '버추얼 싱어',
+		'character_film_tv': '영화 · 드라마',
+		'character_original': '오리지널',
+		'character_other': '기타',
+		'music_song': '곡',
+		'music_artist': '가수 · 그룹',
+		'appearance_hair_eyes': '머리색 · 눈동자색',
+		'appearance_body': '체형',
+		'appearance_species': '종족 · 동물 귀',
+		'appearance_other': '기타',
+		'outfit_swimwear': '수영복',
+		'outfit_underwear': '속옷',
+		'outfit_uniform': '제복',
+		'outfit_traditional': '전통 의상',
+		'outfit_costume': '코스튬',
+		'outfit_accessory': '액세서리',
+		'outfit_exposure': '착의 상태',
+		'outfit_other': '기타',
+		'act_sex': '섹스',
+		'act_oral': '오럴',
+		'act_anal': '애널',
+		'act_masturbation': '자위',
+		'act_toy': '도구',
+		'act_group': '다인',
+		'act_position': '체위',
+		'act_other': '기타 행위',
+		'fetish_relationship': '관계',
+		'fetish_domination': '지배',
+		'fetish_body': '신체',
+		'fetish_fluid': '체액',
+		'fetish_monster': '이종',
+		'fetish_other': '기타 페티시',
+		'genre_dance': '댄스',
+		'genre_story': '스토리',
+		'genre_music_video': 'MV · 커버 댄스',
+		'genre_animation': '그림체 · 애니메이션',
+		'genre_parody': '패러디',
+		'genre_setting': '배경 · 기념일',
+		'genre_other': '기타',
+		'format_quality': '화질',
+		'format_orientation': '화면비',
+		'format_camera': '카메라 · 시점',
+		'format_vr': 'VR',
+		'format_tool': '도구',
+		'format_other': '기타',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorKo extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '완성된 파일을 저장하지 못했습니다';
 	@override String get sourceMissing => '동영상 파일이 더 이상 없습니다';
 	@override String get backgrounded => '앱이 백그라운드로 전환되어 중단되었습니다. 돌아오면 자동으로 다시 시작합니다';
+	@override String get remoteUnreachable => '보간을 처리하는 PC에 연결할 수 없습니다';
+	@override String get remoteUnauthorized => 'PC에서 페어링을 취소했습니다. 다시 페어링하세요';
+	@override String get remoteRejected => 'PC에서 이 영상을 처리하지 못했습니다';
+	@override String get remoteCancelled => 'PC에서 취소되었습니다';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentKo extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => '이 기기에서는 프레임 보간을 사용할 수 없습니다';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteKo extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'PC에서 프레임 보간';
+	@override String get title => 'LAN 프레임 보간';
+	@override String get preferRemote => 'PC에서 보간';
+	@override String get unpair => '페어링 해제';
+	@override String unpairConfirm({required Object name}) => '"${name}"과(와)의 페어링을 해제할까요? 보간은 이 기기에서 처리됩니다.';
+	@override String get myComputer => '내 컴퓨터';
+	@override String get address => '주소';
+	@override String get nearby => '주변 PC';
+	@override String get manualAdd => '주소 입력';
+	@override String get addressHint => '예: 192.168.1.5:47821';
+	@override String get addressInvalid => '주소 형식이 올바르지 않습니다';
+	@override String get probeFailed => '이 주소에서 보간 서비스를 찾지 못했습니다';
+	@override String get pairTooMany => '시도 횟수가 너무 많습니다. 잠시 후 PC에 표시된 새 코드로 다시 시도하세요.';
+	@override String get pairUnreachable => '이 PC에 연결할 수 없습니다';
+	@override String get pairError => '페어링 실패';
+	@override String get hostTitle => 'LAN 프레임 보간 서비스';
+	@override String hostStartFailed({required Object error}) => '서비스를 시작하지 못했습니다: ${error}';
+	@override String get pairingCode => '페어링 코드';
+	@override String get firewallHint => '휴대폰에서 이 PC가 보이지 않으면 방화벽에서 이 앱이 허용되어 있는지 확인하거나, 위 주소를 휴대폰에 직접 입력하세요.';
+	@override String get pairedDevices => '페어링된 휴대폰';
+	@override String get revoke => '취소';
+	@override String revokeConfirm({required Object name}) => '취소하면 "${name}"은(는) 다시 페어링하기 전까지 이 PC에 보간을 맡길 수 없습니다.';
+	@override String get thisDevice => '이 기기';
+	@override String get online => '온라인';
+	@override String get offline => '연결 안 됨';
+	@override String get troubleshoot => '컴퓨터를 찾을 수 없나요?';
+	@override String get checkSameWifi => '휴대폰과 컴퓨터를 같은 Wi-Fi에 연결';
+	@override String get checkVpn => '휴대폰의 VPN·프록시 끄기';
+	@override String get checkFirewall => '컴퓨터 방화벽에서 이 앱 허용';
+	@override String get checkRouter => '공유기 AP 격리 끄기, 게스트 네트워크 아님';
+	@override String pairedAt({required Object time}) => '${time}에 페어링됨';
+	@override String get copyAddress => '주소 복사';
+	@override String get firstUseHostTitle => '휴대폰에서 이 컴퓨터로 보간할 수 있게 할까요?';
+	@override String get firstUseHostBody => 'LAN 프레임 보간 서비스를 켜면 같은 Wi-Fi의 휴대폰이 보간을 이 컴퓨터에 맡길 수 있어 휴대폰보다 훨씬 빠릅니다. 설정 › LAN 프레임 보간에서 언제든 끌 수 있습니다.';
+	@override String get firstUseHostAction => '켜기';
+	@override String get firstUseNotNow => '나중에';
+	@override String get firstUseClientTitle => '컴퓨터로 보간할까요?';
+	@override String get firstUseClientBody => '휴대폰에서 보간하면 느려서 영상 하나에 오래 걸릴 수 있습니다. 같은 Wi-Fi에 이 앱이 설치된 컴퓨터가 있으면 대신 처리할 수 있습니다.';
+	@override String get firstUseClientLocal => '이 휴대폰에서 보간';
+	@override String get firstUseClientConnect => '컴퓨터 연결';
+	@override String get checkDesktopService => '컴퓨터에서 이 앱을 열고 설정 › LAN 프레임 보간에서 LAN 프레임 보간 서비스를 켜세요';
+	@override String get hostHelpTitle => '이 페이지는 무엇인가요?';
+	@override String get hostHelpWhat => '같은 Wi-Fi에 있는 휴대폰의 프레임 보간을 이 컴퓨터가 대신 처리합니다. 훨씬 빠르고 휴대폰도 뜨거워지지 않습니다.';
+	@override String get hostHelpStep1 => '여기서 「LAN 프레임 보간 서비스」를 켜세요';
+	@override String get hostHelpStep2 => '휴대폰에서 「설정 › LAN 프레임 보간」으로 가서 이 컴퓨터를 누르고 여기 표시된 페어링 코드를 입력하세요';
+	@override String get hostHelpStep3 => '이후 휴대폰에서 시작한 보간은 이 컴퓨터에서 실행되고, 끝나면 휴대폰이 결과를 자동으로 가져갑니다';
+	@override String get hostHelpKeepOpen => '처리 중에는 이 앱을 켜 두세요. 휴대폰과 컴퓨터는 같은 Wi-Fi에 연결되어 있어야 합니다';
+	@override String fromDevice({required Object name}) => '${name}에서';
+	@override String uploading({required Object percent}) => 'PC로 전송 중 · ${percent}%';
+	@override String queued({required Object count}) => 'PC에서 대기 중 · 앞에 ${count}개';
+	@override String get remotePreparing => 'PC에서 준비 중…';
+	@override String processing({required Object percent, required Object speed}) => 'PC에서 처리 중 · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => '결과 받는 중 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeKo extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => '자주 쓰는 태그';
+	@override String get recent => '최근';
+	@override String get used => '써 본 태그';
+	@override String get sens => '민감';
+	@override String get folderTop => '폴더 안 태그';
+	@override String get hot => '인기';
+	@override String get mine => '내 자주 쓰는 태그';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkKo extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => '캐릭터';
+	@override String get sequels => '시리즈 · 후속작';
+	@override String get others => '기타';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayKo extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => '태그 작업';
+	@override String get watch => '영상 보기';
+	@override String get favorite => '자주 쓰는';
+	@override String get block => '차단';
+	@override String get copy => '복사';
+	@override String watchTag({required Object name}) => '「${name}」 영상 보기';
+	@override String get addFavorite => '자주 쓰는 태그에 추가';
+	@override String get removeFavorite => '자주 쓰는 태그에서 빼기';
+	@override String get blockTag => '이 태그 차단';
+	@override String get copyId => '원래 이름 복사';
+	@override String copied({required Object id}) => '${id} 복사됨';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageKo extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => '태그 차단';
+	@override String get add => '추가';
+	@override String get replaceTitle => '태그 바꾸기';
+	@override String get replace => '바꾸기';
+	@override String get details => '상세';
+	@override String get unblockTag => '이 태그 차단 해제';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5547,6 +5868,10 @@ extension on TranslationsKo {
 			'common.publishedAt' => '게시일',
 			'common.externalVideo' => '외부 동영상',
 			'common.originalText' => '원문',
+			'common.translatedTag' => '번역됨',
+			'common.translationText' => '번역문',
+			'common.alreadyInTargetLanguage' => '이미 번역할 언어로 되어 있습니다',
+			'common.translatingShort' => '번역 중',
 			'common.showOriginalText' => '원문 표시',
 			'common.showProcessedText' => '처리된 텍스트 표시',
 			'common.preview' => '미리보기',
@@ -5852,12 +6177,12 @@ extension on TranslationsKo {
 			'settings.basicSettings' => '기본 설정',
 			'settings.personalizedSettings' => '개인화 설정',
 			'settings.otherSettings' => '기타 설정',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '검색 설정',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => '이 설정은 동영상을 다시 재생할 때 이전 설정을 사용할지 여부를 결정합니다.',
 			'settings.playControl' => '재생 제어',
 			'settings.playbackSpeedSettings' => '재생 및 속도',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '재생 동작',
 			'settings.enhancementSettings' => '극장 및 향상',
 			'settings.fastForwardTime' => '빨리 감기 시간',
@@ -6010,7 +6335,7 @@ extension on TranslationsKo {
 			'settings.disableForumReplyQuote' => '포럼 답글 인용 비활성화',
 			'settings.disableForumReplyQuoteDesc' => '포럼에서 답글을 작성할 때 답글 대상 층 정보를 함께 전송하지 않습니다',
 			'settings.theaterMode' => '극장 모드',
-			'settings.theaterModeDesc' => '켜면 플레이어 배경이 동영상 커버의 블러 처리된 버전으로 설정됩니다',
+			'settings.theaterModeDesc' => '영상 주변의 검은 여백에 현재 화면의 은은한 빛이 번지며 영상에 따라 바뀝니다',
 			'settings.appLinks' => '앱 링크',
 			'settings.defaultBrowser' => '기본 브라우저',
 			'settings.defaultBrowserDesc' => '시스템 설정에서 기본 링크 설정 항목을 열고 iwara.tv 웹사이트 링크를 추가해 주세요',
@@ -6020,18 +6345,12 @@ extension on TranslationsKo {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6370,10 +6689,10 @@ extension on TranslationsKo {
 			'settings.keybinding.actionGalleryPlayPause' => '재생 / 일시정지',
 			'settings.keybinding.actionGallerySeekBackward' => '되감기',
 			'settings.keybinding.actionGallerySeekForward' => '빨리 감기',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => '음소거 전환',
 			'settings.keybinding.actionPlayPause' => '재생 / 일시정지',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '속도 증가',
 			'settings.keybinding.actionSpeedDown' => '속도 감소',
 			'settings.keybinding.actionSeekForward' => '앞으로 탐색',
@@ -6884,10 +7203,10 @@ extension on TranslationsKo {
 			'videoDetail.gestureGuide.quest.still' => '정지 일러스트',
 			'videoDetail.gestureGuide.quest.done' => '알겠습니다, 계속',
 			'videoDetail.gestureGuide.quest.leftController' => '왼손',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => '오른손',
 			'videoDetail.gestureGuide.quest.trigger' => '검지 트리거',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => '그립 버튼',
 			'videoDetail.gestureGuide.quest.bothGrips' => '양쪽 그립 버튼',
 			'videoDetail.gestureGuide.quest.stick' => '썸스틱',
@@ -7071,7 +7390,6 @@ extension on TranslationsKo {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 전용 Markdown 문법',
 			'markdown.internalLink' => '내부 링크',
 			'markdown.supportAutoConvertLinkBelow' => '다음 링크의 자동 변환을 지원합니다:',
-			'markdown.convertLinkExample' => '🎬 동영상 링크\n🖼️ 이미지 링크\n👤 사용자 링크\n📌 포럼 링크\n🎵 재생목록 링크\n💬 스레드 링크',
 			'markdown.mentionUser' => '사용자 멘션',
 			'markdown.mentionUserDescription' => '@ 뒤에 사용자 이름을 입력하면 자동으로 사용자 링크로 변환됩니다',
 			'markdown.markdownBasicSyntax' => 'Markdown 기본 문법',
@@ -7398,11 +7716,11 @@ extension on TranslationsKo {
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -7912,11 +8230,11 @@ extension on TranslationsKo {
 			'translation.fallbackTranslationFailed' => '일반 번역으로의 대체도 실패했습니다',
 			'translation.translationSettings' => '번역 설정',
 			'translation.enableGoogleTranslation' => 'Google 번역 사용',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => '생각 중...',
 			'translation.thoughtProcess' => '사고 과정',
 			'translation.modelCompatibility' => '모델 호환성',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => '추론 모델(o1/o3, DeepSeek-R1, QwQ) 등 최신 모델에 맞게 요청 매개변수를 조정합니다',
 			'translation.reasoningModel' => '추론 모델',
 			'translation.reasoningModelDescription' => 'o1/o3, DeepSeek-R1, QwQ 등에 사용합니다. 프롬프트를 사용자 메시지에 합치고, 온도를 생략하며, max_completion_tokens를 사용합니다',
@@ -7996,8 +8314,7 @@ extension on TranslationsKo {
 			'displaySettings.customNavigationOrderDesc' => '하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다',
 			'displaySettings.mediaCardSettings' => '미디어 카드',
 			'displaySettings.followingMarkTitle' => '팔로우한 작성자 표시',
-			'displaySettings.followingMarkDesc' => '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)',
-			'displaySettings.followingMarkTag' => '팔로잉',
+			'displaySettings.followingMarkDesc' => '팔로우한 사람의 아바타 오른쪽 아래에 체크, 특별 팔로우에는 별을 표시합니다. 구독 페이지에서는 별만, 작성자 페이지에서는 작성자 본인에게 표시하지 않습니다',
 			'layoutSettings.title' => '레이아웃 설정',
 			'layoutSettings.descriptionTitle' => '레이아웃 구성 설명',
 			'layoutSettings.descriptionContent' => '여기서의 구성은 동영상 및 갤러리 목록 페이지에 표시되는 열 수를 결정합니다. 자동 모드를 선택하면 시스템이 화면 너비에 따라 자동으로 조정하고, 수동 모드를 선택하면 열 수를 고정할 수 있습니다.',
@@ -8426,12 +8743,12 @@ extension on TranslationsKo {
 			'firstTimeSetup.completion.checkboxSubtitle' => '동의하지 않으면 앱을 사용할 수 없습니다',
 			'firstTimeSetup.common.settingsChangeableTip' => '이 설정은 언제든지 설정에서 변경할 수 있습니다',
 			'firstTimeSetup.common.previousStep' => '이전 단계',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '다음 단계',
 			'firstTimeSetup.common.finishSetup' => '설정 완료',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '먼저 사용자 약관과 커뮤니티 규칙에 동의해 주세요',
 			'proxyHelper.systemProxyDetected' => '시스템 프록시 감지됨',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => '복사됨',
 			'proxyHelper.copy' => '복사',
 			'tagSelector.selectTags' => '태그 선택',
@@ -8940,12 +9257,12 @@ extension on TranslationsKo {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9123,6 +9440,8 @@ extension on TranslationsKo {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => '컨텍스트 길이',
+			'ai.contextWindowUnknown' => '카탈로그에 없음. 모델 문서를 참고하세요',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9271,10 +9590,241 @@ extension on TranslationsKo {
 			'frameInterp.error.finalizeFailed' => '완성된 파일을 저장하지 못했습니다',
 			'frameInterp.error.sourceMissing' => '동영상 파일이 더 이상 없습니다',
 			'frameInterp.error.backgrounded' => '앱이 백그라운드로 전환되어 중단되었습니다. 돌아오면 자동으로 다시 시작합니다',
+			'frameInterp.error.remoteUnreachable' => '보간을 처리하는 PC에 연결할 수 없습니다',
+			'frameInterp.error.remoteUnauthorized' => 'PC에서 페어링을 취소했습니다. 다시 페어링하세요',
+			'frameInterp.error.remoteRejected' => 'PC에서 이 영상을 처리하지 못했습니다',
+			'frameInterp.error.remoteCancelled' => 'PC에서 취소되었습니다',
 			'frameInterp.notification.title' => '프레임 보간 중',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => '프레임 보간 중 · 대기 ${count}개',
 			'frameInterp.notification.waiting' => '시작 대기 중',
 			'frameInterp.component.unsupported' => '이 기기에서는 프레임 보간을 사용할 수 없습니다',
+			'frameInterp.remote.entry' => 'PC에서 프레임 보간',
+			'frameInterp.remote.title' => 'LAN 프레임 보간',
+			'frameInterp.remote.preferRemote' => 'PC에서 보간',
+			'frameInterp.remote.unpair' => '페어링 해제',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '"${name}"과(와)의 페어링을 해제할까요? 보간은 이 기기에서 처리됩니다.',
+			'frameInterp.remote.myComputer' => '내 컴퓨터',
+			'frameInterp.remote.address' => '주소',
+			'frameInterp.remote.nearby' => '주변 PC',
+			'frameInterp.remote.manualAdd' => '주소 입력',
+			'frameInterp.remote.addressHint' => '예: 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => '주소 형식이 올바르지 않습니다',
+			'frameInterp.remote.probeFailed' => '이 주소에서 보간 서비스를 찾지 못했습니다',
+			'frameInterp.remote.pairTooMany' => '시도 횟수가 너무 많습니다. 잠시 후 PC에 표시된 새 코드로 다시 시도하세요.',
+			'frameInterp.remote.pairUnreachable' => '이 PC에 연결할 수 없습니다',
+			'frameInterp.remote.pairError' => '페어링 실패',
+			'frameInterp.remote.hostTitle' => 'LAN 프레임 보간 서비스',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => '서비스를 시작하지 못했습니다: ${error}',
+			'frameInterp.remote.pairingCode' => '페어링 코드',
+			'frameInterp.remote.firewallHint' => '휴대폰에서 이 PC가 보이지 않으면 방화벽에서 이 앱이 허용되어 있는지 확인하거나, 위 주소를 휴대폰에 직접 입력하세요.',
+			'frameInterp.remote.pairedDevices' => '페어링된 휴대폰',
+			'frameInterp.remote.revoke' => '취소',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '취소하면 "${name}"은(는) 다시 페어링하기 전까지 이 PC에 보간을 맡길 수 없습니다.',
+			'frameInterp.remote.thisDevice' => '이 기기',
+			'frameInterp.remote.online' => '온라인',
+			'frameInterp.remote.offline' => '연결 안 됨',
+			'frameInterp.remote.troubleshoot' => '컴퓨터를 찾을 수 없나요?',
+			'frameInterp.remote.checkSameWifi' => '휴대폰과 컴퓨터를 같은 Wi-Fi에 연결',
+			'frameInterp.remote.checkVpn' => '휴대폰의 VPN·프록시 끄기',
+			'frameInterp.remote.checkFirewall' => '컴퓨터 방화벽에서 이 앱 허용',
+			'frameInterp.remote.checkRouter' => '공유기 AP 격리 끄기, 게스트 네트워크 아님',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '${time}에 페어링됨',
+			'frameInterp.remote.copyAddress' => '주소 복사',
+			'frameInterp.remote.firstUseHostTitle' => '휴대폰에서 이 컴퓨터로 보간할 수 있게 할까요?',
+			'frameInterp.remote.firstUseHostBody' => 'LAN 프레임 보간 서비스를 켜면 같은 Wi-Fi의 휴대폰이 보간을 이 컴퓨터에 맡길 수 있어 휴대폰보다 훨씬 빠릅니다. 설정 › LAN 프레임 보간에서 언제든 끌 수 있습니다.',
+			'frameInterp.remote.firstUseHostAction' => '켜기',
+			'frameInterp.remote.firstUseNotNow' => '나중에',
+			'frameInterp.remote.firstUseClientTitle' => '컴퓨터로 보간할까요?',
+			'frameInterp.remote.firstUseClientBody' => '휴대폰에서 보간하면 느려서 영상 하나에 오래 걸릴 수 있습니다. 같은 Wi-Fi에 이 앱이 설치된 컴퓨터가 있으면 대신 처리할 수 있습니다.',
+			'frameInterp.remote.firstUseClientLocal' => '이 휴대폰에서 보간',
+			'frameInterp.remote.firstUseClientConnect' => '컴퓨터 연결',
+			'frameInterp.remote.checkDesktopService' => '컴퓨터에서 이 앱을 열고 설정 › LAN 프레임 보간에서 LAN 프레임 보간 서비스를 켜세요',
+			'frameInterp.remote.hostHelpTitle' => '이 페이지는 무엇인가요?',
+			'frameInterp.remote.hostHelpWhat' => '같은 Wi-Fi에 있는 휴대폰의 프레임 보간을 이 컴퓨터가 대신 처리합니다. 훨씬 빠르고 휴대폰도 뜨거워지지 않습니다.',
+			'frameInterp.remote.hostHelpStep1' => '여기서 「LAN 프레임 보간 서비스」를 켜세요',
+			'frameInterp.remote.hostHelpStep2' => '휴대폰에서 「설정 › LAN 프레임 보간」으로 가서 이 컴퓨터를 누르고 여기 표시된 페어링 코드를 입력하세요',
+			'frameInterp.remote.hostHelpStep3' => '이후 휴대폰에서 시작한 보간은 이 컴퓨터에서 실행되고, 끝나면 휴대폰이 결과를 자동으로 가져갑니다',
+			'frameInterp.remote.hostHelpKeepOpen' => '처리 중에는 이 앱을 켜 두세요. 휴대폰과 컴퓨터는 같은 Wi-Fi에 연결되어 있어야 합니다',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '${name}에서',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'PC로 전송 중 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'PC에서 대기 중 · 앞에 ${count}개',
+			'frameInterp.remote.remotePreparing' => 'PC에서 준비 중…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC에서 처리 중 · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '결과 받는 중 · ${percent}%',
+			'tagsPromo.line' => '태그가 너무 적나요? 태그 관리가 번거롭나요? 작가에게 웹 확장 프로그램을 추천해 보세요',
+			'tagsPromo.title' => '작가가 더 쉽게 태그를 달 수 있도록',
+			'tagsPromo.tagline' => '크리에이터용 Iwara 웹 확장 · 데스크톱 브라우저에서 사용',
+			'tagsPromo.intro' => '작가에게 추천하면 태그를 고르고 정리하기가 훨씬 쉬워집니다.',
+			'tagsPromo.fTags' => '다국어 태그 선택',
+			'tagsPromo.fPublish' => '단계별 게시',
+			'tagsPromo.fDrafts' => '초안과 템플릿',
+			'tagsPromo.fWall' => '작품 관리 월',
+			'tagsPromo.open' => '확장 프로그램 보기',
+			'userRole.user' => '일반 사용자',
+			'userRole.current' => '현재',
+			'userRole.limitedCan' => '댓글, 포럼 글·답글 작성과 작품 업로드가 가능합니다',
+			'userRole.limitedReview' => '올린 내용은 모더레이터 검토를 거칩니다: 몇 분~며칠',
+			'userRole.limitedPromote' => '승급 기준은 댓글과 포럼 답글입니다: 승인된 것이 충분히 쌓이면 자동으로 일반 사용자가 됩니다. 영상·이미지 업로드로 올라가는 것이 아닙니다',
+			'userRole.limitedBanned' => '차단 이력이 있는 계정은 여기로 내려오고 자동 승급되지 않습니다',
+			'userRole.restrictedBasic' => '사이트의 가장 기본적인 기능만',
+			'userRole.restrictedNoInteract' => '다른 사용자와 전혀 상호작용할 수 없음',
+			'userRole.restrictedWho' => '차단된 계정이나 특수한 경우',
+			'userRole.admin' => '관리자',
+			'userRole.adminDesc' => '사이트의 모든 기능을 사용할 수 있습니다.',
+			'userRole.officer' => '오피서',
+			'userRole.officerDesc' => '페이지·규칙 등 관리 기능을 다루며 가장 강한 처리 권한을 가집니다.',
+			'userRole.moderator' => '모더레이터',
+			'userRole.moderatorDesc' => '기본 관리 담당: 사용자 차단, 게시물 수정·삭제.',
+			'userRole.janitor' => '커뮤니티 어시스턴트',
+			'userRole.janitorDesc' => '일반 사용자가 볼 수 없는 페이지(비공개 영상, 관리 패널 등)에 접근하고 경고를 줄 수 있습니다. 프리미엄 혜택도 모두 받습니다.',
+			'userRole.limited' => '제한 사용자',
+			'userRole.restricted' => '제약 사용자',
+			'donate.button' => '후원',
+			'donate.title' => ({required Object name}) => '${name} 후원하기',
+			'donate.lead' => 'Iwara 후원은 사이트 전용 화폐 Wura로 진행되며, 웹사이트에서 진행합니다.',
+			'donate.step1Title' => 'Wura 준비',
+			'donate.step1' => 'Iwara 숍에서 Wura 바우처를 구매하면 코드가 이메일로 옵니다',
+			'donate.step2Title' => '지갑에 충전',
+			'donate.step2' => '웹사이트에서 코드를 등록하면 잔액이 지갑에 표시됩니다',
+			'donate.step3Title' => '프로필에서 후원',
+			'donate.step3' => ({required Object name}) => '${name}의 프로필에서 「후원」을 누르고 금액과 메시지를 입력하세요',
+			'donate.whatIsWura' => 'Wura란?',
+			'donate.loadFailed' => '설명을 불러오지 못했습니다. 웹사이트에서 확인해 주세요',
+			'donate.openWeb' => '웹사이트에서 후원하기',
+			'donate.whyOnlySome' => ({required Object program}) => '왜 어떤 작가에게만 이 버튼이 있나요? 후원은 Iwara \'${program}\'에 가입한 작가만 받을 수 있어서, 그 작가의 영상·갤러리·프로필에만 버튼이 보입니다.',
+			'donate.programName' => '크리에이터 프로그램',
+			'tagPicker.title' => '태그',
+			'tagPicker.searchHint' => '태그 검색',
+			'tagPicker.clearSearch' => '검색 지우기',
+			'tagPicker.translatedShort' => '번역',
+			'tagPicker.originalShort' => '원문',
+			'tagPicker.showTranslated' => '번역 이름 표시',
+			'tagPicker.showOriginal' => '원래 이름 표시',
+			'tagPicker.browseAll' => '전체 태그 둘러보기',
+			'tagPicker.browseByGroup' => '그룹별로 둘러보기',
+			'tagPicker.back' => '뒤로',
+			'tagPicker.close' => '닫기',
+			'tagPicker.recommended' => '추천',
+			'tagPicker.allGroups' => '전체 그룹',
+			'tagPicker.searchTitle' => '검색',
+			'tagPicker.noMatch' => '일치하는 태그가 없습니다',
+			'tagPicker.unknownTag' => '사전에 없음',
+			'tagPicker.exclude' => '제외',
+			'tagPicker.toInclude' => '포함으로 변경',
+			'tagPicker.toExclude' => '제외로 변경',
+			'tagPicker.select' => '선택',
+			'tagPicker.deselect' => '선택 해제',
+			'tagPicker.removeTag' => ({required Object name}) => '${name} 빼기',
+			'tagPicker.modeAll' => '모두',
+			'tagPicker.modeAny' => '하나라도',
+			'tagPicker.modeLabel' => '여러 태그 일치 방식',
+			'tagPicker.clear' => '비우기',
+			'tagPicker.cancel' => '취소',
+			'tagPicker.apply' => '적용',
+			'tagPicker.done' => '완료',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n}개 선택됨',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} / ${limit} 사용 중',
+			'tagPicker.limitReached' => ({required Object limit}) => '최대 ${limit}개',
+			'tagPicker.alreadyListed' => '이미 목록에 있습니다',
+			'tagPicker.sameAs' => ({required Object name}) => '${name}와 같음',
+			'tagPicker.otherBlock' => '기타',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} 아래 태그 ${n}개',
+			'tagPicker.toc' => '이 페이지 목차',
+			'tagPicker.needCategory' => '카테고리 선택',
+			'tagPicker.home.pool' => '자주 쓰는 태그',
+			'tagPicker.home.recent' => '최근',
+			'tagPicker.home.used' => '써 본 태그',
+			'tagPicker.home.sens' => '민감',
+			'tagPicker.home.folderTop' => '폴더 안 태그',
+			'tagPicker.home.hot' => '인기',
+			'tagPicker.home.mine' => '내 자주 쓰는 태그',
+			'tagPicker.work.characters' => '캐릭터',
+			'tagPicker.work.sequels' => '시리즈 · 후속작',
+			'tagPicker.work.others' => '기타',
+			'tagPicker.display.actions' => '태그 작업',
+			'tagPicker.display.watch' => '영상 보기',
+			'tagPicker.display.favorite' => '자주 쓰는',
+			'tagPicker.display.block' => '차단',
+			'tagPicker.display.copy' => '복사',
+			'tagPicker.display.watchTag' => ({required Object name}) => '「${name}」 영상 보기',
+			'tagPicker.display.addFavorite' => '자주 쓰는 태그에 추가',
+			'tagPicker.display.removeFavorite' => '자주 쓰는 태그에서 빼기',
+			'tagPicker.display.blockTag' => '이 태그 차단',
+			'tagPicker.display.copyId' => '원래 이름 복사',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} 복사됨',
+			'tagPicker.manage.blockTitle' => '태그 차단',
+			'tagPicker.manage.add' => '추가',
+			'tagPicker.manage.replaceTitle' => '태그 바꾸기',
+			'tagPicker.manage.replace' => '바꾸기',
+			'tagPicker.manage.details' => '상세',
+			'tagPicker.manage.unblockTag' => '이 태그 차단 해제',
+			'tagPicker.groups.work' => '작품',
+			'tagPicker.groups.character' => '캐릭터',
+			'tagPicker.groups.music' => '음악',
+			'tagPicker.groups.genre' => '장르',
+			'tagPicker.groups.appearance' => '외모',
+			'tagPicker.groups.outfit' => '의상',
+			'tagPicker.groups.adult' => '성인',
+			'tagPicker.groups.creator' => '제작자',
+			'tagPicker.groups.format' => '사양',
+			'tagPicker.groups.category' => '카테고리',
+			'tagPicker.groups.other' => '기타',
+			'tagPicker.subs.work_game' => '게임',
+			'tagPicker.subs.work_anime_manga' => '애니 · 만화',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => '버추얼 싱어',
+			'tagPicker.subs.work_film_tv' => '영화 · 드라마',
+			'tagPicker.subs.work_other' => '기타',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => '게임',
+			'tagPicker.subs.character_anime_manga' => '애니 · 만화',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => '버추얼 싱어',
+			'tagPicker.subs.character_film_tv' => '영화 · 드라마',
+			'tagPicker.subs.character_original' => '오리지널',
+			'tagPicker.subs.character_other' => '기타',
+			'tagPicker.subs.music_song' => '곡',
+			'tagPicker.subs.music_artist' => '가수 · 그룹',
+			'tagPicker.subs.appearance_hair_eyes' => '머리색 · 눈동자색',
+			'tagPicker.subs.appearance_body' => '체형',
+			'tagPicker.subs.appearance_species' => '종족 · 동물 귀',
+			'tagPicker.subs.appearance_other' => '기타',
+			'tagPicker.subs.outfit_swimwear' => '수영복',
+			'tagPicker.subs.outfit_underwear' => '속옷',
+			'tagPicker.subs.outfit_uniform' => '제복',
+			'tagPicker.subs.outfit_traditional' => '전통 의상',
+			'tagPicker.subs.outfit_costume' => '코스튬',
+			'tagPicker.subs.outfit_accessory' => '액세서리',
+			'tagPicker.subs.outfit_exposure' => '착의 상태',
+			'tagPicker.subs.outfit_other' => '기타',
+			'tagPicker.subs.act_sex' => '섹스',
+			'tagPicker.subs.act_oral' => '오럴',
+			'tagPicker.subs.act_anal' => '애널',
+			'tagPicker.subs.act_masturbation' => '자위',
+			'tagPicker.subs.act_toy' => '도구',
+			'tagPicker.subs.act_group' => '다인',
+			'tagPicker.subs.act_position' => '체위',
+			'tagPicker.subs.act_other' => '기타 행위',
+			'tagPicker.subs.fetish_relationship' => '관계',
+			'tagPicker.subs.fetish_domination' => '지배',
+			'tagPicker.subs.fetish_body' => '신체',
+			'tagPicker.subs.fetish_fluid' => '체액',
+			'tagPicker.subs.fetish_monster' => '이종',
+			'tagPicker.subs.fetish_other' => '기타 페티시',
+			'tagPicker.subs.genre_dance' => '댄스',
+			'tagPicker.subs.genre_story' => '스토리',
+			'tagPicker.subs.genre_music_video' => 'MV · 커버 댄스',
+			'tagPicker.subs.genre_animation' => '그림체 · 애니메이션',
+			'tagPicker.subs.genre_parody' => '패러디',
+			'tagPicker.subs.genre_setting' => '배경 · 기념일',
+			'tagPicker.subs.genre_other' => '기타',
+			'tagPicker.subs.format_quality' => '화질',
+			'tagPicker.subs.format_orientation' => '화면비',
+			'tagPicker.subs.format_camera' => '카메라 · 시점',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => '도구',
+			'tagPicker.subs.format_other' => '기타',
 			_ => null,
 		};
 	}

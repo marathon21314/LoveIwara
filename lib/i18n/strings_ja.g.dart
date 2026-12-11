@@ -103,6 +103,10 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchJa pagedSearch = _TranslationsPagedSearchJa._(_root);
 	@override late final _TranslationsPollJa poll = _TranslationsPollJa._(_root);
 	@override late final _TranslationsFrameInterpJa frameInterp = _TranslationsFrameInterpJa._(_root);
+	@override late final _TranslationsTagsPromoJa tagsPromo = _TranslationsTagsPromoJa._(_root);
+	@override late final _TranslationsUserRoleJa userRole = _TranslationsUserRoleJa._(_root);
+	@override late final _TranslationsDonateJa donate = _TranslationsDonateJa._(_root);
+	@override late final _TranslationsTagPickerJa tagPicker = _TranslationsTagPickerJa._(_root);
 }
 
 // Path: personalProfile
@@ -356,6 +360,10 @@ class _TranslationsCommonJa extends TranslationsCommonEn {
 	@override String get publishedAt => '発表時間';
 	@override String get externalVideo => '站外動画';
 	@override String get originalText => '原文';
+	@override String get translatedTag => '翻訳済み';
+	@override String get translationText => '訳文';
+	@override String get alreadyInTargetLanguage => 'すでに翻訳先の言語です';
+	@override String get translatingShort => '翻訳中';
 	@override String get showOriginalText => '原文を表示';
 	@override String get showProcessedText => '処理後の原文を表示';
 	@override String get preview => 'プレビュー';
@@ -856,7 +864,7 @@ class _TranslationsSettingsJa extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'フォーラム返信引用を無効にする';
 	@override String get disableForumReplyQuoteDesc => 'フォーラム返信時の返信階層情報の携帯を無効にする';
 	@override String get theaterMode => '劇院モード';
-	@override String get theaterModeDesc => '開啟後、プレーヤー背景がビデオカバーのぼかしバージョンに設定されます';
+	@override String get theaterModeDesc => '映像の周りの黒帯に、再生中の画面から柔らかな光がにじみ出し、映像に合わせて変化します';
 	@override String get appLinks => 'アプリリンク';
 	@override String get defaultBrowser => 'デフォルトブラウザ';
 	@override String get defaultBrowserDesc => 'システム設定でデフォルトリンク設定項目を開き、iwara.tvサイトリンクを追加してください';
@@ -866,18 +874,12 @@ class _TranslationsSettingsJa extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'ナビゲーション';
+	@override String get glassTargetMenu => 'メニュー';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -1446,7 +1448,6 @@ class _TranslationsMarkdownJa extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 専用構文';
 	@override String get internalLink => '站内鏈接';
 	@override String get supportAutoConvertLinkBelow => '以下のタイプのリンクを自動変換します：';
-	@override String get convertLinkExample => '🎬 ビデオリンク\n🖼️ 画像リンク\n👤 ユーザーリンク\n📌 フォーラムリンク\n🎵 プレイリストリンク\n💬 スレッドリンク';
 	@override String get mentionUser => 'ユーザーを言及';
 	@override String get mentionUserDescription => '@後にユーザー名を入力すると、ユーザーリンクに自動変換されます';
 	@override String get markdownBasicSyntax => 'Markdown 基本構文';
@@ -2291,8 +2292,7 @@ class _TranslationsDisplaySettingsJa extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'ボトムナビゲーションバーとサイドバーのページ表示順序を調整';
 	@override String get mediaCardSettings => 'メディアカード';
 	@override String get followingMarkTitle => 'フォロー中の作者を表示';
-	@override String get followingMarkDesc => '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）';
-	@override String get followingMarkTag => 'フォロー中';
+	@override String get followingMarkDesc => 'フォロー中の人のアバター右下にチェック、特別フォローには星を付けます。購読ページでは星だけ、作者ページでは作者本人には付けません';
 }
 
 // Path: layoutSettings
@@ -3167,6 +3167,8 @@ class _TranslationsAiJa extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'コンテキスト長';
+	@override String get contextWindowUnknown => 'カタログに記載なし。モデルの資料を参照';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3308,6 +3310,196 @@ class _TranslationsFrameInterpJa extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorJa error = _TranslationsFrameInterpErrorJa._(_root);
 	@override late final _TranslationsFrameInterpNotificationJa notification = _TranslationsFrameInterpNotificationJa._(_root);
 	@override late final _TranslationsFrameInterpComponentJa component = _TranslationsFrameInterpComponentJa._(_root);
+	@override late final _TranslationsFrameInterpRemoteJa remote = _TranslationsFrameInterpRemoteJa._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoJa extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'タグが少ない？タグ管理が面倒？作者に Web 拡張機能をおすすめ';
+	@override String get title => '作者がもっと楽にタグ付けできるように';
+	@override String get tagline => 'クリエイター向け Iwara Web 版の拡張 · パソコンのブラウザで使用';
+	@override String get intro => '作者に紹介すれば、タグ選びや整理がずっと楽になります。';
+	@override String get fTags => '多言語タグ選択';
+	@override String get fPublish => '段階的な投稿';
+	@override String get fDrafts => '下書きとテンプレート';
+	@override String get fWall => '作品管理ウォール';
+	@override String get open => '拡張機能を見る';
+}
+
+// Path: userRole
+class _TranslationsUserRoleJa extends TranslationsUserRoleEn {
+	_TranslationsUserRoleJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '一般ユーザー';
+	@override String get current => '現在';
+	@override String get limitedCan => 'コメント、フォーラムの投稿・返信、作品のアップロードができます';
+	@override String get limitedReview => '投稿した内容はモデレーターの審査待ち：数分〜数日';
+	@override String get limitedPromote => '昇格の決め手はコメントとフォーラムの返信：承認が十分に増えると自動で一般ユーザーに。動画や画像のアップロードで上がるわけではありません';
+	@override String get limitedBanned => '停止歴のあるアカウントはここになり、自動昇格しません';
+	@override String get restrictedBasic => 'サイトの最も基本的な機能のみ';
+	@override String get restrictedNoInteract => '他のユーザーとは一切やり取りできません';
+	@override String get restrictedWho => '停止されたアカウントや特別な場合';
+	@override String get admin => '管理者';
+	@override String get adminDesc => 'サイトのすべての機能を使えます。';
+	@override String get officer => 'オフィサー';
+	@override String get officerDesc => 'ページやルールなどの管理機能を扱い、最も強い処理権限を持ちます。';
+	@override String get moderator => 'モデレーター';
+	@override String get moderatorDesc => '基本的なモデレーションを担当：ユーザーの停止、投稿の編集や削除。';
+	@override String get janitor => 'コミュニティアシスタント';
+	@override String get janitorDesc => '一般には見えないページ（非公開動画や管理パネルなど）にアクセスでき、警告を出せます。プレミアムの特典もすべて付きます。';
+	@override String get limited => '制限付き';
+	@override String get restricted => '制約付き';
+}
+
+// Path: donate
+class _TranslationsDonateJa extends TranslationsDonateEn {
+	_TranslationsDonateJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '投げ銭';
+	@override String title({required Object name}) => '${name} を応援';
+	@override String get lead => 'Iwara の投げ銭はサイト内通貨 Wura で行い、ウェブ版で手続きします。';
+	@override String get step1Title => 'Wura を用意';
+	@override String get step1 => 'Iwara ショップで Wura バウチャーを購入します。コードはメールで届きます';
+	@override String get step2Title => 'ウォレットに引き換え';
+	@override String get step2 => 'ウェブ版でコードを引き換えると、残高がウォレットに反映されます';
+	@override String get step3Title => 'プロフィールで投げ銭';
+	@override String step3({required Object name}) => '${name} のプロフィールを開き「寄付」を押して、金額とメッセージを入力します';
+	@override String get whatIsWura => 'Wura とは？';
+	@override String get loadFailed => '説明を読み込めませんでした。ウェブ版でご確認ください';
+	@override String get openWeb => 'ウェブ版で投げ銭する';
+	@override String whyOnlySome({required Object program}) => 'このボタンがある作者とない作者がいるのはなぜ？投げ銭を受け取れるのは Iwara の「${program}」に参加した作者だけなので、その作者の動画・ギャラリー・プロフィールにだけ表示されます。';
+	@override String get programName => 'クリエイタープログラム';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerJa extends TranslationsTagPickerEn {
+	_TranslationsTagPickerJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'タグ';
+	@override String get searchHint => 'タグを検索';
+	@override String get clearSearch => '検索をクリア';
+	@override String get translatedShort => '訳';
+	@override String get originalShort => '原';
+	@override String get showTranslated => '訳名で表示';
+	@override String get showOriginal => '原名で表示';
+	@override String get browseAll => 'すべてのタグを見る';
+	@override String get browseByGroup => 'グループ別に見る';
+	@override String get back => '戻る';
+	@override String get close => '閉じる';
+	@override String get recommended => 'おすすめ';
+	@override String get allGroups => 'すべてのグループ';
+	@override String get searchTitle => '検索';
+	@override String get noMatch => '一致するタグがありません';
+	@override String get unknownTag => '辞書にない';
+	@override String get exclude => '除外';
+	@override String get toInclude => '含めるに変更';
+	@override String get toExclude => '除外に変更';
+	@override String get select => '選択';
+	@override String get deselect => '選択を解除';
+	@override String removeTag({required Object name}) => '${name} を外す';
+	@override String get modeAll => 'すべて';
+	@override String get modeAny => 'いずれか';
+	@override String get modeLabel => '複数タグの一致条件';
+	@override String get clear => 'クリア';
+	@override String get cancel => 'キャンセル';
+	@override String get apply => '適用';
+	@override String get done => '完了';
+	@override String selectedCount({required Object n}) => '${n} 個選択中';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} / ${limit} 使用中';
+	@override String limitReached({required Object limit}) => '最大 ${limit} 個';
+	@override String get alreadyListed => 'すでにリストにあります';
+	@override String sameAs({required Object name}) => '${name} と同じ';
+	@override String get otherBlock => 'その他';
+	@override String drillInto({required Object name, required Object n}) => '${name} の ${n} 個のタグ';
+	@override String get toc => 'このページの目次';
+	@override String get needCategory => 'カテゴリを選ぶ';
+	@override late final _TranslationsTagPickerHomeJa home = _TranslationsTagPickerHomeJa._(_root);
+	@override late final _TranslationsTagPickerWorkJa work = _TranslationsTagPickerWorkJa._(_root);
+	@override late final _TranslationsTagPickerDisplayJa display = _TranslationsTagPickerDisplayJa._(_root);
+	@override late final _TranslationsTagPickerManageJa manage = _TranslationsTagPickerManageJa._(_root);
+	@override Map<String, String> get groups => {
+		'work': '作品',
+		'character': 'キャラクター',
+		'music': '音楽',
+		'genre': 'ジャンル',
+		'appearance': '外見',
+		'outfit': '服装',
+		'adult': '成人向け',
+		'creator': '作者',
+		'format': '仕様',
+		'category': 'カテゴリ',
+		'other': 'その他',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'ゲーム',
+		'work_anime_manga': 'アニメ · マンガ',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'バーチャルシンガー',
+		'work_film_tv': '映画 · ドラマ',
+		'work_other': 'その他',
+		'character_game': 'ゲーム',
+		'character_anime_manga': 'アニメ · マンガ',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'バーチャルシンガー',
+		'character_film_tv': '映画 · ドラマ',
+		'character_original': 'オリジナル',
+		'character_other': 'その他',
+		'music_song': '楽曲',
+		'music_artist': '歌手 · グループ',
+		'appearance_hair_eyes': '髪色 · 瞳の色',
+		'appearance_body': '体型',
+		'appearance_species': '種族 · ケモミミ',
+		'appearance_other': 'その他',
+		'outfit_swimwear': '水着',
+		'outfit_underwear': '下着',
+		'outfit_uniform': '制服',
+		'outfit_traditional': '伝統衣装',
+		'outfit_costume': 'コスチューム',
+		'outfit_accessory': 'アクセサリー',
+		'outfit_exposure': '着衣の状態',
+		'outfit_other': 'その他',
+		'act_sex': 'セックス',
+		'act_oral': 'オーラル',
+		'act_anal': 'アナル',
+		'act_masturbation': 'オナニー',
+		'act_toy': 'おもちゃ',
+		'act_group': '複数人',
+		'act_position': '体位',
+		'act_other': 'その他の行為',
+		'fetish_relationship': '関係性',
+		'fetish_domination': '支配',
+		'fetish_body': '身体',
+		'fetish_fluid': '体液',
+		'fetish_monster': '異種',
+		'fetish_other': 'その他の性癖',
+		'genre_dance': 'ダンス',
+		'genre_story': 'ストーリー',
+		'genre_music_video': 'MV · 踊ってみた',
+		'genre_animation': '画風 · アニメーション',
+		'genre_parody': 'パロディ',
+		'genre_setting': 'シチュエーション · 季節行事',
+		'genre_other': 'その他',
+		'format_quality': '画質',
+		'format_orientation': '画面比率',
+		'format_camera': 'カメラ · 視点',
+		'format_vr': 'VR',
+		'format_tool': 'ツール',
+		'format_other': 'その他',
+	};
 }
 
 // Path: common.pagination
@@ -5124,6 +5316,10 @@ class _TranslationsFrameInterpErrorJa extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '完成したファイルを保存できませんでした';
 	@override String get sourceMissing => '動画ファイルが見つかりません';
 	@override String get backgrounded => 'アプリがバックグラウンドに移ったため中断しました。戻ると自動で再開します';
+	@override String get remoteUnreachable => '補間を処理する PC に接続できません';
+	@override String get remoteUnauthorized => 'PC 側でペアリングが取り消されました。再度ペアリングしてください';
+	@override String get remoteRejected => 'PC でこの動画を処理できませんでした';
+	@override String get remoteCancelled => 'PC 側でキャンセルされました';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5342,131 @@ class _TranslationsFrameInterpComponentJa extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'このデバイスではフレーム補間を利用できません';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteJa extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'PC でフレーム補間';
+	@override String get title => 'LAN フレーム補間';
+	@override String get preferRemote => 'PC で補間する';
+	@override String get unpair => 'ペアリング解除';
+	@override String unpairConfirm({required Object name}) => '「${name}」とのペアリングを解除しますか？ 補間はこの端末で処理されます。';
+	@override String get myComputer => 'マイコンピュータ';
+	@override String get address => 'アドレス';
+	@override String get nearby => '近くの PC';
+	@override String get manualAdd => 'アドレスを入力';
+	@override String get addressHint => '例：192.168.1.5:47821';
+	@override String get addressInvalid => 'アドレスの形式が正しくありません';
+	@override String get probeFailed => 'このアドレスに補間サービスが見つかりません';
+	@override String get pairTooMany => '試行回数が多すぎます。少し待ってから PC に表示された新しいコードで試してください。';
+	@override String get pairUnreachable => 'この PC に接続できません';
+	@override String get pairError => 'ペアリングに失敗しました';
+	@override String get hostTitle => 'LAN フレーム補間サービス';
+	@override String hostStartFailed({required Object error}) => 'サービスを開始できませんでした：${error}';
+	@override String get pairingCode => 'ペアリングコード';
+	@override String get firewallHint => 'スマホからこの PC が見つからない場合は、ファイアウォールでこのアプリが許可されているか確認するか、上のアドレスをスマホで手動入力してください。';
+	@override String get pairedDevices => 'ペアリング済みのスマホ';
+	@override String get revoke => '取り消す';
+	@override String revokeConfirm({required Object name}) => '取り消すと「${name}」はこの PC に補間を依頼できなくなり、再ペアリングが必要になります。';
+	@override String get thisDevice => 'この端末';
+	@override String get online => 'オンライン';
+	@override String get offline => '接続できません';
+	@override String get troubleshoot => 'パソコンが見つからない？';
+	@override String get checkSameWifi => 'スマホとパソコンを同じ Wi-Fi に接続';
+	@override String get checkVpn => 'スマホの VPN・プロキシをオフ';
+	@override String get checkFirewall => 'パソコンのファイアウォールでこのアプリを許可';
+	@override String get checkRouter => 'ルーターの AP アイソレーションがオフ、ゲストネットワークではない';
+	@override String pairedAt({required Object time}) => '${time} にペアリング';
+	@override String get copyAddress => 'アドレスをコピー';
+	@override String get firstUseHostTitle => 'スマホからこのPCで補間できるようにしますか？';
+	@override String get firstUseHostBody => '「LAN フレーム補間サービス」をオンにすると、同じWi-Fiのスマホが補間をこのPCに任せられます。スマホで処理するよりずっと速くなります。「設定 › LAN フレーム補間」でいつでもオフにできます。';
+	@override String get firstUseHostAction => 'オンにする';
+	@override String get firstUseNotNow => '今はしない';
+	@override String get firstUseClientTitle => 'PCで補間しますか？';
+	@override String get firstUseClientBody => 'スマホでの補間は遅く、動画1本に長い時間がかかることがあります。同じWi-Fiにこのアプリを入れたPCがあれば、そちらで処理できます。';
+	@override String get firstUseClientLocal => 'このスマホで補間';
+	@override String get firstUseClientConnect => 'PCに接続';
+	@override String get checkDesktopService => 'PCでこのアプリを開き、「設定 › LAN フレーム補間」で「LAN フレーム補間サービス」をオンにします';
+	@override String get hostHelpTitle => 'このページについて';
+	@override String get hostHelpWhat => '同じ Wi-Fi にいるスマホのフレーム補間をこのパソコンで処理します。パソコンの方がずっと速く、スマホも熱くなりません。';
+	@override String get hostHelpStep1 => 'ここで「LAN フレーム補間サービス」をオンにします';
+	@override String get hostHelpStep2 => 'スマホで「設定 › LAN フレーム補間」を開き、このパソコンを選んで、ここに表示されたペアリングコードを入力します';
+	@override String get hostHelpStep3 => '以降、スマホで始めた補間はこのパソコンで処理され、終わるとスマホが結果を自動で受け取ります';
+	@override String get hostHelpKeepOpen => '処理中はこのアプリを起動したままにしてください。スマホとパソコンは同じ Wi-Fi に接続してください';
+	@override String fromDevice({required Object name}) => '${name} から';
+	@override String uploading({required Object percent}) => 'PC に送信中 · ${percent}%';
+	@override String queued({required Object count}) => 'PC で待機中 · 前に ${count} 件';
+	@override String get remotePreparing => 'PC で準備中…';
+	@override String processing({required Object percent, required Object speed}) => 'PC で処理中 · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => '受信中 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeJa extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'よく使う';
+	@override String get recent => '最近';
+	@override String get used => '使ったことがある';
+	@override String get sens => 'センシティブ';
+	@override String get folderTop => 'フォルダ内のタグ';
+	@override String get hot => '人気';
+	@override String get mine => 'マイよく使う';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkJa extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'キャラクター';
+	@override String get sequels => 'シリーズ · 続編';
+	@override String get others => 'その他';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayJa extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'タグの操作';
+	@override String get watch => '動画を見る';
+	@override String get favorite => 'よく使う';
+	@override String get block => 'ブロック';
+	@override String get copy => 'コピー';
+	@override String watchTag({required Object name}) => '「${name}」の動画を見る';
+	@override String get addFavorite => 'よく使うに追加';
+	@override String get removeFavorite => 'よく使うから外す';
+	@override String get blockTag => 'このタグをブロック';
+	@override String get copyId => '原名をコピー';
+	@override String copied({required Object id}) => '${id} をコピーしました';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageJa extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'タグをブロック';
+	@override String get add => '追加';
+	@override String get replaceTitle => 'タグを置き換え';
+	@override String get replace => '置き換え';
+	@override String get details => '詳細';
+	@override String get unblockTag => 'このタグのブロックを解除';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -5555,6 +5876,10 @@ extension on TranslationsJa {
 			'common.publishedAt' => '発表時間',
 			'common.externalVideo' => '站外動画',
 			'common.originalText' => '原文',
+			'common.translatedTag' => '翻訳済み',
+			'common.translationText' => '訳文',
+			'common.alreadyInTargetLanguage' => 'すでに翻訳先の言語です',
+			'common.translatingShort' => '翻訳中',
 			'common.showOriginalText' => '原文を表示',
 			'common.showProcessedText' => '処理後の原文を表示',
 			'common.preview' => 'プレビュー',
@@ -5852,12 +6177,12 @@ extension on TranslationsJa {
 			'settings.basicSettings' => '基本設定',
 			'settings.personalizedSettings' => '個性化設定',
 			'settings.otherSettings' => 'その他設定',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '検索設定',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'この設定は、今後動画を再生する際に以前の設定を使用するかどうかを決定します。',
 			'settings.playControl' => '再生コントロール',
 			'settings.playbackSpeedSettings' => '再生と速度',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '再生動作',
 			'settings.enhancementSettings' => 'シアターと画質強化',
 			'settings.fastForwardTime' => '早送り時間',
@@ -6010,7 +6335,7 @@ extension on TranslationsJa {
 			'settings.disableForumReplyQuote' => 'フォーラム返信引用を無効にする',
 			'settings.disableForumReplyQuoteDesc' => 'フォーラム返信時の返信階層情報の携帯を無効にする',
 			'settings.theaterMode' => '劇院モード',
-			'settings.theaterModeDesc' => '開啟後、プレーヤー背景がビデオカバーのぼかしバージョンに設定されます',
+			'settings.theaterModeDesc' => '映像の周りの黒帯に、再生中の画面から柔らかな光がにじみ出し、映像に合わせて変化します',
 			'settings.appLinks' => 'アプリリンク',
 			'settings.defaultBrowser' => 'デフォルトブラウザ',
 			'settings.defaultBrowserDesc' => 'システム設定でデフォルトリンク設定項目を開き、iwara.tvサイトリンクを追加してください',
@@ -6020,18 +6345,12 @@ extension on TranslationsJa {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'ナビゲーション',
+			'settings.glassTargetMenu' => 'メニュー',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6370,10 +6689,10 @@ extension on TranslationsJa {
 			'settings.keybinding.actionGalleryPlayPause' => '再生 / 一時停止',
 			'settings.keybinding.actionGallerySeekBackward' => '巻き戻し',
 			'settings.keybinding.actionGallerySeekForward' => '早送り',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'ミュート切替',
 			'settings.keybinding.actionPlayPause' => '再生 / 一時停止',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '再生速度を上げる',
 			'settings.keybinding.actionSpeedDown' => '再生速度を下げる',
 			'settings.keybinding.actionSeekForward' => '早送り',
@@ -6884,10 +7203,10 @@ extension on TranslationsJa {
 			'videoDetail.gestureGuide.quest.still' => '静止図',
 			'videoDetail.gestureGuide.quest.done' => '確認して続ける',
 			'videoDetail.gestureGuide.quest.leftController' => '左手',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => '右手',
 			'videoDetail.gestureGuide.quest.trigger' => '人差し指トリガー',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'グリップボタン',
 			'videoDetail.gestureGuide.quest.bothGrips' => '両手のグリップ',
 			'videoDetail.gestureGuide.quest.stick' => 'スティック',
@@ -7071,7 +7390,6 @@ extension on TranslationsJa {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 専用構文',
 			'markdown.internalLink' => '站内鏈接',
 			'markdown.supportAutoConvertLinkBelow' => '以下のタイプのリンクを自動変換します：',
-			'markdown.convertLinkExample' => '🎬 ビデオリンク\n🖼️ 画像リンク\n👤 ユーザーリンク\n📌 フォーラムリンク\n🎵 プレイリストリンク\n💬 スレッドリンク',
 			'markdown.mentionUser' => 'ユーザーを言及',
 			'markdown.mentionUserDescription' => '@後にユーザー名を入力すると、ユーザーリンクに自動変換されます',
 			'markdown.markdownBasicSyntax' => 'Markdown 基本構文',
@@ -7398,11 +7716,11 @@ extension on TranslationsJa {
 			'download.actions.play' => '再生',
 			'download.actions.openWith' => '他のアプリで開く',
 			'download.actions.redownload' => '再ダウンロード',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'ファイルを移動…',
 			'download.actions.categorize' => '分類…',
 			'download.actions.viewOnline' => 'オンラインページを見る',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => '削除…',
 			'download.actions.redownloadStarted' => ({required Object count}) => '${count} 件の再ダウンロードを開始しました',
 			'download.actions.redownloadNone' => '再ダウンロードできる項目がありません',
@@ -7912,11 +8230,11 @@ extension on TranslationsJa {
 			'translation.fallbackTranslationFailed' => '通常翻訳へのフォールバックも失敗',
 			'translation.translationSettings' => '翻訳設定',
 			'translation.enableGoogleTranslation' => 'Google翻訳を有効にする',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考過程',
 			'translation.modelCompatibility' => 'モデル互換性',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => '推論モデル(o1/o3、DeepSeek-R1、QwQ など)など最新モデルにリクエストパラメータを適合させます',
 			'translation.reasoningModel' => '推論モデル',
 			'translation.reasoningModelDescription' => 'o1/o3、DeepSeek-R1、QwQ など向け：プロンプトをユーザーメッセージに統合し、temperature を送らず、max_completion_tokens を使用します',
@@ -8239,8 +8557,7 @@ extension on TranslationsJa {
 			'displaySettings.customNavigationOrderDesc' => 'ボトムナビゲーションバーとサイドバーのページ表示順序を調整',
 			'displaySettings.mediaCardSettings' => 'メディアカード',
 			'displaySettings.followingMarkTitle' => 'フォロー中の作者を表示',
-			'displaySettings.followingMarkDesc' => '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）',
-			'displaySettings.followingMarkTag' => 'フォロー中',
+			'displaySettings.followingMarkDesc' => 'フォロー中の人のアバター右下にチェック、特別フォローには星を付けます。購読ページでは星だけ、作者ページでは作者本人には付けません',
 			'layoutSettings.title' => 'レイアウト設定',
 			'layoutSettings.descriptionTitle' => 'レイアウト設定の説明',
 			'layoutSettings.descriptionContent' => 'ここでの設定は、動画とギャラリーリストページで表示されるカラム数を決定します。自動モードを選択して画面幅に基づいて自動調整するか、手動モードを選択してカラム数を固定できます。',
@@ -8426,12 +8743,12 @@ extension on TranslationsJa {
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意の場合、アプリを利用できません',
 			'firstTimeSetup.common.settingsChangeableTip' => 'これらの設定はいつでも設定画面で変更できます',
 			'firstTimeSetup.common.previousStep' => '前のステップ',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '次のステップ',
 			'firstTimeSetup.common.finishSetup' => '設定を完了',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'まず利用規約とコミュニティルールに同意してください',
 			'proxyHelper.systemProxyDetected' => 'システムプロキシを検出',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'コピーしました',
 			'proxyHelper.copy' => 'コピー',
 			'tagSelector.selectTags' => 'タグを選択',
@@ -8940,12 +9257,12 @@ extension on TranslationsJa {
 			'localMedia.webdav.addressHint' => '例：192.168.1.10:5005',
 			'localMedia.webdav.username' => 'ユーザー名',
 			'localMedia.webdav.password' => 'パスワード',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名前（任意）',
 			'localMedia.webdav.connect' => '接続',
 			'localMedia.webdav.invalidAddress' => 'アドレスの形式が正しくありません',
 			'localMedia.webdav.errorAuth' => 'ユーザー名またはパスワードが違います',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'サーバーに接続できません。アドレスとポート、端末と NAS が同じネットワークにあるか確認してください',
 			'localMedia.webdav.errorNotWebdav' => 'このアドレスは WebDAV サービスではありません',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '接続に失敗しました（${code}）',
@@ -9123,6 +9440,8 @@ extension on TranslationsJa {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'コンテキスト長',
+			'ai.contextWindowUnknown' => 'カタログに記載なし。モデルの資料を参照',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9271,10 +9590,241 @@ extension on TranslationsJa {
 			'frameInterp.error.finalizeFailed' => '完成したファイルを保存できませんでした',
 			'frameInterp.error.sourceMissing' => '動画ファイルが見つかりません',
 			'frameInterp.error.backgrounded' => 'アプリがバックグラウンドに移ったため中断しました。戻ると自動で再開します',
+			'frameInterp.error.remoteUnreachable' => '補間を処理する PC に接続できません',
+			'frameInterp.error.remoteUnauthorized' => 'PC 側でペアリングが取り消されました。再度ペアリングしてください',
+			'frameInterp.error.remoteRejected' => 'PC でこの動画を処理できませんでした',
+			'frameInterp.error.remoteCancelled' => 'PC 側でキャンセルされました',
 			'frameInterp.notification.title' => 'フレーム補間中',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'フレーム補間中 · 待機 ${count} 件',
 			'frameInterp.notification.waiting' => '開始待ち',
 			'frameInterp.component.unsupported' => 'このデバイスではフレーム補間を利用できません',
+			'frameInterp.remote.entry' => 'PC でフレーム補間',
+			'frameInterp.remote.title' => 'LAN フレーム補間',
+			'frameInterp.remote.preferRemote' => 'PC で補間する',
+			'frameInterp.remote.unpair' => 'ペアリング解除',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '「${name}」とのペアリングを解除しますか？ 補間はこの端末で処理されます。',
+			'frameInterp.remote.myComputer' => 'マイコンピュータ',
+			'frameInterp.remote.address' => 'アドレス',
+			'frameInterp.remote.nearby' => '近くの PC',
+			'frameInterp.remote.manualAdd' => 'アドレスを入力',
+			'frameInterp.remote.addressHint' => '例：192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'アドレスの形式が正しくありません',
+			'frameInterp.remote.probeFailed' => 'このアドレスに補間サービスが見つかりません',
+			'frameInterp.remote.pairTooMany' => '試行回数が多すぎます。少し待ってから PC に表示された新しいコードで試してください。',
+			'frameInterp.remote.pairUnreachable' => 'この PC に接続できません',
+			'frameInterp.remote.pairError' => 'ペアリングに失敗しました',
+			'frameInterp.remote.hostTitle' => 'LAN フレーム補間サービス',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'サービスを開始できませんでした：${error}',
+			'frameInterp.remote.pairingCode' => 'ペアリングコード',
+			'frameInterp.remote.firewallHint' => 'スマホからこの PC が見つからない場合は、ファイアウォールでこのアプリが許可されているか確認するか、上のアドレスをスマホで手動入力してください。',
+			'frameInterp.remote.pairedDevices' => 'ペアリング済みのスマホ',
+			'frameInterp.remote.revoke' => '取り消す',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '取り消すと「${name}」はこの PC に補間を依頼できなくなり、再ペアリングが必要になります。',
+			'frameInterp.remote.thisDevice' => 'この端末',
+			'frameInterp.remote.online' => 'オンライン',
+			'frameInterp.remote.offline' => '接続できません',
+			'frameInterp.remote.troubleshoot' => 'パソコンが見つからない？',
+			'frameInterp.remote.checkSameWifi' => 'スマホとパソコンを同じ Wi-Fi に接続',
+			'frameInterp.remote.checkVpn' => 'スマホの VPN・プロキシをオフ',
+			'frameInterp.remote.checkFirewall' => 'パソコンのファイアウォールでこのアプリを許可',
+			'frameInterp.remote.checkRouter' => 'ルーターの AP アイソレーションがオフ、ゲストネットワークではない',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '${time} にペアリング',
+			'frameInterp.remote.copyAddress' => 'アドレスをコピー',
+			'frameInterp.remote.firstUseHostTitle' => 'スマホからこのPCで補間できるようにしますか？',
+			'frameInterp.remote.firstUseHostBody' => '「LAN フレーム補間サービス」をオンにすると、同じWi-Fiのスマホが補間をこのPCに任せられます。スマホで処理するよりずっと速くなります。「設定 › LAN フレーム補間」でいつでもオフにできます。',
+			'frameInterp.remote.firstUseHostAction' => 'オンにする',
+			'frameInterp.remote.firstUseNotNow' => '今はしない',
+			'frameInterp.remote.firstUseClientTitle' => 'PCで補間しますか？',
+			'frameInterp.remote.firstUseClientBody' => 'スマホでの補間は遅く、動画1本に長い時間がかかることがあります。同じWi-Fiにこのアプリを入れたPCがあれば、そちらで処理できます。',
+			'frameInterp.remote.firstUseClientLocal' => 'このスマホで補間',
+			'frameInterp.remote.firstUseClientConnect' => 'PCに接続',
+			'frameInterp.remote.checkDesktopService' => 'PCでこのアプリを開き、「設定 › LAN フレーム補間」で「LAN フレーム補間サービス」をオンにします',
+			'frameInterp.remote.hostHelpTitle' => 'このページについて',
+			'frameInterp.remote.hostHelpWhat' => '同じ Wi-Fi にいるスマホのフレーム補間をこのパソコンで処理します。パソコンの方がずっと速く、スマホも熱くなりません。',
+			'frameInterp.remote.hostHelpStep1' => 'ここで「LAN フレーム補間サービス」をオンにします',
+			'frameInterp.remote.hostHelpStep2' => 'スマホで「設定 › LAN フレーム補間」を開き、このパソコンを選んで、ここに表示されたペアリングコードを入力します',
+			'frameInterp.remote.hostHelpStep3' => '以降、スマホで始めた補間はこのパソコンで処理され、終わるとスマホが結果を自動で受け取ります',
+			'frameInterp.remote.hostHelpKeepOpen' => '処理中はこのアプリを起動したままにしてください。スマホとパソコンは同じ Wi-Fi に接続してください',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '${name} から',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'PC に送信中 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'PC で待機中 · 前に ${count} 件',
+			'frameInterp.remote.remotePreparing' => 'PC で準備中…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC で処理中 · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '受信中 · ${percent}%',
+			'tagsPromo.line' => 'タグが少ない？タグ管理が面倒？作者に Web 拡張機能をおすすめ',
+			'tagsPromo.title' => '作者がもっと楽にタグ付けできるように',
+			'tagsPromo.tagline' => 'クリエイター向け Iwara Web 版の拡張 · パソコンのブラウザで使用',
+			'tagsPromo.intro' => '作者に紹介すれば、タグ選びや整理がずっと楽になります。',
+			'tagsPromo.fTags' => '多言語タグ選択',
+			'tagsPromo.fPublish' => '段階的な投稿',
+			'tagsPromo.fDrafts' => '下書きとテンプレート',
+			'tagsPromo.fWall' => '作品管理ウォール',
+			'tagsPromo.open' => '拡張機能を見る',
+			'userRole.user' => '一般ユーザー',
+			'userRole.current' => '現在',
+			'userRole.limitedCan' => 'コメント、フォーラムの投稿・返信、作品のアップロードができます',
+			'userRole.limitedReview' => '投稿した内容はモデレーターの審査待ち：数分〜数日',
+			'userRole.limitedPromote' => '昇格の決め手はコメントとフォーラムの返信：承認が十分に増えると自動で一般ユーザーに。動画や画像のアップロードで上がるわけではありません',
+			'userRole.limitedBanned' => '停止歴のあるアカウントはここになり、自動昇格しません',
+			'userRole.restrictedBasic' => 'サイトの最も基本的な機能のみ',
+			'userRole.restrictedNoInteract' => '他のユーザーとは一切やり取りできません',
+			'userRole.restrictedWho' => '停止されたアカウントや特別な場合',
+			'userRole.admin' => '管理者',
+			'userRole.adminDesc' => 'サイトのすべての機能を使えます。',
+			'userRole.officer' => 'オフィサー',
+			'userRole.officerDesc' => 'ページやルールなどの管理機能を扱い、最も強い処理権限を持ちます。',
+			'userRole.moderator' => 'モデレーター',
+			'userRole.moderatorDesc' => '基本的なモデレーションを担当：ユーザーの停止、投稿の編集や削除。',
+			'userRole.janitor' => 'コミュニティアシスタント',
+			'userRole.janitorDesc' => '一般には見えないページ（非公開動画や管理パネルなど）にアクセスでき、警告を出せます。プレミアムの特典もすべて付きます。',
+			'userRole.limited' => '制限付き',
+			'userRole.restricted' => '制約付き',
+			'donate.button' => '投げ銭',
+			'donate.title' => ({required Object name}) => '${name} を応援',
+			'donate.lead' => 'Iwara の投げ銭はサイト内通貨 Wura で行い、ウェブ版で手続きします。',
+			'donate.step1Title' => 'Wura を用意',
+			'donate.step1' => 'Iwara ショップで Wura バウチャーを購入します。コードはメールで届きます',
+			'donate.step2Title' => 'ウォレットに引き換え',
+			'donate.step2' => 'ウェブ版でコードを引き換えると、残高がウォレットに反映されます',
+			'donate.step3Title' => 'プロフィールで投げ銭',
+			'donate.step3' => ({required Object name}) => '${name} のプロフィールを開き「寄付」を押して、金額とメッセージを入力します',
+			'donate.whatIsWura' => 'Wura とは？',
+			'donate.loadFailed' => '説明を読み込めませんでした。ウェブ版でご確認ください',
+			'donate.openWeb' => 'ウェブ版で投げ銭する',
+			'donate.whyOnlySome' => ({required Object program}) => 'このボタンがある作者とない作者がいるのはなぜ？投げ銭を受け取れるのは Iwara の「${program}」に参加した作者だけなので、その作者の動画・ギャラリー・プロフィールにだけ表示されます。',
+			'donate.programName' => 'クリエイタープログラム',
+			'tagPicker.title' => 'タグ',
+			'tagPicker.searchHint' => 'タグを検索',
+			'tagPicker.clearSearch' => '検索をクリア',
+			'tagPicker.translatedShort' => '訳',
+			'tagPicker.originalShort' => '原',
+			'tagPicker.showTranslated' => '訳名で表示',
+			'tagPicker.showOriginal' => '原名で表示',
+			'tagPicker.browseAll' => 'すべてのタグを見る',
+			'tagPicker.browseByGroup' => 'グループ別に見る',
+			'tagPicker.back' => '戻る',
+			'tagPicker.close' => '閉じる',
+			'tagPicker.recommended' => 'おすすめ',
+			'tagPicker.allGroups' => 'すべてのグループ',
+			'tagPicker.searchTitle' => '検索',
+			'tagPicker.noMatch' => '一致するタグがありません',
+			'tagPicker.unknownTag' => '辞書にない',
+			'tagPicker.exclude' => '除外',
+			'tagPicker.toInclude' => '含めるに変更',
+			'tagPicker.toExclude' => '除外に変更',
+			'tagPicker.select' => '選択',
+			'tagPicker.deselect' => '選択を解除',
+			'tagPicker.removeTag' => ({required Object name}) => '${name} を外す',
+			'tagPicker.modeAll' => 'すべて',
+			'tagPicker.modeAny' => 'いずれか',
+			'tagPicker.modeLabel' => '複数タグの一致条件',
+			'tagPicker.clear' => 'クリア',
+			'tagPicker.cancel' => 'キャンセル',
+			'tagPicker.apply' => '適用',
+			'tagPicker.done' => '完了',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} 個選択中',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} / ${limit} 使用中',
+			'tagPicker.limitReached' => ({required Object limit}) => '最大 ${limit} 個',
+			'tagPicker.alreadyListed' => 'すでにリストにあります',
+			'tagPicker.sameAs' => ({required Object name}) => '${name} と同じ',
+			'tagPicker.otherBlock' => 'その他',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} の ${n} 個のタグ',
+			'tagPicker.toc' => 'このページの目次',
+			'tagPicker.needCategory' => 'カテゴリを選ぶ',
+			'tagPicker.home.pool' => 'よく使う',
+			'tagPicker.home.recent' => '最近',
+			'tagPicker.home.used' => '使ったことがある',
+			'tagPicker.home.sens' => 'センシティブ',
+			'tagPicker.home.folderTop' => 'フォルダ内のタグ',
+			'tagPicker.home.hot' => '人気',
+			'tagPicker.home.mine' => 'マイよく使う',
+			'tagPicker.work.characters' => 'キャラクター',
+			'tagPicker.work.sequels' => 'シリーズ · 続編',
+			'tagPicker.work.others' => 'その他',
+			'tagPicker.display.actions' => 'タグの操作',
+			'tagPicker.display.watch' => '動画を見る',
+			'tagPicker.display.favorite' => 'よく使う',
+			'tagPicker.display.block' => 'ブロック',
+			'tagPicker.display.copy' => 'コピー',
+			'tagPicker.display.watchTag' => ({required Object name}) => '「${name}」の動画を見る',
+			'tagPicker.display.addFavorite' => 'よく使うに追加',
+			'tagPicker.display.removeFavorite' => 'よく使うから外す',
+			'tagPicker.display.blockTag' => 'このタグをブロック',
+			'tagPicker.display.copyId' => '原名をコピー',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} をコピーしました',
+			'tagPicker.manage.blockTitle' => 'タグをブロック',
+			'tagPicker.manage.add' => '追加',
+			'tagPicker.manage.replaceTitle' => 'タグを置き換え',
+			'tagPicker.manage.replace' => '置き換え',
+			'tagPicker.manage.details' => '詳細',
+			'tagPicker.manage.unblockTag' => 'このタグのブロックを解除',
+			'tagPicker.groups.work' => '作品',
+			'tagPicker.groups.character' => 'キャラクター',
+			'tagPicker.groups.music' => '音楽',
+			'tagPicker.groups.genre' => 'ジャンル',
+			'tagPicker.groups.appearance' => '外見',
+			'tagPicker.groups.outfit' => '服装',
+			'tagPicker.groups.adult' => '成人向け',
+			'tagPicker.groups.creator' => '作者',
+			'tagPicker.groups.format' => '仕様',
+			'tagPicker.groups.category' => 'カテゴリ',
+			'tagPicker.groups.other' => 'その他',
+			'tagPicker.subs.work_game' => 'ゲーム',
+			'tagPicker.subs.work_anime_manga' => 'アニメ · マンガ',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'バーチャルシンガー',
+			'tagPicker.subs.work_film_tv' => '映画 · ドラマ',
+			'tagPicker.subs.work_other' => 'その他',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'ゲーム',
+			'tagPicker.subs.character_anime_manga' => 'アニメ · マンガ',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'バーチャルシンガー',
+			'tagPicker.subs.character_film_tv' => '映画 · ドラマ',
+			'tagPicker.subs.character_original' => 'オリジナル',
+			'tagPicker.subs.character_other' => 'その他',
+			'tagPicker.subs.music_song' => '楽曲',
+			'tagPicker.subs.music_artist' => '歌手 · グループ',
+			'tagPicker.subs.appearance_hair_eyes' => '髪色 · 瞳の色',
+			'tagPicker.subs.appearance_body' => '体型',
+			'tagPicker.subs.appearance_species' => '種族 · ケモミミ',
+			'tagPicker.subs.appearance_other' => 'その他',
+			'tagPicker.subs.outfit_swimwear' => '水着',
+			'tagPicker.subs.outfit_underwear' => '下着',
+			'tagPicker.subs.outfit_uniform' => '制服',
+			'tagPicker.subs.outfit_traditional' => '伝統衣装',
+			'tagPicker.subs.outfit_costume' => 'コスチューム',
+			'tagPicker.subs.outfit_accessory' => 'アクセサリー',
+			'tagPicker.subs.outfit_exposure' => '着衣の状態',
+			'tagPicker.subs.outfit_other' => 'その他',
+			'tagPicker.subs.act_sex' => 'セックス',
+			'tagPicker.subs.act_oral' => 'オーラル',
+			'tagPicker.subs.act_anal' => 'アナル',
+			'tagPicker.subs.act_masturbation' => 'オナニー',
+			'tagPicker.subs.act_toy' => 'おもちゃ',
+			'tagPicker.subs.act_group' => '複数人',
+			'tagPicker.subs.act_position' => '体位',
+			'tagPicker.subs.act_other' => 'その他の行為',
+			'tagPicker.subs.fetish_relationship' => '関係性',
+			'tagPicker.subs.fetish_domination' => '支配',
+			'tagPicker.subs.fetish_body' => '身体',
+			'tagPicker.subs.fetish_fluid' => '体液',
+			'tagPicker.subs.fetish_monster' => '異種',
+			'tagPicker.subs.fetish_other' => 'その他の性癖',
+			'tagPicker.subs.genre_dance' => 'ダンス',
+			'tagPicker.subs.genre_story' => 'ストーリー',
+			'tagPicker.subs.genre_music_video' => 'MV · 踊ってみた',
+			'tagPicker.subs.genre_animation' => '画風 · アニメーション',
+			'tagPicker.subs.genre_parody' => 'パロディ',
+			'tagPicker.subs.genre_setting' => 'シチュエーション · 季節行事',
+			'tagPicker.subs.genre_other' => 'その他',
+			'tagPicker.subs.format_quality' => '画質',
+			'tagPicker.subs.format_orientation' => '画面比率',
+			'tagPicker.subs.format_camera' => 'カメラ · 視点',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'ツール',
+			'tagPicker.subs.format_other' => 'その他',
 			_ => null,
 		};
 	}

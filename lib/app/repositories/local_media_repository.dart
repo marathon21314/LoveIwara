@@ -395,6 +395,17 @@ class LocalMediaRepository {
   void upsertSource(LocalMediaSource source) {
     final row = source.toRow();
     final columns = row.keys.toList();
+    // ⛔ 与库里现有行逐列相同就什么都不做，**也不发** [notifyChanged]：目录级扫描
+    // 每进一层都会回写一次源行，内容没变还发信号的话，所有保活的卡片墙都要整墙
+    // 重查一遍。toRow 只产出 String / int / null，与库里读回来的值可以直接比。
+    final existing = _db.select(
+      'SELECT ${columns.join(', ')} FROM local_media_sources WHERE id = ?',
+      <Object?>[source.id],
+    );
+    if (existing.isNotEmpty) {
+      final current = existing.first;
+      if (columns.every((c) => current[c] == row[c])) return;
+    }
     final placeholders = List.filled(columns.length, '?').join(', ');
     final assignments = columns
         .where((c) => c != 'id')
@@ -546,6 +557,8 @@ class LocalMediaRepository {
       // 帧率与「探测过帧率」同样只对那一个文件版本成立，换了文件就得重探。
       'fps',
       'fps_probed_at',
+      // 「抓不出封面帧」同理，换了文件就值得再试一次。
+      'thumb_failed_at',
     ];
     // 扫描能看到的、且每次都该刷新的列。
     const rescanned = <String>[
@@ -556,6 +569,8 @@ class LocalMediaRepository {
       'folder_path',
       'sidecar_image_path',
       'download_task_id',
+      // 链接可以被改指别处（或者换成了真文件），每次扫到都刷新。
+      'link_target',
     ];
     // ⛔ 指纹两列**只在量得到的时候才写**。
     //
@@ -770,24 +785,16 @@ class LocalMediaRepository {
     //
     // 前缀比较用 `substr` 而不是 `LIKE`：目录名里的 `%` 和 `_` 在 LIKE 里是通配符，
     // 得转义——而转义正是这类代码最容易漏的地方，漏了就是静默地少排除或多排除。
-    final exclusionSql = <String>[];
-    final exclusionParams = <Object?>[];
-    for (final folder in excluded) {
-      // ⛔ 走 [_withTrailingSeparator]，别就地写 `'$folder/'`：Windows 上
-      // `folder_path` 是反斜杠的，拼出来的前缀永远匹配不上。
-      final prefix = _withTrailingSeparator(folder);
-      exclusionSql.add(
-        '(folder_path IS NULL OR '
-        '(folder_path <> ? AND substr(folder_path, 1, ?) <> ?))',
-      );
-      exclusionParams
-        ..add(folder)
-        ..add(prefix.runes.length)
-        ..add(prefix);
-    }
-    final exclusion = exclusionSql.isEmpty
-        ? ''
-        : ' AND ${exclusionSql.join(' AND ')}';
+    //
+    // ⛔ 子树进 TEMP 表、用一条 `NOT EXISTS` 去比，**不把每棵子树拼成一个 AND 项**：
+    // SQLite 表达式树深度上限是 1000，深度封顶的占位目录一多（宽而深的树上千个）
+    // 整条语句直接报错。`folder_path` 为 NULL 的行两个比较都不成立，照旧参与收敛。
+    final exclusionTrees = <({String exact, String prefix})>[
+      for (final folder in excluded)
+        // ⛔ 走 [_withTrailingSeparator]，别就地写 `'$folder/'`：Windows 上
+        // `folder_path` 是反斜杠的，拼出来的前缀永远匹配不上。
+        (exact: folder, prefix: _withTrailingSeparator(folder)),
+    ];
 
     // 返回这一轮**真的翻了状态**的行数（0↔1 两个方向加起来）。
     final changed = _convergeMissing(
@@ -795,8 +802,8 @@ class LocalMediaRepository {
       keyColumn: 'path_hash',
       sourceId: sourceId,
       seenKeys: seenHashes,
-      markExtraSql: exclusion,
-      markExtraParams: exclusionParams,
+      exclusionColumn: 'folder_path',
+      exclusionTrees: exclusionTrees,
       errorLabel: '收敛 missing 标记失败',
     );
     if (changed > 0) notifyChanged();
@@ -862,6 +869,9 @@ class LocalMediaRepository {
   /// 「范围」键的临时表（目录级收敛里那串列过的目录）。
   static const String _scopeKeysTable = 'temp.lm_scope_keys';
 
+  /// 「整棵豁免的子树」临时表（全量收敛里读不动 / 隐藏 / 没走进去的目录）。
+  static const String _exclusionTreesTable = 'temp.lm_exclusion_trees';
+
   /// 往临时键表里批量灌一批键（预编译语句逐条插，不走 IN 分片）。
   void _fillKeysTable(String table, Iterable<String> keys) {
     _db.execute(
@@ -902,12 +912,44 @@ class LocalMediaRepository {
     List<Object?> markExtraParams = const <Object?>[],
     String? scopeColumn,
     Iterable<String>? scopeKeys,
+    String? exclusionColumn,
+    List<({String exact, String prefix})> exclusionTrees =
+        const <({String exact, String prefix})>[],
     required String errorLabel,
   }) {
     var changed = 0;
     _db.execute('BEGIN');
     try {
       _fillKeysTable(_seenKeysTable, seenKeys);
+      // 整棵豁免的子树：见 [markMissingExcept]。只约束「标记」那一步。
+      final useExclusion = exclusionColumn != null && exclusionTrees.isNotEmpty;
+      var exclusionSql = '';
+      if (useExclusion) {
+        _db.execute(
+          'CREATE TABLE IF NOT EXISTS $_exclusionTreesTable'
+          '(k TEXT NOT NULL, p TEXT NOT NULL, n INTEGER NOT NULL)',
+        );
+        _db.execute('DELETE FROM $_exclusionTreesTable');
+        final insert = _db.prepare(
+          'INSERT INTO $_exclusionTreesTable(k, p, n) VALUES (?, ?, ?)',
+        );
+        try {
+          for (final tree in exclusionTrees) {
+            // ⛔ SQLite 的 substr 按码点数，Dart 的 length 按 UTF-16，必须用 runes。
+            insert.execute(<Object?>[
+              tree.exact,
+              tree.prefix,
+              tree.prefix.runes.length,
+            ]);
+          }
+        } finally {
+          insert.close();
+        }
+        exclusionSql =
+            ' AND NOT EXISTS (SELECT 1 FROM $_exclusionTreesTable e '
+            'WHERE $table.$exclusionColumn = e.k '
+            'OR substr($table.$exclusionColumn, 1, e.n) = e.p)';
+      }
       var scopeSql = '';
       if (scopeColumn != null && scopeKeys != null) {
         _fillKeysTable(_scopeKeysTable, scopeKeys);
@@ -916,7 +958,8 @@ class LocalMediaRepository {
       _db.execute(
         'UPDATE $table SET missing = 1 '
         'WHERE source_id = ? AND missing = 0$scopeSql '
-        'AND $keyColumn NOT IN (SELECT k FROM $_seenKeysTable)$markExtraSql',
+        'AND $keyColumn NOT IN (SELECT k FROM $_seenKeysTable)'
+        '$markExtraSql$exclusionSql',
         <Object?>[sourceId, ...markExtraParams],
       );
       changed += _db.updatedRows;
@@ -929,6 +972,7 @@ class LocalMediaRepository {
       changed += _db.updatedRows;
       _db.execute('DELETE FROM $_seenKeysTable');
       if (scopeSql.isNotEmpty) _db.execute('DELETE FROM $_scopeKeysTable');
+      if (useExclusion) _db.execute('DELETE FROM $_exclusionTreesTable');
       _db.execute('COMMIT');
     } catch (e) {
       _db.execute('ROLLBACK');
@@ -1223,6 +1267,26 @@ class LocalMediaRepository {
     return LocalMediaItem.fromRow(rows.first);
   }
 
+  /// 按 id 批量取，返回 id → 条目（查不到的不在表里）。分片 `id IN (…)`。
+  ///
+  /// 给「一次要几千条」的调用方用（打开 NAS 图片的大图页要每张的源与指纹）：
+  /// 逐条 [getItem] 就是几千次同步查询卡在主 isolate 上。
+  Map<String, LocalMediaItem> getItemsByIds(List<String> ids) {
+    final result = <String, LocalMediaItem>{};
+    if (ids.isEmpty) return result;
+    _inChunks<String>(ids.toSet().toList(), (marks, chunk) {
+      final rows = _db.select(
+        'SELECT * FROM local_media_items WHERE id IN ($marks)',
+        chunk,
+      );
+      for (final row in rows) {
+        final item = LocalMediaItem.fromRow(row);
+        result[item.id] = item;
+      }
+    });
+    return result;
+  }
+
   /// 这个下载任务落盘的那个文件，在本地库里是哪一条。
   ///
   /// # ⛔ 一个已下载的文件只能有**一把进度钥匙**
@@ -1289,6 +1353,8 @@ class LocalMediaRepository {
       values.add(DateTime.now().millisecondsSinceEpoch);
     }
     add('thumb_path', thumbPath);
+    // 有封面落库了，「抓不出帧」那个结论就作废。
+    if (thumbPath != null) assignments.add('thumb_failed_at = NULL');
     add('vr_format_json', vrFormatJson);
     if (thumbIsCustom != null) add('thumb_is_custom', thumbIsCustom ? 1 : 0);
     if (assignments.isEmpty) return false;
@@ -1315,6 +1381,92 @@ class LocalMediaRepository {
     _db.execute(
       'UPDATE local_media_items SET meta_probed_at = ? WHERE id = ?',
       <Object?>[DateTime.now().millisecondsSinceEpoch, itemId],
+    );
+  }
+
+  /// 库里还指着的封面 / 缩略图**文件名**（不带目录）。
+  ///
+  /// 给缩略图目录的孤儿清理用。只取文件名：iOS 每次重装容器路径都会变，库里的
+  /// 绝对路径要等 [rebaseContainerPaths] 那类修正跑过才对得上，文件名不受影响。
+  /// 宁可多留：补帧任务表里的缩略图也一并算进来；`missing` 的行同样算引用
+  /// （来源只是暂时离线，回来后封面还要用）。
+  Set<String> referencedThumbnailNames() {
+    final names = <String>{};
+    void collect(String sql) {
+      for (final row in _db.select(sql)) {
+        final value = row['v'];
+        if (value is! String || value.isEmpty) continue;
+        final cut = value.lastIndexOf(RegExp(r'[/\\]'));
+        names.add(cut < 0 ? value : value.substring(cut + 1));
+      }
+    }
+
+    collect(
+      'SELECT thumb_path AS v FROM local_media_items '
+      "WHERE thumb_path IS NOT NULL AND thumb_path <> ''",
+    );
+    collect(
+      'SELECT cover_path AS v FROM local_media_folders '
+      "WHERE cover_path IS NOT NULL AND cover_path <> ''",
+    );
+    final hasFrameInterp = _db
+        .select(
+          "SELECT 1 FROM sqlite_master WHERE type = 'table' "
+          "AND name = 'frame_interp_tasks'",
+        )
+        .isNotEmpty;
+    if (hasFrameInterp) {
+      collect(
+        'SELECT thumbnail AS v FROM frame_interp_tasks '
+        "WHERE thumbnail IS NOT NULL AND thumbnail <> ''",
+      );
+    }
+    return names;
+  }
+
+  /// 这个来源里、[scopePath] 这棵子树**之外**，指着同一个真实文件的链接条目的路径。
+  ///
+  /// 目录级扫描收链接前问这一句：整源扫描时 worker 自己记得这一轮收过哪些真身，
+  /// 目录级扫描只走一棵子树，子树外面的得靠库。`missing` 的不算——那个链接已经
+  /// 不在了。
+  ///
+  /// ⛔ 子树**里面**的不能算：那些是这一轮自己要重新决定去留的，worker 已经在
+  /// 它们之间去过重。算进来的话，worker 留下的那个会被库里另一个挡掉，而另一个
+  /// 这一轮没被收、随后被收敛成 missing——两个一起消失。
+  List<String> linkPathsTo({
+    required String sourceId,
+    required String linkTarget,
+  }) {
+    return _db
+        .select(
+          'SELECT path FROM local_media_items '
+          'WHERE source_id = ? AND link_target = ? AND missing = 0',
+          <Object?>[sourceId, linkTarget],
+        )
+        .map((row) => row['path'] as String)
+        .toList();
+  }
+
+  /// 记下「这个文件版本抓不出封面帧」。
+  ///
+  /// 带指纹谓词：抓帧期间文件被换掉的话这一笔安不上去，新文件照常再试。
+  /// 行内变化，不发信号（同 [updateDerivedFields]）。
+  void markThumbFailed({
+    required String itemId,
+    required int? expectedSizeBytes,
+    required int? expectedModifiedAt,
+  }) {
+    if (expectedSizeBytes == null || expectedModifiedAt == null) return;
+    _db.execute(
+      'UPDATE local_media_items SET thumb_failed_at = ? '
+      'WHERE id = ? AND missing = 0 '
+      'AND size_bytes IS ? AND modified_at IS ?',
+      <Object?>[
+        DateTime.now().millisecondsSinceEpoch,
+        itemId,
+        expectedSizeBytes,
+        expectedModifiedAt,
+      ],
     );
   }
 
@@ -2123,6 +2275,30 @@ class LocalMediaRepository {
     return rows.map(LocalMediaFolder.fromRow).toList();
   }
 
+  /// [childFolders] 默认口径下的**个数**（藏隐藏、藏 missing、藏探过的空叶子），
+  /// 只做 `COUNT(*)`。
+  ///
+  /// ⛔ 口径必须与 [childFolders] 的默认参数逐字一致：首页来源卡上的「N 个文件夹」
+  /// 和点进去看到的子目录数是同一个数。以前首页拿 `childFolders(...).length` 数，
+  /// 一个两千个子目录的 `Download` 每次重载都要把两千行整批读出来再丢掉。
+  int countChildFolders({
+    required String sourceId,
+    required String parentRelPath,
+  }) {
+    final rows = _db.select(
+      'SELECT COUNT(*) AS c FROM local_media_folders '
+      'WHERE source_id = ? AND parent_rel_path = ? '
+      'AND rel_path NOT IN (SELECT rel_path FROM local_media_hidden_folders '
+      'WHERE source_id = ?) '
+      'AND missing = 0 '
+      'AND (video_count > 0 OR image_count > 0 OR child_folder_count > 0 '
+      'OR probed_at IS NULL)',
+      <Object?>[sourceId, parentRelPath, sourceId],
+    );
+    if (rows.isEmpty) return 0;
+    return (rows.first['c'] as int?) ?? 0;
+  }
+
   /// 获取指定目录。
   LocalMediaFolder? getFolder({
     required String sourceId,
@@ -2294,31 +2470,22 @@ class LocalMediaRepository {
       for (final tree in excludeRelPathTrees)
         if (tree.trim().isNotEmpty) tree.trim(),
     ];
-    final exclusionSql = <String>[];
-    final exclusionParams = <Object?>[];
-    for (final tree in excluded) {
-      // ⛔ 这里**可以**写死 `/`，[markMissingExcept] 那边不行——两条长得一样，
-      // 差别全在比的是哪一列：这里是 `rel_path`（`relPathOf` 已强制归一成 `/`，
-      // 见 `LocalMediaScanService`），那边是 `folder_path`（平台原样的绝对路径，
-      // Windows 上是反斜杠）。照抄这一行到绝对路径上就是静默失效。
-      final prefix = tree.endsWith('/') ? tree : '$tree/';
-      exclusionSql.add('(rel_path <> ? AND substr(rel_path, 1, ?) <> ?)');
-      exclusionParams
-        ..add(tree)
-        ..add(prefix.runes.length)
-        ..add(prefix);
-    }
-    final exclusion = exclusionSql.isEmpty
-        ? ''
-        : ' AND ${exclusionSql.join(' AND ')}';
+    // ⛔ 这里**可以**写死 `/`，[markMissingExcept] 那边不行——两条长得一样，
+    // 差别全在比的是哪一列：这里是 `rel_path`（`relPathOf` 已强制归一成 `/`，
+    // 见 `LocalMediaScanService`），那边是 `folder_path`（平台原样的绝对路径，
+    // Windows 上是反斜杠）。照抄这一行到绝对路径上就是静默失效。
+    final exclusionTrees = <({String exact, String prefix})>[
+      for (final tree in excluded)
+        (exact: tree, prefix: tree.endsWith('/') ? tree : '$tree/'),
+    ];
 
     final changed = _convergeMissing(
       table: 'local_media_folders',
       keyColumn: 'rel_path',
       sourceId: sourceId,
       seenKeys: seenRelPaths,
-      markExtraSql: exclusion,
-      markExtraParams: exclusionParams,
+      exclusionColumn: 'rel_path',
+      exclusionTrees: exclusionTrees,
       errorLabel: '收敛本地媒体目录 missing 标记失败',
     );
     if (changed > 0) notifyFolderChanged();
