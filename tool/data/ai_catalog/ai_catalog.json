@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "rev": "93e7ceee86022f53",
-  "builtAt": "2026-12-13T19:18:17.695625Z",
-  "count": 725,
+  "rev": "7cee2ddad1606537",
+  "builtAt": "2026-12-14T08:36:41.587386Z",
+  "count": 726,
   "upstream": {
     "source": "CherryHQ/cherry-studio @ packages/provider-registry (MIT)",
     "providers": "62fc3b9b203e6d18",
-    "models": "783d10ac72902dd8"
+    "models": "912addba5def4fc4"
   },
   "providers": {
     "silicon": {
@@ -445,14 +445,14 @@
         "h": "https://platform.minimaxi.com/"
       },
       "s": [
+        "minimax-deepseek-flash",
         "minimax-m1",
         "minimax-m2",
         "minimax-m2-1",
         "minimax-m2-5",
         "minimax-m2-5-highspeed",
         "minimax-m2-7",
-        "minimax-m2-7-highspeed",
-        "minimax-m3"
+        "minimax-m2-7-highspeed"
       ]
     },
     "groq": {
@@ -3876,6 +3876,16 @@
       ],
       "w": 1000000,
       "o": 524288
+    },
+    "minimax-deepseek-flash": {
+      "n": "DeepSeek-Flash",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 393216
     },
     "minimax-m4": {
       "n": "MiniMax-M4",
